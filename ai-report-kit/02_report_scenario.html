@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>시나리오 분석 보고서 템플릿</title>
+  <meta name="description" content="오프라인 What-if 시나리오 변수 조정 및 실시간 SVG 비교 분석 보고서 템플릿입니다.">
+  <style>
+    /* Hallmark · v2.0.0 · theme: custom · idea: "Linear and Stripe Docs analytical What-if workbench" · vibe: "precise, analytical, restrained, interactive" · paper: light · display: grotesk-clean · accent: cool-navy · hero: workbench-header · signature: synced-slider-and-svg-delta-canvas */
+    /* critique: Built as a self-contained offline 2-column scenario simulator that collapses to a clean 1-column A4 print report with applied assumptions summary. */
+    /* waive: 7b (pure #FFFFFF surfaces required for clean A4 print fidelity) · 44b,58 (analytical workbench report tool, not a marketing landing page) */
+
+    :root {
+      /* Typography */
+      --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, sans-serif;
+      --font-mono: "Consolas", "SFMono-Regular", ui-monospace, monospace;
+
+      /* Neutral Ramp (unified with PRD/TASKS_CATALOG tokens) */
+      --color-canvas: #F5F6F8;
+      --color-surface: #FFFFFF;
+      --color-surface-subtle: #F4F5F7;
+      --color-ink: #1F2937;
+      --color-ink-secondary: #4B5563;
+      --color-ink-muted: #6B7280;
+      --color-border: #E5E7EB;
+      --color-border-strong: #CBD5E1;
+      --color-rule-heavy: #1F2937;
+
+      /* Single Restrained Accent (Deep Technical Navy) */
+      --color-accent: #1E3A5F;
+      --color-accent-ink: #FFFFFF;
+      --color-accent-hover: #152B47;
+      --color-accent-tint: #EEF3F8;
+      --color-accent-border: #C4D2E2;
+
+      /* Chart Neutral (Baseline) */
+      --color-baseline-bar: #CBD5E1;
+      --color-grid-line: #E5E7EB;
+
+      /* Semantic Tones */
+      --color-positive: #15803D;
+      --color-positive-bg: #ECFDF5;
+      --color-negative: #B91C1C;
+      --color-negative-bg: #FEF2F2;
+      --color-neutral: #374151;
+      --color-neutral-bg: #F3F4F6;
+
+      /* What-if Active State */
+      --color-whatif: #92400E;
+      --color-whatif-bg: #FEF3C7;
+      --color-whatif-border: #F59E0B;
+
+      /* Spacing Scale (4px grid) */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+
+      /* Layout & Radii */
+      --container-max: 1280px;
+      --sidebar-width: 300px;
+      --radius-xs: 4px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --transition-fast: 140ms ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-color: var(--color-border-strong) var(--color-canvas);
+    }
+
+    ::selection {
+      background-color: var(--color-accent-border);
+      color: var(--color-ink);
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--color-canvas);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .app-shell {
+      max-width: var(--container-max);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 0;
+      background-color: var(--color-surface);
+      border-left: 1px solid var(--color-border);
+      border-right: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================================
+       1. Top Document Header
+       ========================================================================= */
+    .doc-header {
+      background-color: var(--color-surface);
+      border: none;
+      border-bottom: 1px solid var(--color-border);
+      border-radius: 0;
+      padding: var(--space-5) var(--space-8);
+      margin-bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-6);
+    }
+
+    .doc-title-wrap {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .doc-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-1);
+    }
+
+    .doc-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--color-ink);
+      text-wrap: balance;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-2);
+      border-radius: var(--radius-xs);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      border: 1px solid var(--color-border);
+      background-color: var(--color-neutral-bg);
+      color: var(--color-neutral);
+      white-space: nowrap;
+    }
+
+    .status-badge[data-state="modified"] {
+      background-color: var(--color-whatif-bg);
+      border-color: var(--color-whatif-border);
+      color: var(--color-whatif);
+    }
+
+    .doc-subtitle {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--color-ink-secondary);
+      line-height: 1.5;
+    }
+
+    .doc-header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex: 0 0 auto;
+    }
+
+    .doc-date {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--color-ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border-strong);
+      background-color: var(--color-surface);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--color-surface-subtle);
+      border-color: var(--color-ink-muted);
+    }
+
+    .btn:active:not(:disabled) {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-accent-ink);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-accent {
+      border-color: var(--color-accent-border);
+      color: var(--color-accent);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background-color: var(--color-accent-tint);
+      border-color: var(--color-accent);
+    }
+
+    /* =========================================================================
+       2. Two-Column Workbench Layout
+       ========================================================================= */
+    .workbench-grid {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+      gap: 0;
+      align-items: stretch;
+    }
+
+    /* Left Narrow Control Panel */
+    .control-panel {
+      background-color: var(--color-surface-subtle);
+      border: none;
+      border-right: 1px solid var(--color-border);
+      border-radius: 0;
+      padding: var(--space-6);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+      padding-bottom: var(--space-3);
+      margin-bottom: var(--space-4);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-ink);
+      line-height: 1.3;
+    }
+
+    .controls-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .control-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-ink);
+      min-width: 0;
+    }
+
+    .number-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-surface);
+      padding: 0 var(--space-2);
+      height: 28px;
+      gap: var(--space-1);
+      transition: border-color var(--transition-fast);
+    }
+
+    .number-input-wrap:focus-within {
+      border-color: var(--color-accent);
+      outline: 2px solid var(--color-accent-tint);
+    }
+
+    .control-number {
+      width: 64px;
+      border: none;
+      background: transparent;
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      padding: 0;
+    }
+
+    .control-number:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .control-unit {
+      font-size: 12px;
+      color: var(--color-ink-muted);
+      user-select: none;
+    }
+
+    .control-range {
+      width: 100%;
+      height: 20px;
+      margin: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .control-range:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+      border-radius: var(--radius-sm);
+    }
+
+    .control-range:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .control-range::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 2px;
+      background-color: var(--color-border-strong);
+    }
+
+    .control-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      margin-top: calc(var(--space-1) * -1);
+      border-radius: 50%;
+      background-color: var(--color-surface);
+      border: 2px solid var(--color-accent);
+    }
+
+    .control-range::-moz-range-track {
+      height: 4px;
+      border-radius: 2px;
+      background-color: var(--color-border-strong);
+    }
+
+    .control-range::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--color-surface);
+      border: 2px solid var(--color-accent);
+    }
+
+    .control-scale {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--color-ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .control-footer {
+      margin-top: var(--space-5);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .btn-reset {
+      width: 100%;
+    }
+
+    /* Right Main Canvas */
+    .analysis-canvas {
+      background-color: var(--color-surface);
+      padding: var(--space-6) var(--space-8);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      min-width: 0;
+    }
+
+    .canvas-block {
+      background-color: transparent;
+      border: none;
+      border-bottom: 1px solid var(--color-border);
+      border-radius: 0;
+      padding: 0 0 var(--space-6) 0;
+      min-width: 0;
+    }
+
+    .canvas-block:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* Print-only Applied Assumptions Summary */
+    .print-assumptions {
+      display: none;
+      background-color: var(--color-accent-tint);
+      border-top: 2px solid var(--color-accent);
+      border-right: 1px solid var(--color-accent-border);
+      border-bottom: 1px solid var(--color-accent-border);
+      border-left: 1px solid var(--color-accent-border);
+      padding: var(--space-4) var(--space-5);
+    }
+
+    .print-assumptions-title {
+      margin: 0 0 var(--space-3) 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+
+    .assumptions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    .assumption-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .assumption-label {
+      font-size: 11.5px;
+      color: var(--color-ink-muted);
+    }
+
+    .assumption-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-ink);
+    }
+
+    .assumption-base {
+      font-size: 11.5px;
+      color: var(--color-ink-secondary);
+    }
+
+    /* KPI Comparison Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      border-top: 2px solid var(--color-rule-heavy);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .kpi-card {
+      padding: var(--space-4) var(--space-4);
+      border-right: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      min-width: 0;
+    }
+
+    .kpi-card:first-child {
+      padding-left: 0;
+    }
+
+    .kpi-card:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .kpi-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-ink-muted);
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .kpi-scenario-val {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--color-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-delta-badge {
+      display: inline-flex;
+      align-items: center;
+      background-color: transparent;
+      padding: 0;
+      border-radius: 0;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-delta-badge[data-tone="positive"] {
+      color: var(--color-positive);
+    }
+
+    .kpi-delta-badge[data-tone="negative"] {
+      color: var(--color-negative);
+    }
+
+    .kpi-delta-badge[data-tone="neutral"] {
+      color: var(--color-ink-muted);
+    }
+
+    .kpi-baseline-sub {
+      font-size: 12px;
+      color: var(--color-ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Inline SVG Chart Panel */
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .block-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-ink);
+      line-height: 1.35;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      font-size: 12px;
+      color: var(--color-ink-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .legend-swatch-base {
+      background-color: var(--color-baseline-bar);
+    }
+
+    .legend-swatch-scen {
+      background-color: var(--color-accent);
+    }
+
+    .chart-stage {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: var(--space-3);
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      border-top: 2px solid var(--color-rule-heavy);
+      border-bottom: 1px solid var(--color-rule-heavy);
+    }
+
+    .comparison-table th {
+      background-color: var(--color-surface-subtle);
+      color: var(--color-ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: var(--space-3) var(--space-3);
+      border-bottom: 1px solid var(--color-border-strong);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .comparison-table th:first-child,
+    .comparison-table td:first-child {
+      text-align: left;
+      padding-left: var(--space-2);
+    }
+
+    .comparison-table th:last-child,
+    .comparison-table td:last-child {
+      padding-right: var(--space-2);
+    }
+
+    .comparison-table td {
+      padding: var(--space-3) var(--space-3);
+      border-bottom: 1px solid var(--color-border);
+      text-align: right;
+      color: var(--color-ink);
+    }
+
+    .comparison-table tbody tr:hover td {
+      background-color: var(--color-surface-subtle);
+    }
+
+    .comparison-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cell-delta {
+      font-weight: 600;
+    }
+
+    .cell-delta[data-tone="positive"] {
+      color: var(--color-positive);
+    }
+
+    .cell-delta[data-tone="negative"] {
+      color: var(--color-negative);
+    }
+
+    .cell-delta[data-tone="neutral"] {
+      color: var(--color-neutral);
+    }
+
+    .noscript-banner {
+      max-width: var(--container-max);
+      margin: var(--space-6) auto;
+      padding: var(--space-4) var(--space-6);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border-strong);
+      border-top: 2px solid var(--color-accent);
+      font-size: 14px;
+      color: var(--color-ink);
+    }
+
+    /* =========================================================================
+       3. Responsive
+       ========================================================================= */
+    @media screen and (max-width: 1280px) {
+      .app-shell {
+        border-left: none;
+        border-right: none;
+      }
+    }
+
+    @media screen and (max-width: 900px) {
+      .doc-header {
+        flex-direction: column;
+        gap: var(--space-3);
+        padding: var(--space-5);
+      }
+
+      .workbench-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .control-panel {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+        padding: var(--space-5);
+      }
+
+      .analysis-canvas {
+        padding: var(--space-5);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn,
+      .number-input-wrap {
+        transition: none;
+      }
+    }
+
+    /* =========================================================================
+       4. Print / A4 Portrait (1-Column + Top Applied Assumptions Summary)
+       ========================================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      html,
+      body {
+        background-color: var(--color-surface);
+        font-size: 9.8pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .app-shell {
+        max-width: none;
+        min-height: auto;
+        padding: 0;
+        border: none;
+      }
+
+      .doc-header {
+        border: none;
+        border-bottom: 1px solid var(--color-border-strong);
+        border-radius: 0;
+        padding: 0 0 4mm 0;
+        margin-bottom: 5mm;
+      }
+
+      .btn,
+      .control-panel {
+        display: none;
+      }
+
+      .workbench-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .analysis-canvas {
+        padding: 0;
+        gap: 5mm;
+      }
+
+      .print-assumptions {
+        display: block;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .canvas-block {
+        border: none;
+        border-bottom: 1px solid var(--color-border);
+        border-radius: 0;
+        padding: 0 0 5mm 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .canvas-block:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .kpi-scenario-val {
+        font-size: 16pt;
+      }
+
+      .table-wrap,
+      .chart-stage {
+        overflow: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner">
+      시나리오 시뮬레이션은 브라우저 내 JavaScript로 실시간 계산됩니다. 스크립트를 활성화한 뒤 다시 열어 주세요.
+    </div>
+  </noscript>
+
+  <div class="app-shell">
+    <header class="doc-header">
+      <div class="doc-title-wrap">
+        <div class="doc-title-row">
+          <h1 class="doc-title" id="doc-title">시나리오 분석 보고서</h1>
+          <span class="status-badge" id="whatif-badge" data-state="baseline">기준 시나리오 (Baseline)</span>
+        </div>
+        <p class="doc-subtitle" id="doc-subtitle"></p>
+      </div>
+      <div class="doc-header-actions">
+        <span class="doc-date" id="doc-date"></span>
+        <button type="button" class="btn btn-accent" id="btn-print" aria-label="A4 인쇄 또는 PDF 저장">
+          인쇄 / PDF
+        </button>
+      </div>
+    </header>
+
+    <div class="workbench-grid">
+      <aside class="control-panel" aria-label="시나리오 변수 조정 패널">
+        <div class="panel-header">
+          <h2 class="panel-title">가정 변수 조정</h2>
+        </div>
+        <div class="controls-list" id="controls-list"></div>
+        <div class="control-footer">
+          <button type="button" class="btn btn-reset" id="btn-reset" disabled>
+            기준값으로 초기화 (Reset)
+          </button>
+        </div>
+      </aside>
+
+      <main class="analysis-canvas">
+        <section class="print-assumptions" id="print-assumptions" aria-label="적용된 가정값 요약">
+          <h2 class="print-assumptions-title">적용된 가정값 요약</h2>
+          <div class="assumptions-grid" id="assumptions-grid"></div>
+        </section>
+
+        <section class="canvas-block" aria-label="핵심 지표 비교">
+          <div class="kpi-grid" id="kpi-grid"></div>
+        </section>
+
+        <section class="canvas-block" aria-labelledby="chart-title">
+          <div class="chart-header">
+            <h2 class="block-title" id="chart-title">기준값 대비 시나리오 비교</h2>
+            <div class="chart-legend" aria-label="차트 범례">
+              <span class="legend-item">
+                <span class="legend-swatch legend-swatch-base"></span>
+                <span id="legend-baseline">기준값 (Baseline)</span>
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch legend-swatch-scen"></span>
+                <span>시나리오 (What-if)</span>
+              </span>
+            </div>
+          </div>
+          <div class="chart-stage" id="chart-stage"></div>
+        </section>
+
+        <section class="canvas-block" aria-labelledby="table-title">
+          <h2 class="block-title" id="table-title">세부 지표 비교표</h2>
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th scope="col">지표 항목</th>
+                  <th scope="col" id="th-baseline">기준값 (Baseline)</th>
+                  <th scope="col">시나리오 (What-if)</th>
+                  <th scope="col">증감 (Δ)</th>
+                </tr>
+              </thead>
+              <tbody id="comparison-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    /* === AI EDITABLE ZONE START === */
+    const REPORT_DATA = {
+      meta: {
+        title: "What-if 민감도 시뮬레이션 템플릿",
+        subtitle: "추상 입력 변수(X, Y, Z) 변화에 따른 결과 지표(A, B, C) 민감도 비교 예시",
+        date: "2026-12-26",
+        baselineLabel: "기준값 (Baseline)"
+      },
+      chartType: "grouped-bar", // "grouped-bar" (기본) | "dual-line" (확장 지원)
+      inputs: [
+        { id: "paramX", label: "입력값 X", min: 0, max: 100, step: 1, default: 50, unit: "%" },
+        { id: "paramY", label: "입력값 Y", min: 10, max: 200, step: 5, default: 100, unit: "단위" },
+        { id: "paramZ", label: "입력값 Z", min: 0, max: 50, step: 0.5, default: 15, unit: "점" }
+      ],
+      baseline: {
+        kpis: [
+          { id: "kpiA", label: "결과값 A", value: 85.0, unit: "%", higherIsBetter: true },
+          { id: "kpiB", label: "결과값 B", value: 120.0, unit: "단위", higherIsBetter: false },
+          { id: "kpiC", label: "결과값 C", value: 72.5, unit: "점", higherIsBetter: true }
+        ],
+        series: [
+          { label: "항목 A", value: 85.0 },
+          { label: "항목 B", value: 78.0 },
+          { label: "항목 C", value: 91.0 },
+          { label: "항목 D", value: 72.5 }
+        ]
+      }
+    };
+
+    function recalculate(inputs) {
+      // 템플릿 예시용 추상 선형 수식 (실제 보고서 작성 시 도메인 공식으로 교체)
+      const dx = inputs.paramX - 50;
+      const dy = inputs.paramY - 100;
+      const dz = inputs.paramZ - 15;
+
+      const valA = Math.max(0, Math.min(100, 85.0 + dx * 0.22 - dy * 0.05 + dz * 0.30));
+      const valB = Math.max(0, 120.0 + dy * 0.65 - dx * 0.35 + dz * 0.40);
+      const valC = Math.max(0, Math.min(100, 72.5 + dx * 0.18 + dz * 0.55 - dy * 0.04));
+
+      const sA = valA;
+      const sB = Math.max(0, Math.min(100, 78.0 + dx * 0.28 - dy * 0.06));
+      const sC = Math.max(0, Math.min(100, 91.0 + dz * 0.25 - dy * 0.03));
+      const sD = valC;
+
+      const fmtDelta = (d, suffix) => `${d > 0 ? "+" : ""}${d.toFixed(1)}${suffix}`;
+      const toneOf = (d, higherIsBetter) => {
+        if (Math.abs(d) < 0.05) return "neutral";
+        const good = higherIsBetter ? d > 0 : d < 0;
+        return good ? "positive" : "negative";
+      };
+
+      return {
+        kpis: [
+          { id: "kpiA", value: Number(valA.toFixed(1)) },
+          { id: "kpiB", value: Number(valB.toFixed(1)) },
+          { id: "kpiC", value: Number(valC.toFixed(1)) }
+        ],
+        series: [
+          { label: "항목 A", value: Number(sA.toFixed(1)) },
+          { label: "항목 B", value: Number(sB.toFixed(1)) },
+          { label: "항목 C", value: Number(sC.toFixed(1)) },
+          { label: "항목 D", value: Number(sD.toFixed(1)) }
+        ],
+        rows: [
+          {
+            metric: "결과값 A",
+            baseline: "85.0%",
+            scenario: `${valA.toFixed(1)}%`,
+            delta: fmtDelta(valA - 85.0, "%p"),
+            tone: toneOf(valA - 85.0, true)
+          },
+          {
+            metric: "결과값 B",
+            baseline: "120.0단위",
+            scenario: `${valB.toFixed(1)}단위`,
+            delta: fmtDelta(valB - 120.0, "단위"),
+            tone: toneOf(valB - 120.0, false)
+          },
+          {
+            metric: "결과값 C",
+            baseline: "72.5점",
+            scenario: `${valC.toFixed(1)}점`,
+            delta: fmtDelta(valC - 72.5, "점"),
+            tone: toneOf(valC - 72.5, true)
+          }
+        ]
+      };
+    }
+    /* === AI EDITABLE ZONE END === */
+
+    (function initScenarioWorkbench() {
+      const data = typeof REPORT_DATA === "object" && REPORT_DATA !== null ? REPORT_DATA : {};
+      const meta = data.meta || {};
+      const inputsDef = Array.isArray(data.inputs) ? data.inputs : [];
+      const baseline = data.baseline || { kpis: [], series: [] };
+      const baselineLabel = meta.baselineLabel || "기준값 (Baseline)";
+      const chartType = data.chartType === "dual-line" ? "dual-line" : "grouped-bar";
+
+      const isFiniteNum = (v) => typeof v === "number" && Number.isFinite(v);
+      const safeNum = (v, fallback) => {
+        const n = Number(v);
+        return Number.isFinite(n) ? n : fallback;
+      };
+      const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+      // Header binding
+      const titleText = meta.title || "시나리오 분석 보고서";
+      document.title = titleText;
+      document.getElementById("doc-title").textContent = titleText;
+      document.getElementById("doc-subtitle").textContent = meta.subtitle || "";
+      document.getElementById("doc-date").textContent = meta.date || "";
+      document.getElementById("legend-baseline").textContent = baselineLabel;
+      document.getElementById("th-baseline").textContent = baselineLabel;
+
+      const printBtn = document.getElementById("btn-print");
+      if (printBtn) printBtn.addEventListener("click", () => window.print());
+
+      // State
+      const state = {};
+      const controlRefs = {};
+
+      inputsDef.forEach((def) => {
+        const min = safeNum(def.min, 0);
+        const max = safeNum(def.max, 100);
+        const defVal = clamp(safeNum(def.default, min), min, max);
+        state[def.id] = defVal;
+      });
+
+      // Build Controls
+      const controlsList = document.getElementById("controls-list");
+      inputsDef.forEach((def) => {
+        const min = safeNum(def.min, 0);
+        const max = safeNum(def.max, 100);
+        const step = safeNum(def.step, 1) > 0 ? safeNum(def.step, 1) : 1;
+        const defVal = clamp(safeNum(def.default, min), min, max);
+        const unit = def.unit || "";
+
+        const group = document.createElement("div");
+        group.className = "control-group";
+
+        const top = document.createElement("div");
+        top.className = "control-top";
+
+        const label = document.createElement("label");
+        label.className = "control-label";
+        label.htmlFor = `num-${def.id}`;
+        label.textContent = def.label || def.id;
+
+        const numWrap = document.createElement("div");
+        numWrap.className = "number-input-wrap";
+
+        const numInput = document.createElement("input");
+        numInput.type = "number";
+        numInput.id = `num-${def.id}`;
+        numInput.className = "control-number";
+        numInput.min = String(min);
+        numInput.max = String(max);
+        numInput.step = String(step);
+        numInput.value = String(defVal);
+        numInput.setAttribute("aria-label", `${def.label || def.id} 숫자 입력`);
+
+        numWrap.appendChild(numInput);
+        if (unit) {
+          const unitSpan = document.createElement("span");
+          unitSpan.className = "control-unit";
+          unitSpan.textContent = unit;
+          numWrap.appendChild(unitSpan);
+        }
+
+        top.appendChild(label);
+        top.appendChild(numWrap);
+
+        const rangeInput = document.createElement("input");
+        rangeInput.type = "range";
+        rangeInput.id = `rng-${def.id}`;
+        rangeInput.className = "control-range";
+        rangeInput.min = String(min);
+        rangeInput.max = String(max);
+        rangeInput.step = String(step);
+        rangeInput.value = String(defVal);
+        rangeInput.setAttribute("aria-label", `${def.label || def.id} 슬라이더`);
+
+        const scaleRow = document.createElement("div");
+        scaleRow.className = "control-scale";
+        const sMin = document.createElement("span");
+        sMin.textContent = `${min}${unit}`;
+        const sDef = document.createElement("span");
+        sDef.textContent = `기준 ${defVal}${unit}`;
+        const sMax = document.createElement("span");
+        sMax.textContent = `${max}${unit}`;
+        scaleRow.appendChild(sMin);
+        scaleRow.appendChild(sDef);
+        scaleRow.appendChild(sMax);
+
+        group.appendChild(top);
+        group.appendChild(rangeInput);
+        group.appendChild(scaleRow);
+        controlsList.appendChild(group);
+
+        controlRefs[def.id] = { numInput, rangeInput, defVal, min, max, unit, label: def.label || def.id };
+
+        rangeInput.addEventListener("input", () => {
+          const val = clamp(safeNum(rangeInput.value, defVal), min, max);
+          state[def.id] = val;
+          numInput.value = String(val);
+          updateAll();
+        });
+
+        numInput.addEventListener("input", () => {
+          const raw = numInput.value.trim();
+          if (raw === "" || raw === "-" || raw === ".") return;
+          const parsed = Number(raw);
+          if (!Number.isFinite(parsed)) return;
+          const clamped = clamp(parsed, min, max);
+          state[def.id] = clamped;
+          rangeInput.value = String(clamped);
+          updateAll();
+        });
+
+        numInput.addEventListener("blur", () => {
+          const parsed = Number(numInput.value);
+          const safe = Number.isFinite(parsed) ? clamp(parsed, min, max) : defVal;
+          state[def.id] = safe;
+          numInput.value = String(safe);
+          rangeInput.value = String(safe);
+          updateAll();
+        });
+      });
+
+      const resetBtn = document.getElementById("btn-reset");
+      resetBtn.addEventListener("click", () => {
+        inputsDef.forEach((def) => {
+          const ref = controlRefs[def.id];
+          state[def.id] = ref.defVal;
+          ref.numInput.value = String(ref.defVal);
+          ref.rangeInput.value = String(ref.defVal);
+        });
+        updateAll();
+      });
+
+      function isModified() {
+        return inputsDef.some((def) => {
+          const ref = controlRefs[def.id];
+          return Math.abs(state[def.id] - ref.defVal) > 1e-9;
+        });
+      }
+
+      function formatValue(val, unit) {
+        if (!isFiniteNum(val)) return "—";
+        const formatted = Math.abs(val) >= 1000
+          ? val.toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+          : val.toFixed(1);
+        return `${formatted}${unit || ""}`;
+      }
+
+      function renderAssumptionsSummary() {
+        const grid = document.getElementById("assumptions-grid");
+        grid.textContent = "";
+        inputsDef.forEach((def) => {
+          const ref = controlRefs[def.id];
+          const cur = state[def.id];
+          const diff = cur - ref.defVal;
+          const item = document.createElement("div");
+          item.className = "assumption-item";
+
+          const l = document.createElement("span");
+          l.className = "assumption-label";
+          l.textContent = ref.label;
+
+          const v = document.createElement("span");
+          v.className = "assumption-value";
+          v.textContent = `${cur}${ref.unit}`;
+
+          const b = document.createElement("span");
+          b.className = "assumption-base";
+          const diffStr = Math.abs(diff) < 1e-9 ? "변동 없음" : `${diff > 0 ? "+" : ""}${Number(diff.toFixed(2))}${ref.unit}`;
+          b.textContent = `기준 ${ref.defVal}${ref.unit} (${diffStr})`;
+
+          item.appendChild(l);
+          item.appendChild(v);
+          item.appendChild(b);
+          grid.appendChild(item);
+        });
+      }
+
+      function renderKPIs(result) {
+        const grid = document.getElementById("kpi-grid");
+        grid.textContent = "";
+        const baseKpis = Array.isArray(baseline.kpis) ? baseline.kpis : [];
+        const scenMap = new Map();
+        (Array.isArray(result.kpis) ? result.kpis : []).forEach((k) => {
+          if (k && k.id != null) scenMap.set(k.id, k.value);
+        });
+
+        baseKpis.forEach((bk) => {
+          const baseVal = safeNum(bk.value, NaN);
+          const scenVal = safeNum(scenMap.get(bk.id), NaN);
+          const unit = bk.unit || "";
+          const higherIsBetter = bk.higherIsBetter !== false;
+
+          const card = document.createElement("div");
+          card.className = "kpi-card";
+
+          const name = document.createElement("span");
+          name.className = "kpi-name";
+          name.textContent = bk.label || bk.id;
+
+          const valRow = document.createElement("div");
+          valRow.className = "kpi-value-row";
+
+          const mainVal = document.createElement("span");
+          mainVal.className = "kpi-scenario-val";
+          mainVal.textContent = formatValue(scenVal, unit);
+          valRow.appendChild(mainVal);
+
+          const badge = document.createElement("span");
+          badge.className = "kpi-delta-badge";
+          if (isFiniteNum(baseVal) && isFiniteNum(scenVal)) {
+            const delta = scenVal - baseVal;
+            const eps = 0.05;
+            if (Math.abs(delta) < eps) {
+              badge.dataset.tone = "neutral";
+              badge.textContent = `Δ 0.0${unit === "%" ? "%p" : unit}`;
+            } else {
+              const up = delta > 0;
+              const good = higherIsBetter ? up : !up;
+              badge.dataset.tone = good ? "positive" : "negative";
+              const arrow = up ? "▲" : "▼";
+              const deltaUnit = unit === "%" ? "%p" : unit;
+              badge.textContent = `${arrow} ${Math.abs(delta).toFixed(1)}${deltaUnit}`;
+            }
+          } else {
+            badge.dataset.tone = "neutral";
+            badge.textContent = "—";
+          }
+          valRow.appendChild(badge);
+
+          const sub = document.createElement("span");
+          sub.className = "kpi-baseline-sub";
+          sub.textContent = `기준값 ${formatValue(baseVal, unit)}`;
+
+          card.appendChild(name);
+          card.appendChild(valRow);
+          card.appendChild(sub);
+          grid.appendChild(card);
+        });
+      }
+
+      function renderChart(result) {
+        const stage = document.getElementById("chart-stage");
+        stage.textContent = "";
+        const baseSeries = Array.isArray(baseline.series) ? baseline.series : [];
+        const scenSeries = Array.isArray(result.series) ? result.series : [];
+        const scenMap = new Map();
+        scenSeries.forEach((s) => {
+          if (s && s.label != null) scenMap.set(s.label, safeNum(s.value, 0));
+        });
+
+        const items = baseSeries.map((b, idx) => ({
+          label: b.label || `항목 ${idx + 1}`,
+          base: safeNum(b.value, 0),
+          scen: scenMap.has(b.label) ? scenMap.get(b.label) : safeNum(scenSeries[idx]?.value, 0)
+        }));
+
+        const svgNS = "http://www.w3.org/2000/svg";
+        const mk = (tag, attrs, parent) => {
+          const el = document.createElementNS(svgNS, tag);
+          Object.entries(attrs || {}).forEach(([k, v]) => el.setAttribute(k, String(v)));
+          if (parent) parent.appendChild(el);
+          return el;
+        };
+
+        const W = 720;
+        const H = 276;
+        const pad = { top: 24, right: 20, bottom: 40, left: 48 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const svg = mk("svg", {
+          viewBox: `0 0 ${W} ${H}`,
+          class: "chart-svg",
+          role: "img",
+          "aria-label": "기준값 대비 시나리오 비교 차트"
+        }, stage);
+
+        if (items.length === 0) {
+          const msg = mk("text", {
+            x: W / 2,
+            y: H / 2,
+            "text-anchor": "middle",
+            fill: "var(--color-ink-muted)",
+            "font-size": 13
+          }, svg);
+          msg.textContent = "표시할 차트 데이터가 없습니다.";
+          return;
+        }
+
+        const allVals = items.flatMap((d) => [d.base, d.scen]).filter(isFiniteNum);
+        const rawMax = Math.max(10, ...allVals);
+        const rawMin = Math.min(0, ...allVals);
+        const span = rawMax - rawMin || 10;
+        const yMax = Math.ceil((rawMax + span * 0.12) / 20) * 20;
+        const yMin = rawMin < 0 ? Math.floor((rawMin - span * 0.1) / 20) * 20 : 0;
+        const yRange = yMax - yMin || 1;
+        const yOf = (v) => pad.top + plotH - ((v - yMin) / yRange) * plotH;
+
+        // Gridlines & Y ticks (4 steps)
+        const ticks = 4;
+        for (let i = 0; i <= ticks; i++) {
+          const v = yMin + (yRange * i) / ticks;
+          const y = yOf(v);
+          mk("line", {
+            x1: pad.left,
+            y1: y,
+            x2: W - pad.right,
+            y2: y,
+            stroke: i === 0 ? "var(--color-border-strong)" : "var(--color-grid-line)",
+            "stroke-width": 1
+          }, svg);
+
+          const label = mk("text", {
+            x: pad.left - 8,
+            y: y + 4,
+            "text-anchor": "end",
+            fill: "var(--color-ink-muted)",
+            "font-size": 11
+          }, svg);
+          label.textContent = Number(v.toFixed(0)).toString();
+        }
+
+        const slotW = plotW / items.length;
+
+        if (chartType === "dual-line") {
+          const xOf = (i) => pad.left + slotW * (i + 0.5);
+          const basePts = items.map((d, i) => `${xOf(i).toFixed(1)},${yOf(d.base).toFixed(1)}`).join(" ");
+          const scenPts = items.map((d, i) => `${xOf(i).toFixed(1)},${yOf(d.scen).toFixed(1)}`).join(" ");
+
+          mk("polyline", {
+            points: basePts,
+            fill: "none",
+            stroke: "var(--color-baseline-bar)",
+            "stroke-width": 2,
+            "stroke-dasharray": "5 4"
+          }, svg);
+
+          mk("polyline", {
+            points: scenPts,
+            fill: "none",
+            stroke: "var(--color-accent)",
+            "stroke-width": 2.5
+          }, svg);
+
+          items.forEach((d, i) => {
+            const cx = xOf(i);
+            const by = yOf(d.base);
+            const sy = yOf(d.scen);
+
+            mk("circle", { cx, cy: by, r: 3.5, fill: "var(--color-surface)", stroke: "var(--color-baseline-bar)", "stroke-width": 2 }, svg);
+            mk("circle", { cx, cy: sy, r: 4, fill: "var(--color-accent)", stroke: "var(--color-surface)", "stroke-width": 1.5 }, svg);
+
+            const vText = mk("text", {
+              x: cx,
+              y: Math.max(pad.top + 10, sy - 10),
+              "text-anchor": "middle",
+              fill: "var(--color-accent)",
+              "font-size": 11,
+              "font-weight": 600
+            }, svg);
+            vText.textContent = d.scen.toFixed(1);
+
+            const xLabel = mk("text", {
+              x: cx,
+              y: H - 14,
+              "text-anchor": "middle",
+              fill: "var(--color-ink-secondary)",
+              "font-size": 12
+            }, svg);
+            xLabel.textContent = d.label;
+          });
+        } else {
+          // Default: grouped-bar
+          const barW = Math.min(34, Math.max(14, slotW * 0.26));
+          const gap = 6;
+          const zeroY = yOf(0);
+
+          items.forEach((d, i) => {
+            const center = pad.left + slotW * (i + 0.5);
+            const bx = center - barW - gap / 2;
+            const sx = center + gap / 2;
+
+            const drawBar = (x, val, fill, textFill, bold) => {
+              const yTop = Math.min(yOf(val), zeroY);
+              const h = Math.max(1, Math.abs(zeroY - yOf(val)));
+              mk("rect", {
+                x: x.toFixed(1),
+                y: yTop.toFixed(1),
+                width: barW.toFixed(1),
+                height: h.toFixed(1),
+                rx: 2,
+                fill
+              }, svg);
+
+              const t = mk("text", {
+                x: (x + barW / 2).toFixed(1),
+                y: Math.max(pad.top + 8, yTop - 6).toFixed(1),
+                "text-anchor": "middle",
+                fill: textFill,
+                "font-size": 11,
+                "font-weight": bold ? 600 : 500
+              }, svg);
+              t.textContent = val.toFixed(1);
+            };
+
+            drawBar(bx, d.base, "var(--color-baseline-bar)", "var(--color-ink-muted)", false);
+            drawBar(sx, d.scen, "var(--color-accent)", "var(--color-accent)", true);
+
+            const xLabel = mk("text", {
+              x: center.toFixed(1),
+              y: H - 14,
+              "text-anchor": "middle",
+              fill: "var(--color-ink-secondary)",
+              "font-size": 12
+            }, svg);
+            xLabel.textContent = d.label;
+          });
+        }
+      }
+
+      function renderTable(result) {
+        const tbody = document.getElementById("comparison-tbody");
+        tbody.textContent = "";
+        const rows = Array.isArray(result.rows) ? result.rows : [];
+        const validTones = new Set(["positive", "negative", "neutral"]);
+
+        rows.forEach((r) => {
+          if (!r || typeof r !== "object") return;
+          const tr = document.createElement("tr");
+
+          const tdMetric = document.createElement("td");
+          tdMetric.textContent = r.metric || "-";
+
+          const tdBase = document.createElement("td");
+          tdBase.textContent = r.baseline || "-";
+
+          const tdScen = document.createElement("td");
+          tdScen.textContent = r.scenario || "-";
+
+          const tdDelta = document.createElement("td");
+          tdDelta.className = "cell-delta";
+          tdDelta.dataset.tone = validTones.has(r.tone) ? r.tone : "neutral";
+          tdDelta.textContent = r.delta || "-";
+
+          tr.appendChild(tdMetric);
+          tr.appendChild(tdBase);
+          tr.appendChild(tdScen);
+          tr.appendChild(tdDelta);
+          tbody.appendChild(tr);
+        });
+      }
+
+      function updateAll() {
+        const modified = isModified();
+        const badge = document.getElementById("whatif-badge");
+        badge.dataset.state = modified ? "modified" : "baseline";
+        badge.textContent = modified ? "시나리오 조정됨 (What-if)" : baselineLabel;
+        resetBtn.disabled = !modified;
+
+        let result = { kpis: [], series: [], rows: [] };
+        try {
+          if (typeof recalculate === "function") {
+            const out = recalculate({ ...state });
+            if (out && typeof out === "object") result = out;
+          }
+        } catch (err) {
+          console.error("recalculate error:", err);
+        }
+
+        renderAssumptionsSummary();
+        renderKPIs(result);
+        renderChart(result);
+        renderTable(result);
+      }
+
+      updateAll();
+    })();
+  </script>
+</body>
+</html>

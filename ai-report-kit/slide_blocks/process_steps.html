@@ -1,0 +1,97 @@
+<!--
+  ai-report-kit | slide_blocks/process_steps.html
+  용도: 3~5단계 추진 로드맵, 파이프라인, 의사결정 절차 가로 흐름도
+  권장 글자 수 가이드:
+    - 액션 타이틀: 1줄 35자 이내
+    - 단계명: 10자 이내 / 단계 설명: 2줄(36자) 이내
+  옵션 (Knobs):
+    - data-steps="3|4|5" (기본 4)
+    - 현재 진행/강조 단계에 .is-active 클래스 부여
+    - 단계별 등장: 각 .sb-step에 data-step="1", "2", ... 부여
+-->
+<style>
+  .sb-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, sans-serif;
+    word-break: keep-all;
+  }
+  .sb-steps[data-steps="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sb-steps[data-steps="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sb-steps[data-steps="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+
+  .sb-step {
+    position: relative;
+    padding: 20px 16px 16px 0;
+    border-top: 2px solid #D1D5DB;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .sb-step.is-active {
+    border-top: 3px solid #1E3A5F;
+    padding-top: 20px;
+  }
+  .sb-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    right: -12px;
+    width: 10px;
+    height: 10px;
+    border-top: 1px solid #9CA3AF;
+    border-right: 1px solid #9CA3AF;
+    transform: rotate(45deg);
+  }
+  .sb-step.is-active:not(:last-child)::after {
+    border-color: #1E3A5F;
+  }
+  .sb-step-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: #6B7280;
+    font-variant-numeric: tabular-nums;
+  }
+  .sb-step.is-active .sb-step-num {
+    color: #1E3A5F;
+  }
+  .sb-step-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #1F2937;
+  }
+  .sb-step-desc {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #4B5563;
+  }
+</style>
+
+<ol class="sb-steps" data-steps="4" style="list-style:none;margin:0;padding:0;">
+  <li class="sb-step" data-step="1">
+    <span class="sb-step-num">01</span>
+    <h3 class="sb-step-title">데이터 수집</h3>
+    <p class="sb-step-desc">원천 시스템에서 일 단위 정형 지표를 자동 추출합니다.</p>
+  </li>
+  <li class="sb-step is-active" data-step="2">
+    <span class="sb-step-num">02</span>
+    <h3 class="sb-step-title">정합성 검증</h3>
+    <p class="sb-step-desc">결측치·이상치를 자동 필터링하고 기준값과 대조합니다.</p>
+  </li>
+  <li class="sb-step" data-step="3">
+    <span class="sb-step-num">03</span>
+    <h3 class="sb-step-title">시나리오 산출</h3>
+    <p class="sb-step-desc">가정 변수 변동에 따른 핵심 지표 민감도를 계산합니다.</p>
+  </li>
+  <li class="sb-step" data-step="4">
+    <span class="sb-step-num">04</span>
+    <h3 class="sb-step-title">리포트 배포</h3>
+    <p class="sb-step-desc">단일 오프라인 HTML 및 PDF 패키지로 의사결정권자에 전달합니다.</p>
+  </li>
+</ol>

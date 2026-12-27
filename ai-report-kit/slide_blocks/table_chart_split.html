@@ -1,0 +1,111 @@
+<!--
+  ai-report-kit | slide_blocks/table_chart_split.html
+  용도: 좌측 수치 근거(표)와 우측 charts/*.js 인라인 SVG 차트를 16:9 슬라이드에 2단 배치
+  권장 글자 수 가이드:
+    - 액션 타이틀: 1줄 35자 이내
+    - 표: 최대 6행 권장 (7행 이상 시 data-density="compact" 자동 적용)
+    - 차트: AIReportCharts.<chartType>(document.getElementById("sb-chart-slot"), data, opts)
+  옵션 (Knobs):
+    - data-split="50:50|55:45" (기본 50:50)
+    - data-density="normal|compact" (기본 normal)
+-->
+<style>
+  .sb-tc-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    width: 100%;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, sans-serif;
+    --chart-surface: #FAFAFA;
+  }
+  .sb-tc-split[data-split="55:45"] {
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  }
+  .sb-tc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    border-top: 2px solid #1F2937;
+    border-bottom: 1px solid #1F2937;
+  }
+  .sb-tc-split[data-density="compact"] .sb-tc-table {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .sb-tc-table th {
+    background-color: #F3F4F6;
+    color: #1F2937;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-bottom: 1px solid #CBD5E1;
+    text-align: right;
+  }
+  .sb-tc-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #E5E7EB;
+    color: #1F2937;
+    text-align: right;
+  }
+  .sb-tc-split[data-density="compact"] .sb-tc-table th,
+  .sb-tc-split[data-density="compact"] .sb-tc-table td {
+    padding: 5px 8px;
+  }
+  .sb-tc-table th:first-child,
+  .sb-tc-table td:first-child {
+    text-align: left;
+    padding-left: 4px;
+    font-weight: 600;
+  }
+  .sb-tc-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .sb-tc-chart-slot {
+    width: 100%;
+    min-width: 0;
+  }
+</style>
+
+<div class="sb-tc-split" data-split="50:50" data-density="normal">
+  <div>
+    <table class="sb-tc-table">
+      <thead>
+        <tr>
+          <th scope="col">구분 항목</th>
+          <th scope="col">기준값</th>
+          <th scope="col">현재값</th>
+          <th scope="col">증감</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>항목 A</td>
+          <td>91.2%</td>
+          <td>94.6%</td>
+          <td>+3.4%p</td>
+        </tr>
+        <tr>
+          <td>항목 B</td>
+          <td>88.5%</td>
+          <td>86.9%</td>
+          <td>-1.6%p</td>
+        </tr>
+        <tr>
+          <td>항목 C</td>
+          <td>92.0%</td>
+          <td>96.4%</td>
+          <td>+4.4%p</td>
+        </tr>
+        <tr>
+          <td>항목 D</td>
+          <td>89.0%</td>
+          <td>91.8%</td>
+          <td>+2.8%p</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sb-tc-chart-slot" id="sb-chart-slot" aria-label="차트 마운트 슬롯"></div>
+</div>

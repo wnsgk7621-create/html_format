@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026년 49주차 주요 지표 및 공정 트렌드 리포트 — Obsidian Ops</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap" />
+  <style>
+    ::selection { background-color: #2563EB; color: #F1F5F9; }
+    @media only screen and (max-width: 680px) {
+      .outer-pad { padding: 14px 8px 24px 8px !important; }
+      .sec-pad { padding-left: 18px !important; padding-right: 18px !important; }
+      .stack-col { display: block !important; width: 100% !important; max-width: 100% !important; padding-left: 0 !important; padding-right: 0 !important; border-right: 0 !important; box-sizing: border-box !important; }
+      .stack-gap { padding-top: 16px !important; }
+      .masthead-right { text-align: left !important; padding-top: 16px !important; }
+      .masthead-bar { margin-left: 0 !important; }
+      .grid-cell { display: block !important; width: 100% !important; max-width: 100% !important; border-right: 0 !important; border-bottom: 1px solid #252D3D !important; box-sizing: border-box !important; }
+      .table-scroll { overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }
+      .header-meta { display: block !important; margin-top: 4px !important; text-align: left !important; white-space: normal !important; }
+    }
+  </style>
+</head>
+<body style="margin:0; padding:0; background-color:#0B0E14; color:#F1F5F9; font-family:'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;">
+
+  <!-- Outer Obsidian Ground -->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="outer-pad" style="background-color:#0B0E14; padding:28px 16px 40px 16px;">
+    <tr>
+      <td align="center">
+
+        <!-- Main Fab Command Sheet (Webmail Wide: 1040px) -->
+        <table role="presentation" width="1040" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:1040px; background-color:#131720; border:1px solid #242B38; border-top:3px solid #60A5FA;">
+
+          <!-- 1. Command Masthead -->
+          <tr>
+            <td class="sec-pad" style="padding:30px 36px 24px 36px; background-color:#131720; border-bottom:1px solid #252D3D;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="stack-col" valign="top" style="padding-right:24px;">
+                    <div style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; font-weight:600; letter-spacing:0.08em; color:#60A5FA; text-transform:uppercase; margin-bottom:8px;">
+                      FAB OPERATIONS · WEEKLY TELEMETRY
+                    </div>
+                    <h1 style="margin:0 0 12px 0; font-size:25px; font-weight:800; line-height:1.25; letter-spacing:-0.025em; color:#F1F5F9;">
+                      2026년 49주차 주요 지표 및 공정 트렌드 리포트
+                    </h1>
+                    <div style="font-size:13px; color:#94A3B8; line-height:1.6;">
+                      <span>집계 기간 <strong style="font-family:'JetBrains Mono', ui-monospace, monospace; font-variant-numeric:tabular-nums; color:#CBD5E1; font-weight:600;">2026.12.01 – 2026.12.07</strong></span>
+                      <span style="padding:0 10px; color:#334155;">|</span>
+                      <span>작성 <strong style="color:#CBD5E1; font-weight:600;">데이터분석팀</strong></span>
+                      <span style="padding:0 10px; color:#334155;">|</span>
+                      <span>생성 <span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-variant-numeric:tabular-nums; color:#94A3B8;">2026-12-08 08:30 KST</span></span>
+                    </div>
+                  </td>
+
+                  <!-- Right Command Status Badge + 10-Segment Bar -->
+                  <td class="stack-col masthead-right" valign="top" align="right" width="276" style="width:276px;">
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="masthead-bar" style="margin-left:auto; background-color:#1A202C; border:1px solid #252D3D; width:100%; max-width:276px;">
+                      <tr>
+                        <td style="padding:12px 16px 12px 16px;">
+                          <!-- Top Row: W49 Badge + Fulfillment Rate -->
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td align="left" valign="middle">
+                                <span style="display:inline-block; padding:3px 9px; background-color:#1E293B; border:1px solid #334155; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:15px; font-weight:700; color:#60A5FA; font-variant-numeric:tabular-nums; letter-spacing:0.02em;">W49</span>
+                                <span style="font-size:12px; color:#94A3B8; margin-left:6px;">주간 보고</span>
+                              </td>
+                              <td align="right" valign="middle" style="white-space:nowrap;">
+                                <span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:18px; font-weight:700; color:#F1F5F9; font-variant-numeric:tabular-nums;">80%</span>
+                                <span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; font-weight:600; color:#94A3B8; font-variant-numeric:tabular-nums; margin-left:3px;">(8/10)</span>
+                              </td>
+                            </tr>
+                          </table>
+
+                          <!-- 10-Segment Status Bar (7 Emerald + 1 Amber + 2 Coral) -->
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="2" border="0" style="margin-top:10px; table-layout:fixed;">
+                            <tr>
+                              <td height="8" style="height:8px; background-color:#34D399; font-size:1px; line-height:1px;">&nbsp;</td>
+                              <td height="8" style="height:8px; background-color:#34D399; font-size:1px; line-height:1px;">&nbsp;</td>
+                              <td height="8" style="height:8px; background-color:#34D399; font-size:1px; line-height:1px;">&nbsp;</td>
+                              <td height="8" style="height:8px; background-color:#34D399; font-size:1px; line-height:1px;">&nbsp;</td>
+                              <td height="8" style="height:8px; background-color:#34D399; font-size:1px; line-height:1px;">&nbsp;</td>
+                              <td height="8" style="height:8px; background-color:#34D399; font-size:1px; line-height:1px;">&nbsp;</td>
+                              <td height="8" style="height:8px; background-color:#34D399; font-size:1px; line-height:1px;">&nbsp;</td>
+                              <td height="8" style="height:8px; background-color:#FBBF24; font-size:1px; line-height:1px;">&nbsp;</td>
+                              <td height="8" style="height:8px; background-color:#FF6B6B; font-size:1px; line-height:1px;">&nbsp;</td>
+                              <td height="8" style="height:8px; background-color:#FF6B6B; font-size:1px; line-height:1px;">&nbsp;</td>
+                            </tr>
+                          </table>
+
+                          <!-- Segment Legend Footer -->
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;">
+                            <tr>
+                              <td align="left" style="font-size:12px; color:#94A3B8; white-space:nowrap;">
+                                <span style="color:#34D399; font-weight:700;">정상 7</span>
+                                <span style="color:#475569; padding:0 4px;">·</span>
+                                <span style="color:#FBBF24; font-weight:700;">주의 1</span>
+                                <span style="color:#475569; padding:0 4px;">·</span>
+                                <span style="color:#FF6B6B; font-weight:700;">이탈 2</span>
+                              </td>
+                              <td align="right" style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; font-weight:700; color:#FF6B6B; font-variant-numeric:tabular-nums; white-space:nowrap;">
+                                ▼ 20%p
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 2. Asymmetric 2-Column Hero Split (62% Critical Anomalies / 38% Summary + Watch) -->
+          <tr>
+            <td class="sec-pad" style="padding:26px 36px 28px 36px; background-color:#131720; border-bottom:1px solid #252D3D;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+                <tr>
+
+                  <!-- LEFT COLUMN (62%): 2 Critical Anomalies Side-by-Side -->
+                  <td class="stack-col" width="62%" valign="top" style="width:62%; padding-right:18px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:14px;">
+                      <tr>
+                        <td valign="bottom">
+                          <h2 style="margin:0; font-size:16px; font-weight:800; letter-spacing:-0.015em; color:#F1F5F9; line-height:1.3;">
+                            <span style="color:#FF6B6B; margin-right:6px;">●</span>관리 한계 초과 · 즉시 점검 필요 (2건)
+                          </h2>
+                        </td>
+                        <td valign="bottom" align="right" class="header-meta" style="font-size:12px; color:#94A3B8; white-space:nowrap;">
+                          <span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-variant-numeric:tabular-nums;">W42–W49</span> · 음영: UCL 초과
+                        </td>
+                      </tr>
+                    </table>
+
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+                      <tr>
+                        <!-- Critical Card 1: M-02 두께 편차 -->
+                        <td class="stack-col" width="50%" valign="top" style="width:50%; padding-right:8px;">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#1A202C; border:1px solid #3B2227; border-top:3px solid #FF6B6B;">
+                            <tr>
+                              <td style="padding:14px 16px 10px 16px;">
+                                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                                  <tr>
+                                    <td style="font-size:14px; font-weight:700; color:#F1F5F9;">
+                                      <span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; font-weight:600; color:#94A3B8; margin-right:6px;">M-02</span>두께 편차
+                                    </td>
+                                    <td align="right" style="white-space:nowrap;">
+                                      <span style="display:inline-block; padding:2px 8px; background-color:#2B181C; border:1px solid #5C2830; color:#FF6B6B; font-size:12px; font-weight:700;">점검 필요</span>
+                                    </td>
+                                  </tr>
+                                </table>
+                                <div style="margin-top:10px; font-family:'JetBrains Mono', ui-monospace, monospace; font-variant-numeric:tabular-nums; line-height:1.15;">
+                                  <span style="font-size:24px; font-weight:700; letter-spacing:-0.02em; color:#F1F5F9;">1.82</span>
+                                  <span style="font-size:13px; font-weight:500; color:#94A3B8; margin-left:3px;">µm</span>
+                                  <span style="font-size:12px; font-weight:700; color:#FF6B6B; margin-left:8px;">▲ 0.34</span>
+                                </div>
+                                <div style="margin-top:8px;">
+                                  <span style="display:inline-block; padding:2px 8px; background-color:#2B181C; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; font-weight:700; color:#FF6B6B; font-variant-numeric:tabular-nums;">UCL 초과 +0.02 µm</span>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td style="padding:6px 10px 8px 10px;">
+                                <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 132'%3E%3Crect x='12' y='10' width='256' height='30' fill='%23FF6B6B' fill-opacity='0.14'/%3E%3Cline x1='12' y1='68' x2='268' y2='68' stroke='%23252D3D' stroke-width='1'/%3E%3Cline x1='12' y1='102' x2='268' y2='102' stroke='%23334155' stroke-width='1'/%3E%3Cline x1='12' y1='40' x2='268' y2='40' stroke='%23FF6B6B' stroke-width='1.2' stroke-dasharray='4,3'/%3E%3Ctext x='16' y='34' font-family='monospace,sans-serif' font-size='10' fill='%23FF6B6B' font-weight='700'%3EUCL 1.80 µm%3C/text%3E%3Cpolygon points='18,86 53,84 88,82 123,79 158,75 193,70 228,63 262,27 262,102 18,102' fill='%23FF6B6B' fill-opacity='0.14'/%3E%3Cpolyline fill='none' stroke='%23FF6B6B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' points='18,86 53,84 88,82 123,79 158,75 193,70 228,63 262,27'/%3E%3Ccircle cx='228' cy='63' r='2.8' fill='%231A202C' stroke='%23FF6B6B' stroke-width='1.6'/%3E%3Ccircle cx='262' cy='27' r='4.6' fill='%23FF6B6B' stroke='%231A202C' stroke-width='2'/%3E%3Ctext x='252' y='23' text-anchor='end' font-family='monospace,sans-serif' font-size='11' fill='%23FF6B6B' font-weight='700'%3E1.82%3C/text%3E%3Ctext x='18' y='119' font-family='monospace,sans-serif' font-size='10' fill='%2394A3B8'%3EW42%3C/text%3E%3Ctext x='123' y='119' text-anchor='middle' font-family='monospace,sans-serif' font-size='10' fill='%2394A3B8'%3EW45%3C/text%3E%3Ctext x='228' y='119' text-anchor='middle' font-family='monospace,sans-serif' font-size='10' fill='%2394A3B8'%3EW48%3C/text%3E%3Ctext x='264' y='119' text-anchor='end' font-family='monospace,sans-serif' font-size='10' fill='%23FF6B6B' font-weight='700'%3EW49%3C/text%3E%3C/svg%3E" alt="M-02 두께 편차 최근 8주 추이" width="100%" style="display:block; width:100%; height:auto; border:0;" />
+                              </td>
+                            </tr>
+                            <tr>
+                              <td style="padding:10px 16px 13px 16px; border-top:1px solid #252D3D; font-size:12px; color:#CBD5E1; line-height:1.5;">
+                                <strong style="color:#FF6B6B; font-weight:700;">UCL <span style="font-family:'JetBrains Mono', ui-monospace, monospace;">1.80 µm</span> 초과</strong><br />
+                                <span style="color:#94A3B8;">W48(<span style="font-family:'JetBrains Mono', ui-monospace, monospace;">1.48</span>) 대비 급격한 상승</span>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+
+                        <!-- Critical Card 2: M-06 미세 이물 -->
+                        <td class="stack-col stack-gap" width="50%" valign="top" style="width:50%; padding-left:8px;">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#1A202C; border:1px solid #3B2227; border-top:3px solid #FF6B6B;">
+                            <tr>
+                              <td style="padding:14px 16px 10px 16px;">
+                                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                                  <tr>
+                                    <td style="font-size:14px; font-weight:700; color:#F1F5F9;">
+                                      <span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; font-weight:600; color:#94A3B8; margin-right:6px;">M-06</span>미세 이물
+                                    </td>
+                                    <td align="right" style="white-space:nowrap;">
+                                      <span style="display:inline-block; padding:2px 8px; background-color:#2B181C; border:1px solid #5C2830; color:#FF6B6B; font-size:12px; font-weight:700;">점검 필요</span>
+                                    </td>
+                                  </tr>
+                                </table>
+                                <div style="margin-top:10px; font-family:'JetBrains Mono', ui-monospace, monospace; font-variant-numeric:tabular-nums; line-height:1.15;">
+                                  <span style="font-size:24px; font-weight:700; letter-spacing:-0.02em; color:#F1F5F9;">24</span>
+                                  <span style="font-size:13px; font-weight:500; color:#94A3B8; margin-left:4px;">ea</span>
+                                  <span style="font-size:12px; font-weight:700; color:#FF6B6B; margin-left:8px;">▲ 9 ea</span>
+                                </div>
+                                <div style="margin-top:8px;">
+                                  <span style="display:inline-block; padding:2px 8px; background-color:#2B181C; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; font-weight:700; color:#FF6B6B; font-variant-numeric:tabular-nums;">UCL 초과 +4 ea</span>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td style="padding:6px 10px 8px 10px;">
+                                <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 132'%3E%3Crect x='12' y='10' width='256' height='36' fill='%23FF6B6B' fill-opacity='0.14'/%3E%3Cline x1='12' y1='72' x2='268' y2='72' stroke='%23252D3D' stroke-width='1'/%3E%3Cline x1='12' y1='102' x2='268' y2='102' stroke='%23334155' stroke-width='1'/%3E%3Cline x1='12' y1='46' x2='268' y2='46' stroke='%23FF6B6B' stroke-width='1.2' stroke-dasharray='4,3'/%3E%3Ctext x='16' y='40' font-family='monospace,sans-serif' font-size='10' fill='%23FF6B6B' font-weight='700'%3EUCL 20 ea%3C/text%3E%3Cpolygon points='18,83 53,79 88,85 123,80 158,77 193,72 228,61 262,25 262,102 18,102' fill='%23FF6B6B' fill-opacity='0.14'/%3E%3Cpolyline fill='none' stroke='%23FF6B6B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' points='18,83 53,79 88,85 123,80 158,77 193,72 228,61 262,25'/%3E%3Ccircle cx='228' cy='61' r='2.8' fill='%231A202C' stroke='%23FF6B6B' stroke-width='1.6'/%3E%3Ccircle cx='262' cy='25' r='4.6' fill='%23FF6B6B' stroke='%231A202C' stroke-width='2'/%3E%3Ctext x='252' y='21' text-anchor='end' font-family='monospace,sans-serif' font-size='11' fill='%23FF6B6B' font-weight='700'%3E24%3C/text%3E%3Ctext x='18' y='119' font-family='monospace,sans-serif' font-size='10' fill='%2394A3B8'%3EW42%3C/text%3E%3Ctext x='123' y='119' text-anchor='middle' font-family='monospace,sans-serif' font-size='10' fill='%2394A3B8'%3EW45%3C/text%3E%3Ctext x='228' y='119' text-anchor='middle' font-family='monospace,sans-serif' font-size='10' fill='%2394A3B8'%3EW48%3C/text%3E%3Ctext x='264' y='119' text-anchor='end' font-family='monospace,sans-serif' font-size='10' fill='%23FF6B6B' font-weight='700'%3EW49%3C/text%3E%3C/svg%3E" alt="M-06 미세 이물 최근 8주 추이" width="100%" style="display:block; width:100%; height:auto; border:0;" />
+                              </td>
+                            </tr>
+                            <tr>
+                              <td style="padding:10px 16px 13px 16px; border-top:1px solid #252D3D; font-size:12px; color:#CBD5E1; line-height:1.5;">
+                                <strong style="color:#FF6B6B; font-weight:700;">UCL <span style="font-family:'JetBrains Mono', ui-monospace, monospace;">20 ea</span> 초과</strong><br />
+                                <span style="color:#94A3B8;">W48(<span style="font-family:'JetBrains Mono', ui-monospace, monospace;">15</span>) 대비 <span style="font-family:'JetBrains Mono', ui-monospace, monospace;">+60%</span> 증가</span>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+
+                  <!-- RIGHT COLUMN (38%): 핵심 요약 + 주의 관찰 (M-04) -->
+                  <td class="stack-col stack-gap" width="38%" valign="top" style="width:38%; padding-left:4px;">
+
+                    <!-- Panel A: 핵심 요약 -->
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#1A202C; border:1px solid #252D3D; margin-bottom:14px;">
+                      <tr>
+                        <td style="padding:14px 16px 14px 16px;">
+                          <div style="font-size:14px; font-weight:800; color:#F1F5F9; letter-spacing:-0.01em; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #252D3D;">
+                            핵심 요약 <span style="font-size:12px; font-weight:500; color:#94A3B8; margin-left:6px;">W49 변동 및 조치</span>
+                          </div>
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td width="16" valign="top" style="padding:2px 0 8px 0; font-size:12px; font-weight:700; color:#FF6B6B;">●</td>
+                              <td style="padding:0 0 8px 0; font-size:13px; line-height:1.55; color:#CBD5E1;">
+                                <strong style="color:#FF6B6B; font-weight:700;">관리 한계 초과 2건 (M-02, M-06):</strong> 두께 편차(1.82 µm)와 미세 이물(24 ea)이 W48 대비 급증하며 상한(UCL)을 이탈해 즉시 원인 점검이 필요합니다.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td width="16" valign="top" style="padding:2px 0 8px 0; font-size:12px; font-weight:700; color:#FBBF24;">●</td>
+                              <td style="padding:0 0 8px 0; font-size:13px; line-height:1.55; color:#CBD5E1;">
+                                <strong style="color:#FBBF24; font-weight:700;">주의 관찰 1건 (M-04):</strong> 잔류 수분(0.48%)이 최근 3주 연속 상승하며 관리 상한(0.50%)의 96% 수준에 도달했습니다.
+                              </td>
+                            </tr>
+                            <tr>
+                              <td width="16" valign="top" style="padding:2px 0 0 0; font-size:12px; font-weight:700; color:#34D399;">●</td>
+                              <td style="padding:0; font-size:13px; line-height:1.55; color:#CBD5E1;">
+                                <strong style="color:#F1F5F9; font-weight:700;">정상 범위 유지 7건:</strong> 종합 수율(98.4%)과 설비 가동률(91.8%)은 전주 대비 개선되었으며, 재작업 비율(1.35%)도 하향 안정화 추세입니다.
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <!-- Panel B: 주의 관찰 Compact Card (M-04 잔류 수분) -->
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#1A202C; border:1px solid #3D311B; border-top:3px solid #FBBF24;">
+                      <tr>
+                        <td style="padding:12px 16px 6px 16px;">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td style="font-size:14px; font-weight:700; color:#F1F5F9;">
+                                <span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; font-weight:600; color:#94A3B8; margin-right:6px;">M-04</span>잔류 수분
+                              </td>
+                              <td align="right" style="white-space:nowrap;">
+                                <span style="display:inline-block; padding:2px 8px; background-color:#292114; border:1px solid #59441D; color:#FBBF24; font-size:12px; font-weight:700;">주의 관찰</span>
+                              </td>
+                            </tr>
+                          </table>
+                          <div style="margin-top:6px; font-family:'JetBrains Mono', ui-monospace, monospace; font-variant-numeric:tabular-nums; line-height:1.15;">
+                            <span style="font-size:20px; font-weight:700; color:#F1F5F9;">0.48</span><span style="font-size:13px; font-weight:500; color:#94A3B8; margin-left:2px;">%</span>
+                            <span style="font-size:12px; font-weight:700; color:#FF6B6B; margin-left:8px;">▲ 0.09%p</span>
+                            <span style="font-size:12px; font-weight:600; color:#FBBF24; margin-left:8px;">UCL 96%</span>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding:2px 10px 4px 10px;">
+                          <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 96'%3E%3Crect x='12' y='8' width='256' height='18' fill='%23FBBF24' fill-opacity='0.12'/%3E%3Cline x1='12' y1='52' x2='268' y2='52' stroke='%23252D3D' stroke-width='1'/%3E%3Cline x1='12' y1='76' x2='268' y2='76' stroke='%23334155' stroke-width='1'/%3E%3Cline x1='12' y1='26' x2='268' y2='26' stroke='%23FBBF24' stroke-width='1.1' stroke-dasharray='4,3'/%3E%3Ctext x='16' y='21' font-family='monospace,sans-serif' font-size='9.5' fill='%23FBBF24' font-weight='700'%3EUCL 0.50%25%3C/text%3E%3Cpolygon points='18,65 53,63 88,64 123,59 158,56 193,48 228,41 262,30 262,76 18,76' fill='%23FBBF24' fill-opacity='0.14'/%3E%3Cpolyline fill='none' stroke='%23FBBF24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' points='18,65 53,63 88,64 123,59 158,56 193,48 228,41 262,30'/%3E%3Ccircle cx='228' cy='41' r='2.5' fill='%231A202C' stroke='%23FBBF24' stroke-width='1.5'/%3E%3Ccircle cx='262' cy='30' r='4' fill='%23FBBF24' stroke='%231A202C' stroke-width='1.8'/%3E%3Ctext x='262' y='21' text-anchor='end' font-family='monospace,sans-serif' font-size='10' fill='%23FBBF24' font-weight='700'%3E0.48%25%3C/text%3E%3Ctext x='18' y='91' font-family='monospace,sans-serif' font-size='9.5' fill='%2394A3B8'%3EW42%3C/text%3E%3Ctext x='123' y='91' text-anchor='middle' font-family='monospace,sans-serif' font-size='9.5' fill='%2394A3B8'%3EW45%3C/text%3E%3Ctext x='228' y='91' text-anchor='middle' font-family='monospace,sans-serif' font-size='9.5' fill='%2394A3B8'%3EW48%3C/text%3E%3Ctext x='264' y='91' text-anchor='end' font-family='monospace,sans-serif' font-size='9.5' fill='%23FBBF24' font-weight='700'%3EW49%3C/text%3E%3C/svg%3E" alt="M-04 잔류 수분 최근 8주 추이" width="100%" style="display:block; width:100%; height:auto; border:0;" />
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding:8px 16px 11px 16px; border-top:1px solid #252D3D; font-size:12px; color:#CBD5E1; line-height:1.45;">
+                          <strong style="color:#FBBF24; font-weight:700;">UCL <span style="font-family:'JetBrains Mono', ui-monospace, monospace;">0.50%</span>의 <span style="font-family:'JetBrains Mono', ui-monospace, monospace;">96%</span> 도달</strong> · 3주 연속 상승
+                        </td>
+                      </tr>
+                    </table>
+
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 3. Full Weekly Detail Ledger Table (Placed BEFORE Normal 7 Charts) -->
+          <tr>
+            <td class="sec-pad" style="padding:28px 36px 28px 36px; background-color:#131720; border-bottom:1px solid #252D3D;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:14px;">
+                <tr>
+                  <td valign="bottom">
+                    <h2 style="margin:0; font-size:16px; font-weight:800; letter-spacing:-0.015em; color:#F1F5F9; line-height:1.3;">
+                      전체 지표 주차별 상세 수치
+                    </h2>
+                  </td>
+                  <td valign="bottom" align="right" class="header-meta" style="font-size:12px; color:#94A3B8; white-space:nowrap;">
+                    최근 4주 비교 (<span style="font-family:'JetBrains Mono', ui-monospace, monospace;">W46–W49</span>) · 확정 Lot 평균 기준
+                  </td>
+                </tr>
+              </table>
+
+              <div class="table-scroll" style="width:100%;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; border:1px solid #252D3D;">
+                  <thead>
+                    <tr>
+                      <th align="left" style="padding:11px 10px 11px 12px; background-color:#1A202C; border-bottom:2px solid #334155; font-size:12px; font-weight:700; color:#CBD5E1; text-align:left; white-space:nowrap;">지표명</th>
+                      <th align="right" style="padding:11px 10px; background-color:#1A202C; border-bottom:2px solid #334155; font-size:12px; font-weight:700; color:#CBD5E1; text-align:right; white-space:nowrap;">관리 기준 (Spec)</th>
+                      <th align="right" style="padding:11px 10px; background-color:#1A202C; border-bottom:2px solid #334155; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; font-weight:600; color:#94A3B8; text-align:right; white-space:nowrap;">W46</th>
+                      <th align="right" style="padding:11px 10px; background-color:#1A202C; border-bottom:2px solid #334155; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; font-weight:600; color:#94A3B8; text-align:right; white-space:nowrap;">W47</th>
+                      <th align="right" style="padding:11px 10px; background-color:#1A202C; border-bottom:2px solid #334155; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; font-weight:600; color:#94A3B8; text-align:right; white-space:nowrap;">W48</th>
+                      <th align="right" style="padding:11px 12px; background-color:#1E2534; border-bottom:2px solid #60A5FA; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; font-weight:700; color:#60A5FA; text-align:right; white-space:nowrap;">W49 (금주)</th>
+                      <th align="right" style="padding:11px 10px; background-color:#1A202C; border-bottom:2px solid #334155; font-size:12px; font-weight:700; color:#CBD5E1; text-align:right; white-space:nowrap;">전주 대비</th>
+                      <th align="left" style="padding:11px 12px 11px 14px; background-color:#1A202C; border-bottom:2px solid #334155; font-size:12px; font-weight:700; color:#CBD5E1; text-align:left; white-space:nowrap;">판정</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Row 1: M-01 -->
+                    <tr>
+                      <td align="left" style="padding:10px 10px 10px 12px; background-color:#131720; color:#F1F5F9; border-bottom:1px solid #252D3D; white-space:nowrap;"><span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; margin-right:8px;">M-01</span>종합 수율</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">≥ 98.0%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">98.0%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">98.1%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">98.2%</td>
+                      <td align="right" style="padding:10px 12px; background-color:#1E2534; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:13px; color:#F1F5F9; border-bottom:1px solid #252D3D; white-space:nowrap; font-weight:700;">98.4%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; border-bottom:1px solid #252D3D; white-space:nowrap; font-size:12px; font-weight:600; color:#34D399;">▲ 0.2%p</td>
+                      <td align="left" style="padding:10px 12px 10px 14px; background-color:#131720; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap; font-size:12px;"><span style="color:#34D399; margin-right:5px;">●</span>정상</td>
+                    </tr>
+                    <!-- Row 2: M-02 (Critical) -->
+                    <tr>
+                      <td align="left" style="padding:10px 10px 10px 12px; background-color:#2B181C; color:#F1F5F9; border-bottom:1px solid #3D2227; white-space:nowrap; font-weight:700;"><span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#CBD5E1; font-weight:600; margin-right:8px;">M-02</span>두께 편차</td>
+                      <td align="right" style="padding:10px 10px; background-color:#2B181C; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#CBD5E1; border-bottom:1px solid #3D2227; white-space:nowrap;">≤ 1.80 µm</td>
+                      <td align="right" style="padding:10px 10px; background-color:#2B181C; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#CBD5E1; border-bottom:1px solid #3D2227; white-space:nowrap;">1.38 µm</td>
+                      <td align="right" style="padding:10px 10px; background-color:#2B181C; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#CBD5E1; border-bottom:1px solid #3D2227; white-space:nowrap;">1.42 µm</td>
+                      <td align="right" style="padding:10px 10px; background-color:#2B181C; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#CBD5E1; border-bottom:1px solid #3D2227; white-space:nowrap;">1.48 µm</td>
+                      <td align="right" style="padding:10px 12px; background-color:#381D22; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:13px; color:#FF6B6B; border-bottom:1px solid #3D2227; white-space:nowrap; font-weight:700;">1.82 µm</td>
+                      <td align="right" style="padding:10px 10px; background-color:#2B181C; font-family:'JetBrains Mono', ui-monospace, monospace; border-bottom:1px solid #3D2227; white-space:nowrap; font-size:12px; font-weight:700; color:#FF6B6B;">▲ 0.34</td>
+                      <td align="left" style="padding:10px 12px 10px 14px; background-color:#2B181C; color:#FF6B6B; border-bottom:1px solid #3D2227; white-space:nowrap; font-size:12px; font-weight:700;"><span style="margin-right:5px;">●</span>점검 필요</td>
+                    </tr>
+                    <!-- Row 3: M-03 -->
+                    <tr>
+                      <td align="left" style="padding:10px 10px 10px 12px; background-color:#131720; color:#F1F5F9; border-bottom:1px solid #252D3D; white-space:nowrap;"><span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; margin-right:8px;">M-03</span>점도 안정성</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">40.0–44.0 cP</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">42.3 cP</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">42.1 cP</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">42.4 cP</td>
+                      <td align="right" style="padding:10px 12px; background-color:#1E2534; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:13px; color:#F1F5F9; border-bottom:1px solid #252D3D; white-space:nowrap; font-weight:700;">42.1 cP</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; border-bottom:1px solid #252D3D; white-space:nowrap; font-size:12px; font-weight:600; color:#94A3B8;">▼ 0.3</td>
+                      <td align="left" style="padding:10px 12px 10px 14px; background-color:#131720; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap; font-size:12px;"><span style="color:#34D399; margin-right:5px;">●</span>정상</td>
+                    </tr>
+                    <!-- Row 4: M-04 (Warning) -->
+                    <tr>
+                      <td align="left" style="padding:10px 10px 10px 12px; background-color:#292114; color:#F1F5F9; border-bottom:1px solid #3D311B; white-space:nowrap; font-weight:700;"><span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#CBD5E1; font-weight:600; margin-right:8px;">M-04</span>잔류 수분</td>
+                      <td align="right" style="padding:10px 10px; background-color:#292114; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#CBD5E1; border-bottom:1px solid #3D311B; white-space:nowrap;">≤ 0.50%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#292114; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#CBD5E1; border-bottom:1px solid #3D311B; white-space:nowrap;">0.31%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#292114; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#CBD5E1; border-bottom:1px solid #3D311B; white-space:nowrap;">0.35%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#292114; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#CBD5E1; border-bottom:1px solid #3D311B; white-space:nowrap;">0.39%</td>
+                      <td align="right" style="padding:10px 12px; background-color:#362B19; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:13px; color:#FBBF24; border-bottom:1px solid #3D311B; white-space:nowrap; font-weight:700;">0.48%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#292114; font-family:'JetBrains Mono', ui-monospace, monospace; border-bottom:1px solid #3D311B; white-space:nowrap; font-size:12px; font-weight:700; color:#FF6B6B;">▲ 0.09%p</td>
+                      <td align="left" style="padding:10px 12px 10px 14px; background-color:#292114; color:#FBBF24; border-bottom:1px solid #3D311B; white-space:nowrap; font-size:12px; font-weight:700;"><span style="margin-right:5px;">●</span>주의</td>
+                    </tr>
+                    <!-- Row 5: M-05 -->
+                    <tr>
+                      <td align="left" style="padding:10px 10px 10px 12px; background-color:#131720; color:#F1F5F9; border-bottom:1px solid #252D3D; white-space:nowrap;"><span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; margin-right:8px;">M-05</span>광투과율</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">≥ 93.0%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">93.8%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">94.0%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">94.2%</td>
+                      <td align="right" style="padding:10px 12px; background-color:#1E2534; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:13px; color:#F1F5F9; border-bottom:1px solid #252D3D; white-space:nowrap; font-weight:700;">94.6%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; border-bottom:1px solid #252D3D; white-space:nowrap; font-size:12px; font-weight:600; color:#34D399;">▲ 0.4%p</td>
+                      <td align="left" style="padding:10px 12px 10px 14px; background-color:#131720; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap; font-size:12px;"><span style="color:#34D399; margin-right:5px;">●</span>정상</td>
+                    </tr>
+                    <!-- Row 6: M-06 (Critical) -->
+                    <tr>
+                      <td align="left" style="padding:10px 10px 10px 12px; background-color:#2B181C; color:#F1F5F9; border-bottom:1px solid #3D2227; white-space:nowrap; font-weight:700;"><span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#CBD5E1; font-weight:600; margin-right:8px;">M-06</span>미세 이물</td>
+                      <td align="right" style="padding:10px 10px; background-color:#2B181C; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#CBD5E1; border-bottom:1px solid #3D2227; white-space:nowrap;">≤ 20 ea</td>
+                      <td align="right" style="padding:10px 10px; background-color:#2B181C; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#CBD5E1; border-bottom:1px solid #3D2227; white-space:nowrap;">11 ea</td>
+                      <td align="right" style="padding:10px 10px; background-color:#2B181C; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#CBD5E1; border-bottom:1px solid #3D2227; white-space:nowrap;">12 ea</td>
+                      <td align="right" style="padding:10px 10px; background-color:#2B181C; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#CBD5E1; border-bottom:1px solid #3D2227; white-space:nowrap;">15 ea</td>
+                      <td align="right" style="padding:10px 12px; background-color:#381D22; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:13px; color:#FF6B6B; border-bottom:1px solid #3D2227; white-space:nowrap; font-weight:700;">24 ea</td>
+                      <td align="right" style="padding:10px 10px; background-color:#2B181C; font-family:'JetBrains Mono', ui-monospace, monospace; border-bottom:1px solid #3D2227; white-space:nowrap; font-size:12px; font-weight:700; color:#FF6B6B;">▲ 9 ea</td>
+                      <td align="left" style="padding:10px 12px 10px 14px; background-color:#2B181C; color:#FF6B6B; border-bottom:1px solid #3D2227; white-space:nowrap; font-size:12px; font-weight:700;"><span style="margin-right:5px;">●</span>점검 필요</td>
+                    </tr>
+                    <!-- Row 7: M-07 -->
+                    <tr>
+                      <td align="left" style="padding:10px 10px 10px 12px; background-color:#131720; color:#F1F5F9; border-bottom:1px solid #252D3D; white-space:nowrap;"><span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; margin-right:8px;">M-07</span>선폭 균일도</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">≥ 96.5%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">97.3%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">97.1%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">97.2%</td>
+                      <td align="right" style="padding:10px 12px; background-color:#1E2534; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:13px; color:#F1F5F9; border-bottom:1px solid #252D3D; white-space:nowrap; font-weight:700;">97.1%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; border-bottom:1px solid #252D3D; white-space:nowrap; font-size:12px; font-weight:600; color:#94A3B8;">▼ 0.1%p</td>
+                      <td align="left" style="padding:10px 12px 10px 14px; background-color:#131720; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap; font-size:12px;"><span style="color:#34D399; margin-right:5px;">●</span>정상</td>
+                    </tr>
+                    <!-- Row 8: M-08 -->
+                    <tr>
+                      <td align="left" style="padding:10px 10px 10px 12px; background-color:#131720; color:#F1F5F9; border-bottom:1px solid #252D3D; white-space:nowrap;"><span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; margin-right:8px;">M-08</span>설비 가동률</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">≥ 90.0%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">89.9%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">90.4%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">90.6%</td>
+                      <td align="right" style="padding:10px 12px; background-color:#1E2534; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:13px; color:#F1F5F9; border-bottom:1px solid #252D3D; white-space:nowrap; font-weight:700;">91.8%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; border-bottom:1px solid #252D3D; white-space:nowrap; font-size:12px; font-weight:600; color:#34D399;">▲ 1.2%p</td>
+                      <td align="left" style="padding:10px 12px 10px 14px; background-color:#131720; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap; font-size:12px;"><span style="color:#34D399; margin-right:5px;">●</span>정상</td>
+                    </tr>
+                    <!-- Row 9: M-09 -->
+                    <tr>
+                      <td align="left" style="padding:10px 10px 10px 12px; background-color:#131720; color:#F1F5F9; border-bottom:1px solid #252D3D; white-space:nowrap;"><span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; margin-right:8px;">M-09</span>재작업 비율</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">≤ 2.00%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">1.72%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">1.65%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap;">1.60%</td>
+                      <td align="right" style="padding:10px 12px; background-color:#1E2534; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:13px; color:#F1F5F9; border-bottom:1px solid #252D3D; white-space:nowrap; font-weight:700;">1.35%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; border-bottom:1px solid #252D3D; white-space:nowrap; font-size:12px; font-weight:600; color:#34D399;">▼ 0.25%p</td>
+                      <td align="left" style="padding:10px 12px 10px 14px; background-color:#131720; color:#94A3B8; border-bottom:1px solid #252D3D; white-space:nowrap; font-size:12px;"><span style="color:#34D399; margin-right:5px;">●</span>정상</td>
+                    </tr>
+                    <!-- Row 10: M-10 -->
+                    <tr>
+                      <td align="left" style="padding:10px 10px 10px 12px; background-color:#131720; color:#F1F5F9; border-bottom:2px solid #334155; white-space:nowrap;"><span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; margin-right:8px;">M-10</span>출하 적기율</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:2px solid #334155; white-space:nowrap;">≥ 99.0%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:2px solid #334155; white-space:nowrap;">99.1%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:2px solid #334155; white-space:nowrap;">99.3%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; color:#94A3B8; border-bottom:2px solid #334155; white-space:nowrap;">99.2%</td>
+                      <td align="right" style="padding:10px 12px; background-color:#1E2534; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:13px; color:#F1F5F9; border-bottom:2px solid #334155; white-space:nowrap; font-weight:700;">99.2%</td>
+                      <td align="right" style="padding:10px 10px; background-color:#131720; font-family:'JetBrains Mono', ui-monospace, monospace; border-bottom:2px solid #334155; white-space:nowrap; font-size:12px; font-weight:600; color:#94A3B8;">0.0%p</td>
+                      <td align="left" style="padding:10px 12px 10px 14px; background-color:#131720; color:#94A3B8; border-bottom:2px solid #334155; white-space:nowrap; font-size:12px;"><span style="color:#34D399; margin-right:5px;">●</span>정상</td>
+                    </tr>
+                    <!-- Summary Row -->
+                    <tr>
+                      <td align="left" style="padding:12px 10px 12px 12px; background-color:#1A202C; color:#F1F5F9; white-space:nowrap; font-weight:800;">전체 요약 (10개 항목)</td>
+                      <td align="right" style="padding:12px 10px; background-color:#1A202C; color:#94A3B8; white-space:nowrap; font-weight:600; font-size:12px;">기준 충족률</td>
+                      <td align="right" style="padding:12px 10px; background-color:#1A202C; font-family:'JetBrains Mono', ui-monospace, monospace; color:#CBD5E1; white-space:nowrap; font-weight:600;">90%</td>
+                      <td align="right" style="padding:12px 10px; background-color:#1A202C; font-family:'JetBrains Mono', ui-monospace, monospace; color:#CBD5E1; white-space:nowrap; font-weight:600;">100%</td>
+                      <td align="right" style="padding:12px 10px; background-color:#1A202C; font-family:'JetBrains Mono', ui-monospace, monospace; color:#CBD5E1; white-space:nowrap; font-weight:600;">100%</td>
+                      <td align="right" style="padding:12px 12px; background-color:#1E2534; font-family:'JetBrains Mono', ui-monospace, monospace; color:#F1F5F9; white-space:nowrap; font-weight:700;">80% (8/10)</td>
+                      <td align="right" style="padding:12px 10px; background-color:#1A202C; font-family:'JetBrains Mono', ui-monospace, monospace; white-space:nowrap; font-size:12px; font-weight:700; color:#FF6B6B;">▼ 20%p</td>
+                      <td align="left" style="padding:12px 12px 12px 14px; background-color:#1A202C; color:#FF6B6B; white-space:nowrap; font-size:12px; font-weight:700;">이탈 2 · 주의 1</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Footnote -->
+              <div style="margin-top:12px; font-size:12px; line-height:1.65; color:#94A3B8;">
+                * 집계 기준: 매주 화~월(00:00–24:00) 확정 Lot 평균 기준 / 단위: 각 항목별 관리 규격 표기. 판정 기준은 정상(녹색 점), 주의(Spec 95% 도달 · 황색), 점검 필요(Spec 이탈 · 적색)로 구분하며, 전주 대비 증감 색상은 개선 방향(녹색)과 악화 방향(적색)을 반영합니다.
+              </div>
+            </td>
+          </tr>
+
+          <!-- 4. Normal 7 Metrics Strip (4x2 Dark Hairline Grid + Legend Cell) -->
+          <tr>
+            <td class="sec-pad" style="padding:28px 36px 32px 36px; background-color:#131720;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:14px;">
+                <tr>
+                  <td valign="bottom">
+                    <h2 style="margin:0; font-size:16px; font-weight:800; letter-spacing:-0.015em; color:#F1F5F9; line-height:1.3;">
+                      정상 범위 유지 항목 (7건)
+                    </h2>
+                  </td>
+                  <td valign="bottom" align="right" class="header-meta" style="font-size:12px; color:#94A3B8; white-space:nowrap;">
+                    <span style="color:#60A5FA; font-weight:700;">청색 선</span>: 전주 대비 개선 · <span style="color:#CBD5E1; font-weight:600;">회색 선</span>: 안정 유지 · 점선: 관리 기준
+                  </td>
+                </tr>
+              </table>
+
+              <!-- 4x2 Dark Hairline Grid -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed; border:1px solid #252D3D; background-color:#151A24;">
+                <!-- Row 1: M-01, M-03, M-05, M-07 -->
+                <tr>
+                  <!-- M-01 -->
+                  <td class="grid-cell" width="25%" valign="top" style="padding:14px 15px 14px 15px; border-right:1px solid #252D3D; border-bottom:1px solid #252D3D;">
+                    <div style="font-size:12px; font-weight:700; color:#CBD5E1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                      <span style="font-family:'JetBrains Mono', ui-monospace, monospace; color:#94A3B8; margin-right:5px;">M-01</span>종합 수율
+                    </div>
+                    <div style="margin-top:5px; font-family:'JetBrains Mono', ui-monospace, monospace; font-variant-numeric:tabular-nums;">
+                      <span style="font-size:17px; font-weight:700; color:#F1F5F9;">98.4%</span>
+                      <span style="font-size:12px; font-weight:700; margin-left:6px; color:#34D399;">▲ 0.2%p</span>
+                    </div>
+                    <div style="margin-top:8px;">
+                      <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 92'%3E%3Cline x1='8' y1='70' x2='202' y2='70' stroke='%23252D3D' stroke-width='1'/%3E%3Cline x1='8' y1='48' x2='202' y2='48' stroke='%2364748B' stroke-width='1' stroke-dasharray='3,3'/%3E%3Ctext x='10' y='62' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3ETarget ≥ 98.0%25%3C/text%3E%3Cpolygon points='10,45 37,42 64,44 91,37 118,34 145,32 172,27 198,21 198,70 10,70' fill='%2360A5FA' fill-opacity='0.12'/%3E%3Cpolyline fill='none' stroke='%2360A5FA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' points='10,45 37,42 64,44 91,37 118,34 145,32 172,27 198,21'/%3E%3Ccircle cx='198' cy='21' r='3.2' fill='%2360A5FA' stroke='%23151A24' stroke-width='1.5'/%3E%3Ctext x='10' y='85' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3EW42%3C/text%3E%3Ctext x='104' y='85' text-anchor='middle' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3EW45%3C/text%3E%3Ctext x='198' y='85' text-anchor='end' font-family='monospace,sans-serif' font-size='9' fill='%2360A5FA' font-weight='700'%3EW49%3C/text%3E%3C/svg%3E" alt="M-01 종합 수율 추이" width="100%" style="display:block; width:100%; height:auto; border:0;" />
+                    </div>
+                  </td>
+
+                  <!-- M-03 -->
+                  <td class="grid-cell" width="25%" valign="top" style="padding:14px 15px 14px 15px; border-right:1px solid #252D3D; border-bottom:1px solid #252D3D;">
+                    <div style="font-size:12px; font-weight:700; color:#CBD5E1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                      <span style="font-family:'JetBrains Mono', ui-monospace, monospace; color:#94A3B8; margin-right:5px;">M-03</span>점도 안정성
+                    </div>
+                    <div style="margin-top:5px; font-family:'JetBrains Mono', ui-monospace, monospace; font-variant-numeric:tabular-nums;">
+                      <span style="font-size:17px; font-weight:700; color:#F1F5F9;">42.1 cP</span>
+                      <span style="font-size:12px; font-weight:600; margin-left:6px; color:#94A3B8;">▼ 0.3</span>
+                    </div>
+                    <div style="margin-top:8px;">
+                      <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 92'%3E%3Crect x='8' y='18' width='194' height='42' fill='%2394A3B8' fill-opacity='0.08'/%3E%3Cline x1='8' y1='70' x2='202' y2='70' stroke='%23252D3D' stroke-width='1'/%3E%3Cline x1='8' y1='18' x2='202' y2='18' stroke='%2364748B' stroke-width='0.9' stroke-dasharray='3,3'/%3E%3Cline x1='8' y1='60' x2='202' y2='60' stroke='%2364748B' stroke-width='0.9' stroke-dasharray='3,3'/%3E%3Ctext x='10' y='14' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3ESpec 40.0–44.0 cP%3C/text%3E%3Cpolyline fill='none' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' points='10,40 37,37 64,42 91,38 118,36 145,39 172,35 198,39'/%3E%3Ccircle cx='198' cy='39' r='3.2' fill='%23CBD5E1' stroke='%23151A24' stroke-width='1.5'/%3E%3Ctext x='10' y='85' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3EW42%3C/text%3E%3Ctext x='104' y='85' text-anchor='middle' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3EW45%3C/text%3E%3Ctext x='198' y='85' text-anchor='end' font-family='monospace,sans-serif' font-size='9' fill='%23CBD5E1' font-weight='700'%3EW49%3C/text%3E%3C/svg%3E" alt="M-03 점도 안정성 추이" width="100%" style="display:block; width:100%; height:auto; border:0;" />
+                    </div>
+                  </td>
+
+                  <!-- M-05 -->
+                  <td class="grid-cell" width="25%" valign="top" style="padding:14px 15px 14px 15px; border-right:1px solid #252D3D; border-bottom:1px solid #252D3D;">
+                    <div style="font-size:12px; font-weight:700; color:#CBD5E1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                      <span style="font-family:'JetBrains Mono', ui-monospace, monospace; color:#94A3B8; margin-right:5px;">M-05</span>광투과율
+                    </div>
+                    <div style="margin-top:5px; font-family:'JetBrains Mono', ui-monospace, monospace; font-variant-numeric:tabular-nums;">
+                      <span style="font-size:17px; font-weight:700; color:#F1F5F9;">94.6%</span>
+                      <span style="font-size:12px; font-weight:700; margin-left:6px; color:#34D399;">▲ 0.4%p</span>
+                    </div>
+                    <div style="margin-top:8px;">
+                      <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 92'%3E%3Cline x1='8' y1='70' x2='202' y2='70' stroke='%23252D3D' stroke-width='1'/%3E%3Cline x1='8' y1='52' x2='202' y2='52' stroke='%2364748B' stroke-width='1' stroke-dasharray='3,3'/%3E%3Ctext x='10' y='65' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3ETarget ≥ 93.0%25%3C/text%3E%3Cpolygon points='10,46 37,44 64,41 91,39 118,37 145,35 172,31 198,23 198,70 10,70' fill='%2360A5FA' fill-opacity='0.12'/%3E%3Cpolyline fill='none' stroke='%2360A5FA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' points='10,46 37,44 64,41 91,39 118,37 145,35 172,31 198,23'/%3E%3Ccircle cx='198' cy='23' r='3.2' fill='%2360A5FA' stroke='%23151A24' stroke-width='1.5'/%3E%3Ctext x='10' y='85' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3EW42%3C/text%3E%3Ctext x='104' y='85' text-anchor='middle' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3EW45%3C/text%3E%3Ctext x='198' y='85' text-anchor='end' font-family='monospace,sans-serif' font-size='9' fill='%2360A5FA' font-weight='700'%3EW49%3C/text%3E%3C/svg%3E" alt="M-05 광투과율 추이" width="100%" style="display:block; width:100%; height:auto; border:0;" />
+                    </div>
+                  </td>
+
+                  <!-- M-07 -->
+                  <td class="grid-cell" width="25%" valign="top" style="padding:14px 15px 14px 15px; border-bottom:1px solid #252D3D;">
+                    <div style="font-size:12px; font-weight:700; color:#CBD5E1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                      <span style="font-family:'JetBrains Mono', ui-monospace, monospace; color:#94A3B8; margin-right:5px;">M-07</span>선폭 균일도
+                    </div>
+                    <div style="margin-top:5px; font-family:'JetBrains Mono', ui-monospace, monospace; font-variant-numeric:tabular-nums;">
+                      <span style="font-size:17px; font-weight:700; color:#F1F5F9;">97.1%</span>
+                      <span style="font-size:12px; font-weight:600; margin-left:6px; color:#94A3B8;">▼ 0.1%p</span>
+                    </div>
+                    <div style="margin-top:8px;">
+                      <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 92'%3E%3Cline x1='8' y1='70' x2='202' y2='70' stroke='%23252D3D' stroke-width='1'/%3E%3Cline x1='8' y1='49' x2='202' y2='49' stroke='%2364748B' stroke-width='1' stroke-dasharray='3,3'/%3E%3Ctext x='10' y='63' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3ETarget ≥ 96.5%25%3C/text%3E%3Cpolygon points='10,33 37,31 64,35 91,32 118,29 145,31 172,30 198,32 198,70 10,70' fill='%2394A3B8' fill-opacity='0.08'/%3E%3Cpolyline fill='none' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' points='10,33 37,31 64,35 91,32 118,29 145,31 172,30 198,32'/%3E%3Ccircle cx='198' cy='32' r='3.2' fill='%23CBD5E1' stroke='%23151A24' stroke-width='1.5'/%3E%3Ctext x='10' y='85' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3EW42%3C/text%3E%3Ctext x='104' y='85' text-anchor='middle' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3EW45%3C/text%3E%3Ctext x='198' y='85' text-anchor='end' font-family='monospace,sans-serif' font-size='9' fill='%23CBD5E1' font-weight='700'%3EW49%3C/text%3E%3C/svg%3E" alt="M-07 선폭 균일도 추이" width="100%" style="display:block; width:100%; height:auto; border:0;" />
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2: M-08, M-09, M-10 + Legend Cell -->
+                <tr>
+                  <!-- M-08 -->
+                  <td class="grid-cell" width="25%" valign="top" style="padding:14px 15px 14px 15px; border-right:1px solid #252D3D;">
+                    <div style="font-size:12px; font-weight:700; color:#CBD5E1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                      <span style="font-family:'JetBrains Mono', ui-monospace, monospace; color:#94A3B8; margin-right:5px;">M-08</span>설비 가동률
+                    </div>
+                    <div style="margin-top:5px; font-family:'JetBrains Mono', ui-monospace, monospace; font-variant-numeric:tabular-nums;">
+                      <span style="font-size:17px; font-weight:700; color:#F1F5F9;">91.8%</span>
+                      <span style="font-size:12px; font-weight:700; margin-left:6px; color:#34D399;">▲ 1.2%p</span>
+                    </div>
+                    <div style="margin-top:8px;">
+                      <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 92'%3E%3Cline x1='8' y1='70' x2='202' y2='70' stroke='%23252D3D' stroke-width='1'/%3E%3Cline x1='8' y1='44' x2='202' y2='44' stroke='%2364748B' stroke-width='1' stroke-dasharray='3,3'/%3E%3Ctext x='10' y='62' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3ETarget ≥ 90.0%25%3C/text%3E%3Cpolygon points='10,50 37,47 64,42 91,48 118,41 145,36 172,33 198,21 198,70 10,70' fill='%2360A5FA' fill-opacity='0.12'/%3E%3Cpolyline fill='none' stroke='%2360A5FA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' points='10,50 37,47 64,42 91,48 118,41 145,36 172,33 198,21'/%3E%3Ccircle cx='198' cy='21' r='3.2' fill='%2360A5FA' stroke='%23151A24' stroke-width='1.5'/%3E%3Ctext x='10' y='85' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3EW42%3C/text%3E%3Ctext x='104' y='85' text-anchor='middle' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3EW45%3C/text%3E%3Ctext x='198' y='85' text-anchor='end' font-family='monospace,sans-serif' font-size='9' fill='%2360A5FA' font-weight='700'%3EW49%3C/text%3E%3C/svg%3E" alt="M-08 설비 가동률 추이" width="100%" style="display:block; width:100%; height:auto; border:0;" />
+                    </div>
+                  </td>
+
+                  <!-- M-09 -->
+                  <td class="grid-cell" width="25%" valign="top" style="padding:14px 15px 14px 15px; border-right:1px solid #252D3D;">
+                    <div style="font-size:12px; font-weight:700; color:#CBD5E1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                      <span style="font-family:'JetBrains Mono', ui-monospace, monospace; color:#94A3B8; margin-right:5px;">M-09</span>재작업 비율
+                    </div>
+                    <div style="margin-top:5px; font-family:'JetBrains Mono', ui-monospace, monospace; font-variant-numeric:tabular-nums;">
+                      <span style="font-size:17px; font-weight:700; color:#F1F5F9;">1.35%</span>
+                      <span style="font-size:12px; font-weight:700; margin-left:6px; color:#34D399;">▼ 0.25%p</span>
+                    </div>
+                    <div style="margin-top:8px;">
+                      <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 92'%3E%3Cline x1='8' y1='70' x2='202' y2='70' stroke='%23252D3D' stroke-width='1'/%3E%3Cline x1='8' y1='22' x2='202' y2='22' stroke='%2364748B' stroke-width='1' stroke-dasharray='3,3'/%3E%3Ctext x='10' y='17' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3EUCL ≤ 2.00%25%3C/text%3E%3Cpolygon points='10,32 37,35 64,38 91,37 118,44 145,46 172,50 198,58 198,70 10,70' fill='%2360A5FA' fill-opacity='0.12'/%3E%3Cpolyline fill='none' stroke='%2360A5FA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' points='10,32 37,35 64,38 91,37 118,44 145,46 172,50 198,58'/%3E%3Ccircle cx='198' cy='58' r='3.2' fill='%2360A5FA' stroke='%23151A24' stroke-width='1.5'/%3E%3Ctext x='10' y='85' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3EW42%3C/text%3E%3Ctext x='104' y='85' text-anchor='middle' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3EW45%3C/text%3E%3Ctext x='198' y='85' text-anchor='end' font-family='monospace,sans-serif' font-size='9' fill='%2360A5FA' font-weight='700'%3EW49%3C/text%3E%3C/svg%3E" alt="M-09 재작업 비율 추이" width="100%" style="display:block; width:100%; height:auto; border:0;" />
+                    </div>
+                  </td>
+
+                  <!-- M-10 -->
+                  <td class="grid-cell" width="25%" valign="top" style="padding:14px 15px 14px 15px; border-right:1px solid #252D3D;">
+                    <div style="font-size:12px; font-weight:700; color:#CBD5E1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                      <span style="font-family:'JetBrains Mono', ui-monospace, monospace; color:#94A3B8; margin-right:5px;">M-10</span>출하 적기율
+                    </div>
+                    <div style="margin-top:5px; font-family:'JetBrains Mono', ui-monospace, monospace; font-variant-numeric:tabular-nums;">
+                      <span style="font-size:17px; font-weight:700; color:#F1F5F9;">99.2%</span>
+                      <span style="font-size:12px; font-weight:600; margin-left:6px; color:#94A3B8;">0.0%p</span>
+                    </div>
+                    <div style="margin-top:8px;">
+                      <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 92'%3E%3Cline x1='8' y1='70' x2='202' y2='70' stroke='%23252D3D' stroke-width='1'/%3E%3Cline x1='8' y1='42' x2='202' y2='42' stroke='%2364748B' stroke-width='1' stroke-dasharray='3,3'/%3E%3Ctext x='10' y='57' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3ETarget ≥ 99.0%25%3C/text%3E%3Cpolygon points='10,27 37,25 64,28 91,26 118,27 145,24 172,25 198,25 198,70 10,70' fill='%2394A3B8' fill-opacity='0.08'/%3E%3Cpolyline fill='none' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' points='10,27 37,25 64,28 91,26 118,27 145,24 172,25 198,25'/%3E%3Ccircle cx='198' cy='25' r='3.2' fill='%23CBD5E1' stroke='%23151A24' stroke-width='1.5'/%3E%3Ctext x='10' y='85' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3EW42%3C/text%3E%3Ctext x='104' y='85' text-anchor='middle' font-family='monospace,sans-serif' font-size='9' fill='%2394A3B8'%3EW45%3C/text%3E%3Ctext x='198' y='85' text-anchor='end' font-family='monospace,sans-serif' font-size='9' fill='%23CBD5E1' font-weight='700'%3EW49%3C/text%3E%3C/svg%3E" alt="M-10 출하 적기율 추이" width="100%" style="display:block; width:100%; height:auto; border:0;" />
+                    </div>
+                  </td>
+
+                  <!-- Cell 8: Legend Cell -->
+                  <td class="grid-cell" width="25%" valign="middle" style="padding:16px 16px; background-color:#1A202C;">
+                    <div style="font-size:12px; font-weight:700; color:#F1F5F9; margin-bottom:10px; letter-spacing:-0.01em;">
+                      판정 및 색상 기준
+                    </div>
+                    <div style="font-size:12px; line-height:1.8; color:#CBD5E1;">
+                      <div><span style="color:#FF6B6B; font-weight:700; margin-right:5px;">●</span>점검 필요 · Spec 이탈</div>
+                      <div><span style="color:#FBBF24; font-weight:700; margin-right:5px;">●</span>주의 · Spec 95% 도달</div>
+                      <div><span style="color:#34D399; font-weight:700; margin-right:5px;">▲▼</span>녹색 · 지표 개선</div>
+                      <div><span style="color:#FF6B6B; font-weight:700; margin-right:5px;">▲▼</span>적색 · 지표 악화</div>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 5. Quiet Dark Footer -->
+          <tr>
+            <td class="sec-pad" style="padding:18px 36px; background-color:#1A202C; border-top:1px solid #252D3D;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="stack-col" style="font-size:12px; color:#94A3B8; line-height:1.6;">
+                    본 메일은 정기 리포트 자동화 파이프라인을 통해 생성되었습니다. 데이터 산출 기준 및 원천 로그 확인이 필요하시면 회신 부탁드립니다.
+                  </td>
+                  <td class="stack-col header-meta" align="right" valign="top" style="font-size:12px; font-weight:600; color:#CBD5E1; white-space:nowrap; padding-left:20px;">
+                    데이터분석팀 · <span style="font-family:'JetBrains Mono', ui-monospace, monospace; color:#60A5FA;">W49</span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

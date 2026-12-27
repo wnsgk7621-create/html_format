@@ -1,0 +1,3326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16:9 테크 키노트 프레젠테이션 템플릿</title>
+  <meta name="description" content="오프라인 16:9 JSON 선언형 조립, 텍스트-Hairline 피규어 양방향 연동, 단계별 등장 및 발표자 노트를 지원하는 프레젠테이션 템플릿입니다.">
+  <style>
+    /* Hallmark · v2.0.0 · theme: custom · idea: "Linear and Vercel 16:9 declarative keynote deck with bidirectional isometric hairline figures" · vibe: "spacious, architectural, crisp, interactive" · paper: light · display: grotesk-heavy · accent: cool-navy · hero: 16x9-keynote-stage · signature: bidirectional-text-hairline-sync-and-four-isometric-figures */
+    /* critique: Self-contained offline 16:9 deck with 4 isometric hairline figures (hub, exploded, pipeline, loop), bidirectional bullet-figure sync, declarative split blocks, Auto-Compact, reveal steps, speaker notes, and 16in x 9in PDF print. */
+    /* waive: 44b,58 (16:9 presentation viewport, not a scrollable landing page) */
+
+    :root {
+      --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+      /* Palette: Off-white #FAFAFA keynote surface, charcoal ink, deep navy accent */
+      --color-stage-backdrop: #EAECEF;
+      --color-slide-bg: #FAFAFA;
+      --color-surface-card: #FDFDFE;
+      --color-surface-subtle: #F3F4F6;
+      --color-ink: #1F2937;
+      --color-ink-secondary: #4B5563;
+      --color-ink-muted: #6B7280;
+      --color-border: #E5E7EB;
+      --color-border-strong: #CBD5E1;
+      --color-rule-heavy: #1F2937;
+
+      /* Single Restrained Accent (Deep Navy) */
+      --color-accent: #1E3A5F;
+      --color-accent-ink: #FAFAFA;
+      --color-accent-tint: #EEF2F7;
+      --color-accent-border: #C4D2E2;
+
+      /* Semantic Tones */
+      --color-positive: #15803D;
+      --color-positive-bg: #ECFDF5;
+      --color-negative: #B91C1C;
+      --color-negative-bg: #FEF2F2;
+      --color-neutral: #374151;
+      --color-neutral-bg: #F3F4F6;
+
+      /* Hairline & Chart Surface Sync */
+      --hairline-plate: var(--color-slide-bg);
+      --hairline-edge: #27272A;
+      --hairline-mid: #B8C0CC;
+      --hairline-hi: var(--color-accent);
+      --hairline-sil: var(--hairline-edge);
+      --hairline-lo: #C8CDD5;
+      --hairline-dash: var(--hairline-mid);
+
+      /* Inline SVG Chart Tokens */
+      --chart-surface: var(--color-slide-bg);
+      --chart-ink: #1F2937;
+      --chart-muted: #6B7280;
+      --chart-grid: #E5E7EB;
+      --chart-accent: #1E3A5F;
+      --chart-dim: #62728A;
+      --chart-base: #CBD5E1;
+      --chart-base-line: #94A3B8;
+
+      /* Table Micro-Visualization Tokens (Sparkline & Heatmap) */
+      --spark-line: var(--color-accent);
+      --spark-dot: var(--color-accent);
+      --spark-track: var(--color-border);
+      --heat-good-ink: #15803D;
+      --heat-good-bg: #ECFDF5;
+      --heat-warn-ink: #B45309;
+      --heat-warn-bg: #FFFBEB;
+      --heat-alert-ink: #B91C1C;
+      --heat-alert-bg: #FEF2F2;
+
+      /* Minimalist Animated Backdrop Tokens (title & divider) */
+      --backdrop-line: #CBD5E1;
+      --backdrop-accent: #1E3A5F;
+      --backdrop-scrim: linear-gradient(to right, rgba(250, 250, 250, 0.94) 0%, rgba(250, 250, 250, 0.72) 28%, rgba(250, 250, 250, 0) 56%);
+
+      /* Spacing Scale (4px grid) */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+
+      /* Radii & Motion */
+      --radius-sm: 6px;
+      --transition-fast: 150ms ease;
+      --transition-slide: 200ms ease;
+      --transition-step: 220ms ease;
+    }
+
+    :root[data-theme="dark"] {
+      --color-stage-backdrop: #020617;
+      --color-slide-bg: #0E1628;
+      --color-surface-card: #162033;
+      --color-surface-subtle: #1B263B;
+      --color-ink: #F1F5F9;
+      --color-ink-secondary: #CBD5E1;
+      --color-ink-muted: #94A3B8;
+      --color-border: #253349;
+      --color-border-strong: #334155;
+      --color-rule-heavy: #E2E8F0;
+
+      --color-accent: #60A5FA;
+      --color-accent-ink: #0E1628;
+      --color-accent-tint: #172540;
+      --color-accent-border: #2B4570;
+
+      --color-positive: #86EFAC;
+      --color-positive-bg: #143326;
+      --color-negative: #FCA5A5;
+      --color-negative-bg: #3B181C;
+      --color-neutral: #CBD5E1;
+      --color-neutral-bg: #1B263B;
+
+      --hairline-plate: var(--color-slide-bg);
+      --hairline-edge: #E2E8F0;
+      --hairline-mid: #475569;
+      --hairline-hi: var(--color-accent);
+      --hairline-sil: var(--hairline-edge);
+      --hairline-lo: #334155;
+      --hairline-dash: var(--hairline-mid);
+
+      --chart-surface: var(--color-slide-bg);
+      --chart-ink: #F1F5F9;
+      --chart-muted: #94A3B8;
+      --chart-grid: #253349;
+      --chart-accent: #60A5FA;
+      --chart-dim: #62728A;
+      --chart-base: #334155;
+      --chart-base-line: #62728A;
+
+      --spark-line: #60A5FA;
+      --spark-dot: #93C5FD;
+      --spark-track: #334155;
+      --heat-good-ink: #86EFAC;
+      --heat-good-bg: #143326;
+      --heat-warn-ink: #FCD34D;
+      --heat-warn-bg: #362A14;
+      --heat-alert-ink: #FCA5A5;
+      --heat-alert-bg: #3B181C;
+
+      --backdrop-line: #334155;
+      --backdrop-accent: #60A5FA;
+      --backdrop-scrim: linear-gradient(to right, rgba(14, 22, 40, 0.94) 0%, rgba(14, 22, 40, 0.72) 28%, rgba(14, 22, 40, 0) 56%);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-color: var(--color-border-strong) var(--color-stage-backdrop);
+    }
+
+    ::selection {
+      background-color: var(--color-accent-border);
+      color: var(--color-ink);
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--color-stage-backdrop);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    /* =========================================================================
+       1. Screen Presentation Viewport, Progress Bar & Fixed 3-Zone Frame
+       ========================================================================= */
+    .deck-viewport {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-5) var(--space-6) var(--space-6);
+      gap: var(--space-4);
+    }
+
+    .slides-stage {
+      width: min(100%, 1180px, calc((100vh - 96px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      position: relative;
+      background-color: var(--color-slide-bg);
+      border: 1px solid var(--color-border-strong);
+      overflow: hidden;
+    }
+
+    .deck-progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--color-border);
+      z-index: 10;
+    }
+
+    .deck-progress-bar {
+      width: 100%;
+      height: 100%;
+      background-color: var(--color-accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform var(--transition-slide);
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background-color: var(--color-slide-bg);
+      padding: var(--space-10) var(--space-12) var(--space-8);
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide.is-active {
+      display: flex;
+      animation: slideFade var(--transition-slide);
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .slide-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .slide-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: var(--backdrop-scrim);
+    }
+
+    .slide-backdrop[data-backdrop-kind="matrix-ripple"] {
+      --backdrop-scrim: linear-gradient(to right, rgba(250, 250, 250, 0.68) 0%, rgba(250, 250, 250, 0.48) 32%, rgba(250, 250, 250, 0) 60%);
+    }
+
+    :root[data-theme="dark"] .slide-backdrop[data-backdrop-kind="matrix-ripple"] {
+      --backdrop-scrim: linear-gradient(to right, rgba(14, 22, 40, 0.68) 0%, rgba(14, 22, 40, 0.48) 32%, rgba(14, 22, 40, 0) 60%);
+    }
+
+    .slide-backdrop.has-figure {
+      opacity: 0.78;
+    }
+
+    .slide-backdrop svg,
+    .slide-backdrop canvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide-backdrop .cb-pulse-canvas {
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .cb-trace {
+      fill: none;
+      stroke: var(--backdrop-line);
+      stroke-width: 1;
+      opacity: 0.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .cb-node-hollow {
+      fill: var(--color-slide-bg);
+      stroke: var(--backdrop-line);
+      stroke-width: 1;
+      opacity: 0.95;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .cb-node-solid {
+      fill: var(--backdrop-line);
+      stroke: none;
+      opacity: 0.9;
+    }
+
+    .slide-header {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      padding-bottom: var(--space-3);
+    }
+
+    .slide-context {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-ink-muted);
+      line-height: 1.3;
+    }
+
+    .slide-action-title {
+      margin: 0;
+      font-size: clamp(22px, 2.3vw, 30px);
+      font-weight: 600;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--color-ink);
+      text-wrap: balance;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+
+    .slide-action-sub {
+      margin: 0;
+      font-size: 14px;
+      color: var(--color-ink-secondary);
+      line-height: 1.45;
+    }
+
+    .slide-main {
+      position: relative;
+      z-index: 1;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+      padding: var(--space-2) 0;
+    }
+
+    .slide-footer {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--color-border);
+      font-size: 12px;
+      color: var(--color-ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide-footer span:last-child {
+      font-family: var(--font-mono);
+    }
+
+    /* Auto-Compact Density Guard */
+    .slide[data-density="compact"] {
+      padding: var(--space-8) var(--space-12) var(--space-6);
+    }
+
+    .slide[data-density="compact"] .slide-action-title {
+      font-size: clamp(20px, 2vw, 26px);
+    }
+
+    .slide[data-density="compact"] .keynote-bullet,
+    .slide[data-density="compact"] .sb-compare-list li,
+    .slide[data-density="compact"] .sb-step-desc {
+      font-size: 13px;
+      line-height: 1.42;
+    }
+
+    .slide[data-density="compact"] .deck-table {
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .slide[data-density="compact"] .deck-table th,
+    .slide[data-density="compact"] .deck-table td {
+      padding: var(--space-1) var(--space-2);
+    }
+
+    .slide[data-density="compact"] .sb-compare-col {
+      padding: var(--space-4);
+      gap: var(--space-2);
+    }
+
+    .slide[data-density="compact"] .sb-kpi-value {
+      font-size: clamp(26px, 2.8vw, 36px);
+    }
+
+    /* Reveal Steps (scoped under .js-ready so content is visible with JS off) */
+    .js-ready .slide[data-reveal="true"] [data-step] {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--transition-step), transform var(--transition-step);
+    }
+
+    .js-ready .slide[data-reveal="true"] [data-step].is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       2. Keynote Archetypes (Left-Figure Default for keynote-visual)
+       ========================================================================= */
+    .layout-title {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-8);
+      align-items: center;
+      height: 100%;
+    }
+
+    .layout-title.no-figure,
+    .layout-divider.no-figure {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 820px;
+    }
+
+    .title-main {
+      margin: 0 0 var(--space-4) 0;
+      font-size: clamp(30px, 3.6vw, 46px);
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      color: var(--color-ink);
+      text-wrap: balance;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+
+    .title-sub {
+      margin: 0;
+      font-size: clamp(15px, 1.4vw, 19px);
+      color: var(--color-ink-secondary);
+      line-height: 1.55;
+    }
+
+    .layout-divider {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-8);
+      align-items: center;
+      height: 100%;
+    }
+
+    .divider-num {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-accent);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-3);
+      display: block;
+    }
+
+    .divider-title {
+      margin: 0 0 var(--space-3) 0;
+      font-size: clamp(28px, 3.3vw, 42px);
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+      color: var(--color-ink);
+      text-wrap: balance;
+    }
+
+    /* Default: Left 45% Figure, Right 55% Text */
+    .layout-keynote {
+      display: grid;
+      grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+      gap: var(--space-8);
+      align-items: center;
+      height: 100%;
+    }
+
+    /* Optional: figurePosition: "right" -> Left 55% Text, Right 45% Figure */
+    .layout-keynote.figure-right {
+      grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    }
+
+    .keynote-bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .keynote-bullet {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: var(--space-2);
+      align-items: baseline;
+      padding: var(--space-3) var(--space-3);
+      border-top: 1px solid var(--color-border);
+      border-left: 2px solid transparent;
+      font-size: clamp(14px, 1.2vw, 15.5px);
+      line-height: 1.5;
+      color: var(--color-ink);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .keynote-bullet.is-interactive {
+      cursor: pointer;
+    }
+
+    .keynote-bullet.is-interactive:hover {
+      background-color: var(--color-surface-subtle);
+    }
+
+    .keynote-bullet.is-interactive:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .keynote-bullet.is-focused {
+      background-color: var(--color-accent-tint);
+      border-left-color: var(--color-accent);
+      color: var(--color-ink);
+    }
+
+    .keynote-bullet.is-focused .bullet-idx {
+      color: var(--color-accent);
+    }
+
+    .keynote-bullets.has-focus .keynote-bullet:not(.is-focused) {
+      color: var(--color-ink-muted);
+    }
+
+    .bullet-idx {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--color-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .layout-summary {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: var(--space-8);
+      align-items: center;
+      height: 100%;
+    }
+
+    .summary-title {
+      margin: 0 0 var(--space-3) 0;
+      font-size: clamp(24px, 2.7vw, 36px);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--color-ink);
+      text-wrap: balance;
+    }
+
+    .summary-actions {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .summary-action-item {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: var(--space-3);
+      align-items: baseline;
+      padding: var(--space-4) 0;
+      border-top: 1px solid var(--color-border-strong);
+      font-size: clamp(14px, 1.25vw, 16.5px);
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--color-ink);
+    }
+
+    .summary-action-item:last-child {
+      border-bottom: 1px solid var(--color-border-strong);
+    }
+
+    .action-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       3. Declarative Split & 4 Slide Blocks (.sb-*)
+       ========================================================================= */
+    .sb-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-8);
+      align-items: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .sb-split[data-split="55:45"] { grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); }
+    .sb-split[data-split="40:60"] { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); }
+
+    .sb-slot { min-width: 0; width: 100%; }
+
+    .sb-block-caption {
+      margin: 0 0 var(--space-3) 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-ink-secondary);
+    }
+
+    .sb-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-8);
+      width: 100%;
+    }
+
+    .sb-kpi-grid[data-columns="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sb-kpi-grid[data-columns="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
+
+    .sb-kpi-item {
+      border-top: 2px solid var(--color-accent);
+      padding-top: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      min-width: 0;
+    }
+
+    .sb-kpi-label { font-size: 13px; font-weight: 600; color: var(--color-ink-muted); }
+    .sb-kpi-value { font-size: clamp(30px, 3.2vw, 42px); font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+    .sb-kpi-delta { display: inline-block; align-self: flex-start; padding: 0; border-radius: 0; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; background-color: transparent; color: var(--color-ink-muted); }
+    .sb-kpi-item[data-tone="positive"] .sb-kpi-delta { background-color: transparent; color: var(--color-positive); }
+    .sb-kpi-item[data-tone="negative"] .sb-kpi-delta { background-color: transparent; color: var(--color-negative); }
+    .sb-kpi-desc { margin: var(--space-1) 0 0 0; font-size: 13.5px; line-height: 1.5; color: var(--color-ink-secondary); }
+
+    .sb-compare { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); gap: var(--space-4); align-items: stretch; width: 100%; }
+    .sb-compare[data-split="40:60"] { grid-template-columns: minmax(0, 40fr) 72px minmax(0, 60fr); }
+    .sb-compare-col { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+    .sb-compare-col.is-asis { background-color: var(--color-surface-subtle); border-top: 2px solid var(--color-ink-muted); border-bottom: 1px solid var(--color-border); }
+    .sb-compare-col.is-tobe { background-color: var(--color-surface-card); border-top: 3px solid var(--color-accent); border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); border-left: 1px solid var(--color-border); }
+    .sb-compare-head { margin: 0; font-size: 15.5px; font-weight: 700; color: var(--color-ink); }
+    .sb-compare-col.is-asis .sb-compare-head { color: var(--color-ink-secondary); }
+    .sb-compare-col.is-tobe .sb-compare-head { color: var(--color-accent); }
+    .sb-compare-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+    .sb-compare-list li { font-size: 14px; line-height: 1.5; padding-top: var(--space-2); border-top: 1px solid var(--color-border); color: var(--color-ink); }
+    .sb-compare-col.is-asis .sb-compare-list li { color: var(--color-ink-secondary); }
+    .sb-compare-bridge { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); text-align: center; }
+    .sb-compare-arrow-label { font-size: 12px; font-weight: 600; color: var(--color-accent); line-height: 1.3; }
+
+    .sb-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); width: 100%; }
+    .sb-steps[data-steps="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .sb-steps[data-steps="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); }
+    .sb-step { position: relative; padding: var(--space-4) var(--space-3) var(--space-3) 0; border-top: 2px solid var(--color-border-strong); display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+    .sb-step.is-active { border-top: 3px solid var(--color-accent); }
+    .sb-step:not(:last-child)::after { content: ""; position: absolute; top: -6px; right: -8px; width: 8px; height: 8px; border-top: 1px solid var(--color-ink-muted); border-right: 1px solid var(--color-ink-muted); transform: rotate(45deg); }
+    .sb-step.is-active:not(:last-child)::after { border-color: var(--color-accent); }
+    .sb-step-num { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
+    .sb-step.is-active .sb-step-num { color: var(--color-accent); }
+    .sb-step-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--color-ink); line-height: 1.35; }
+    .sb-step-desc { margin: 0; font-size: 13px; line-height: 1.5; color: var(--color-ink-secondary); }
+
+    .deck-table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; border-top: 2px solid var(--color-rule-heavy); border-bottom: 1px solid var(--color-rule-heavy); }
+    .deck-table th { background-color: var(--color-surface-subtle); color: var(--color-ink); font-weight: 600; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border-strong); text-align: right; }
+    .deck-table td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border); color: var(--color-ink); text-align: right; vertical-align: middle; }
+    .deck-table td[data-status="good"] { color: var(--heat-good-ink); background-color: var(--heat-good-bg); font-weight: 600; }
+    .deck-table td[data-status="warn"] { color: var(--heat-warn-ink); background-color: var(--heat-warn-bg); font-weight: 600; }
+    .deck-table td[data-status="alert"] { color: var(--heat-alert-ink); background-color: var(--heat-alert-bg); font-weight: 600; }
+    .sparkline-svg { display: inline-block; vertical-align: middle; overflow: visible; }
+    .deck-table th:first-child, .deck-table td:first-child { text-align: left; padding-left: var(--space-1); font-weight: 600; }
+    .deck-table tbody tr:last-child td { border-bottom: none; }
+    .comp-highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+    .comp-highlight-item { font-size: 13.5px; line-height: 1.5; color: var(--color-ink-secondary); padding-left: var(--space-3); border-left: 2px solid var(--color-accent); }
+
+    /* =========================================================================
+       4. Hairline Isometric Figure Container & Dimming States
+       ========================================================================= */
+    .figure-slot {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+    }
+
+    .hl-stage {
+      width: 100%;
+      aspect-ratio: 400 / 320;
+      position: relative;
+      user-select: none;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .hl-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .hl-svg path,
+    .hl-svg polygon,
+    .hl-svg ellipse,
+    .hl-svg line {
+      fill: var(--hairline-plate);
+      stroke: var(--hairline-lo);
+      stroke-width: 1.15;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+      transition: stroke var(--transition-slide), fill var(--transition-slide);
+    }
+
+    .hl-svg .sil { stroke: var(--hairline-sil); stroke-width: 1.35; }
+    .hl-svg .hi { stroke: var(--hairline-hi); stroke-width: 1.75; }
+    .hl-svg .lo { stroke: var(--hairline-lo); stroke-width: 1; fill: none; }
+    .hl-svg .dash { fill: none; stroke: var(--hairline-dash); stroke-width: 1; stroke-dasharray: 3 3.5; }
+    .hl-svg .dash.hi { stroke: var(--hairline-hi); stroke-width: 1.35; stroke-dasharray: 4 2.5; }
+    .hl-svg .dot { fill: var(--hairline-hi); stroke: none; }
+    .hl-svg .dot.m { fill: var(--hairline-sil); }
+    .hl-svg .dot.off { fill: var(--hairline-lo); }
+
+    /* Opaque occlusion preserved: dimmed plates keep 100% opaque fill, only stroke softens */
+    .hl-svg .is-dim .sil {
+      fill: var(--hairline-plate);
+      stroke: var(--hairline-mid);
+      stroke-width: 1.15;
+    }
+
+    .hl-svg .is-dim .lo {
+      stroke: var(--color-border);
+    }
+
+    .hl-svg .is-dim .dot,
+    .hl-svg .is-dim .dot.m,
+    .hl-svg .is-dim .dot.off {
+      fill: var(--hairline-mid);
+    }
+
+    /* =========================================================================
+       5. Speaker Notes Overlay & Bottom Navigation Controls
+       ========================================================================= */
+    .notes-overlay {
+      position: absolute;
+      left: var(--space-6);
+      right: var(--space-6);
+      bottom: var(--space-6);
+      background-color: var(--color-ink);
+      color: var(--color-slide-bg);
+      padding: var(--space-4) var(--space-5);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      line-height: 1.55;
+      z-index: 20;
+      display: none;
+    }
+
+    .notes-overlay.is-open { display: block; }
+    .notes-title { font-size: 11.5px; font-weight: 700; color: var(--color-border-strong); margin-bottom: var(--space-1); display: block; }
+
+    .deck-controls {
+      width: min(100%, 1180px, calc((100vh - 96px) * 16 / 9));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .nav-group { display: flex; align-items: center; gap: var(--space-2); }
+
+    .nav-btn {
+      appearance: none;
+      height: 32px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border-strong);
+      background-color: var(--color-slide-bg);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .nav-btn:hover:not(:disabled) { background-color: var(--color-surface-subtle); border-color: var(--color-ink-muted); }
+    .nav-btn:active:not(:disabled), .nav-btn[aria-pressed="true"] { background-color: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+    .nav-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .slide-counter { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--color-ink); font-variant-numeric: tabular-nums; min-width: 64px; text-align: center; }
+    .nav-hint { font-size: 12px; color: var(--color-ink-muted); }
+    .noscript-banner { max-width: 720px; margin: var(--space-8) auto; padding: var(--space-5) var(--space-6); background-color: var(--color-slide-bg); border: 1px solid var(--color-border-strong); border-top: 2px solid var(--color-accent); font-size: 14px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-btn,
+      .deck-progress-bar,
+      .keynote-bullet,
+      .hl-svg g,
+      .js-ready .slide[data-reveal="true"] [data-step] {
+        transition: none;
+        animation: none;
+      }
+    }
+
+    /* =========================================================================
+       6. Print / 16:9 Landscape PDF (Force All Steps & Crisp Static Hairline)
+       ========================================================================= */
+    @page {
+      size: 16in 9in;
+      margin: 0;
+    }
+
+    @media print {
+      :root,
+      :root[data-theme="dark"] {
+        --color-stage-backdrop: #FAFAFA;
+        --color-slide-bg: #FAFAFA;
+        --color-surface-card: #FDFDFE;
+        --color-surface-subtle: #F3F4F6;
+        --color-ink: #1F2937;
+        --color-ink-secondary: #4B5563;
+        --color-ink-muted: #6B7280;
+        --color-border: #E5E7EB;
+        --color-border-strong: #CBD5E1;
+        --color-rule-heavy: #1F2937;
+        --color-accent: #1E3A5F;
+        --color-accent-ink: #FAFAFA;
+        --color-accent-tint: #EEF2F7;
+        --color-accent-border: #C4D2E2;
+        --color-positive: #15803D;
+        --color-positive-bg: #ECFDF5;
+        --color-negative: #B91C1C;
+        --color-negative-bg: #FEF2F2;
+        --color-neutral: #374151;
+        --color-neutral-bg: #F3F4F6;
+        --hairline-plate: #FAFAFA;
+        --hairline-edge: #27272A;
+        --hairline-mid: #B8C0CC;
+        --hairline-hi: #1E3A5F;
+        --hairline-sil: #27272A;
+        --hairline-lo: #C8CDD5;
+        --hairline-dash: #B8C0CC;
+        --chart-surface: #FAFAFA;
+        --chart-ink: #1F2937;
+        --chart-muted: #6B7280;
+        --chart-grid: #E5E7EB;
+        --chart-accent: #1E3A5F;
+        --chart-dim: #62728A;
+        --chart-base: #CBD5E1;
+        --chart-base-line: #94A3B8;
+        --spark-line: #1E3A5F;
+        --spark-dot: #1E3A5F;
+        --spark-track: #E5E7EB;
+        --heat-good-ink: #15803D;
+        --heat-good-bg: #ECFDF5;
+        --heat-warn-ink: #B45309;
+        --heat-warn-bg: #FFFBEB;
+        --heat-alert-ink: #B91C1C;
+        --heat-alert-bg: #FEF2F2;
+      }
+
+      html,
+      body {
+        background-color: var(--color-slide-bg);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .deck-viewport { display: block; min-height: 0; padding: 0; }
+      .deck-controls, .deck-progress-track, .notes-overlay { display: none; }
+      .slide-backdrop { display: none !important; }
+      .slides-stage { width: 16in; aspect-ratio: auto; border: none; overflow: visible; }
+
+      .slide,
+      .slide.is-active {
+        display: flex;
+        width: 16in;
+        height: 9in;
+        opacity: 1 !important;
+        animation: none !important;
+        border: none;
+        padding: 0.65in 0.9in 0.55in;
+        break-after: page;
+        page-break-after: always;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .slide:last-child { break-after: auto; page-break-after: auto; }
+
+      [data-step] {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .hl-svg .is-dim .sil {
+        stroke: var(--hairline-sil) !important;
+      }
+
+      .hl-svg .is-dim .lo {
+        stroke: var(--hairline-lo) !important;
+      }
+
+      .keynote-bullets.has-focus .keynote-bullet:not(.is-focused) {
+        color: var(--color-ink);
+      }
+
+      .title-main { font-size: 44pt; }
+      .title-sub { font-size: 17pt; }
+      .slide-action-title { font-size: 28pt; }
+      .sb-kpi-value { font-size: 40pt; }
+      .figure-slot { max-width: 5.2in; }
+    }
+  </style>
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner">
+      프레젠테이션 슬라이드는 브라우저 내 JavaScript로 렌더링됩니다. 스크립트를 활성화한 뒤 다시 열어 주세요.
+    </div>
+  </noscript>
+
+  <div class="deck-viewport">
+    <main class="slides-stage" id="slides-stage" aria-live="polite">
+      <div class="deck-progress-track" aria-hidden="true">
+        <div class="deck-progress-bar" id="progress-bar"></div>
+      </div>
+      <div class="notes-overlay" id="notes-overlay" role="region" aria-label="발표자 노트">
+        <span class="notes-title">발표자 노트 (N 키로 닫기)</span>
+        <div id="notes-body"></div>
+      </div>
+    </main>
+
+    <nav class="deck-controls" aria-label="슬라이드 탐색 컨트롤">
+      <div class="nav-group">
+        <button type="button" class="nav-btn" id="btn-prev" aria-label="이전 단계 또는 슬라이드">이전</button>
+        <span class="slide-counter" id="slide-counter">01 / 01</span>
+        <button type="button" class="nav-btn" id="btn-next" aria-label="다음 단계 또는 슬라이드">다음</button>
+      </div>
+      <span class="nav-hint">←/→ 단계 이동, Shift+→ 다음 슬라이드, T 테마, N 노트</span>
+      <div class="nav-group">
+        <button type="button" class="nav-btn" id="btn-theme" aria-pressed="false">테마 (T)</button>
+        <button type="button" class="nav-btn" id="btn-notes" aria-pressed="false">노트 (N)</button>
+        <button type="button" class="nav-btn" id="btn-print" aria-label="16:9 가로 PDF 인쇄">PDF 인쇄</button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    /* === AI EDITABLE ZONE START === */
+    const DECK_CONFIG = {
+      theme: "light", // "light" (#FAFAFA) | "dark" (#0F172A, 발표 중 T 키 토글 가능)
+      backdrop: "none" // "none" | "circuit-pulse" | "chip-fanout" | "matrix-ripple" (title·divider 전용)
+    };
+
+    const SLIDES_DATA = [
+      {
+        type: "title",
+        eyebrow: "2026년 4분기 기술 전략 브리핑",
+        title: "사내 플랫폼 아키텍처 전환 로드맵",
+        subtitle: "플랫폼엔지니어링팀 | 2026-12-27",
+        backdrop: "circuit-pulse",
+        figure: null,
+        notes: "오프닝 슬라이드: 중앙 허브 전환과 자동 파이프라인, 피드백 루프 고도화 배경을 30초 내로 요약합니다."
+      },
+      {
+        type: "divider",
+        eyebrow: "PART 01",
+        title: "플랫폼 코어 및 데이터 파이프라인 설계",
+        subtitle: "4단계 검증 게이트, 상시 피드백 루프, 4계층 분리 아키텍처 개요",
+        backdrop: "chip-fanout",
+        figure: null,
+        notes: "파트 1 간지: 중앙 IC 칩 팬아웃 배경(chip-fanout)으로 아키텍처 코어 설계 파트를 엽니다."
+      },
+      {
+        type: "keynote-visual",
+        eyebrow: "데이터 파이프라인",
+        title: "4단계 검증 게이트를 통과하며 데이터 무결성 99.8% 확보",
+        subtitle: "원천 적재부터 배포까지 4개 검증 게이트 자동화",
+        figure: "pipeline",
+        reveal: true,
+        bullets: [
+          "1단계 수집 게이트: 원천 시스템 6종에서 스키마 계약을 검사하며 일 단위 적재합니다.",
+          "2단계 정제 필터: 결측치·이상치 및 중복 트랜잭션을 자동 격리해 오염을 차단합니다.",
+          "3단계 집계 엔진: 전사 공통 지표 카탈로그 수식을 단일 파이프라인으로 산출합니다.",
+          "4단계 배포 게이트: 승인된 스냅샷만 보고서·시뮬레이터 패키지로 일괄 발행합니다."
+        ],
+        notes: "각 불릿이 등장할 때마다 좌측 pipeline 도형의 1~4번 게이트가 순차적으로 리프트되며 강조됩니다."
+      },
+      {
+        type: "keynote-visual",
+        eyebrow: "지속 개선 순환 체계",
+        title: "관측·진단·조정·검증의 4단계 피드백 루프 상시 가동",
+        subtitle: "중심 코어 정책 엔진 기준 4개 순환 구간 실시간 피드백",
+        figure: "loop",
+        reveal: true,
+        bullets: [
+          "관측 구간: 전 서비스 지연·오류율·자원 활용률을 1분 단위 텔레메트리로 수집합니다.",
+          "진단 구간: 기준선 대비 이탈 패턴을 자동 탐지하고 영향 도메인을 즉시 분류합니다.",
+          "조정 구간: 오토스케일링 하한과 캐시 정책을 임계치 기반으로 안전하게 조정합니다.",
+          "검증 구간: 변경 전후 지표 개선 폭을 자동 대조해 중심 코어 정책에 반영합니다."
+        ],
+        notes: "좌측 loop 도형의 시계 방향 4개 순환 구간이 우측 불릿과 1:1로 양방향 연동됩니다."
+      },
+      {
+        type: "keynote-visual",
+        eyebrow: "플랫폼 계층 설계",
+        title: "4계층 분리 구조로 배포 독립성과 복원력 확보",
+        subtitle: "인프라·데이터·도메인·인터페이스 4개 독립 계층 분리",
+        figure: "exploded",
+        figurePosition: "right",
+        reveal: true,
+        bullets: [
+          "1계층 인프라: 컨테이너·스토리지 자원을 표준 템플릿으로 격리 프로비저닝합니다.",
+          "2계층 데이터: 원천 적재와 분석 마트를 분리해 스키마 변경 영향을 차단합니다.",
+          "3계층 도메인: 핵심 비즈니스 로직과 계산 엔진을 독립 서비스로 캡슐화합니다.",
+          "4계층 인터페이스: 단일 표준 게이트웨이로 사내 앱과 보고서 채널에 제공합니다."
+        ],
+        notes: "exploded 도형의 4개 계층이 불릿 순서(0~3)에 맞춰 순차적으로 분리·강조됩니다."
+      },
+      {
+        type: "divider",
+        eyebrow: "PART 02",
+        title: "실행 로드맵 및 정량 성과 검증",
+        subtitle: "신규 아키텍처 전환 추진 절차 및 주간 지표 추이 점검",
+        backdrop: "matrix-ripple",
+        figure: null,
+        notes: "파트 전환 슬라이드: 아키텍처 개념 정리를 마치고 실행 로드맵과 주간 정량 지표 검증 섹션으로 전환합니다."
+      },
+      {
+        type: "split",
+        eyebrow: "추진 절차 및 정량 비교",
+        title: "신규 아키텍처 전환으로 핵심 항목 효율 최대 +4.4%p 개선",
+        splitRatio: "50:50",
+        reveal: true,
+        notes: "좌측 3단계 프로세스(현재 2단계 검증 진행 중)와 우측 그룹 막대 차트를 함께 제시합니다.",
+        left: {
+          block: "process_steps",
+          caption: "전환 추진 3단계",
+          activeStep: 2,
+          steps: [
+            { title: "수집", desc: "원천 지표 자동 추출 및 표준 포맷 정규화" },
+            { title: "검증", desc: "결측·이상치 필터링 및 기준값 교차 대조" },
+            { title: "배포", desc: "단일 오프라인 보고서·인쇄 패키지 일괄 배포" }
+          ]
+        },
+        right: {
+          block: "chart",
+          caption: "항목별 기준값 대비 현재값 비교",
+          chartType: "grouped_bar",
+          data: [
+            { label: "항목 A", baseline: 91.2, current: 94.6 },
+            { label: "항목 B", baseline: 88.5, current: 86.9 },
+            { label: "항목 C", baseline: 92.0, current: 96.4 },
+            { label: "항목 D", baseline: 89.0, current: 91.8 }
+          ],
+          options: { unit: "%", targetLine: 94.0, highlightIdx: 2, showDelta: true, height: 240 }
+        }
+      },
+      {
+        type: "split",
+        eyebrow: "주간 추이 및 세부 근거",
+        title: "최근 7주 연속 상승 추세 유지하며 목표선 95.0% 상회",
+        splitRatio: "50:50",
+        notes: "7행 표가 입력되어 Auto-Compact 밀도 방어가 자동으로 작동합니다.",
+        left: {
+          block: "table",
+          caption: "주차별 기준선 대비 실적 추이",
+          headers: ["주차", "기준선", "실적", "증감", "추세"],
+          rows: [
+            ["W1", "92.0%", { value: "91.8%", status: "warn" }, "-0.2%p", { trend: [92.4, 92.1, 91.9, 91.8] }],
+            ["W2", "92.5%", { value: "93.1%", status: "good" }, "+0.6%p", { trend: [91.8, 92.2, 92.8, 93.1] }],
+            ["W3", "93.0%", { value: "94.0%", status: "good" }, "+1.0%p", { trend: [93.1, 93.4, 93.7, 94.0] }],
+            ["W4", "93.2%", { value: "94.8%", status: "good" }, "+1.6%p", { trend: [94.0, 94.2, 94.5, 94.8] }],
+            ["W5", "93.5%", { value: "96.2%", status: "good" }, "+2.7%p", { trend: [94.8, 95.3, 95.8, 96.2] }],
+            ["W6", "93.8%", { value: "95.9%", status: "good" }, "+2.1%p", { trend: [96.2, 96.1, 96.0, 95.9] }],
+            ["W7", "94.0%", { value: "96.4%", status: "good" }, "+2.4%p", { trend: [95.9, 96.0, 96.2, 96.4] }]
+          ]
+        },
+        right: {
+          block: "chart",
+          caption: "기준선 vs 실적 2중 라인 트렌드",
+          chartType: "dual_line",
+          data: [
+            { x: "W1", baseline: 92.0, current: 91.8 },
+            { x: "W2", baseline: 92.5, current: 93.1 },
+            { x: "W3", baseline: 93.0, current: 94.0 },
+            { x: "W4", baseline: 93.2, current: 94.8 },
+            { x: "W5", baseline: 93.5, current: 96.2 },
+            { x: "W6", baseline: 93.8, current: 95.9 },
+            { x: "W7", baseline: 94.0, current: 96.4 }
+          ],
+          options: { unit: "%", yMin: 88, yMax: 100, targetLine: 95.0, calloutIdx: 4, height: 240 }
+        }
+      },
+      {
+        type: "summary",
+        eyebrow: "결론 및 권고 액션",
+        title: "2027년 1분기 단계적 전환 실행 계획",
+        subtitle: "리스크가 낮은 내부 배치 도메인부터 검증 후 핵심 트랜잭션으로 확대",
+        reveal: true,
+        bullets: [
+          "1월: 표준 게이트웨이 코어 클러스터 구축 및 비핵심 도메인 2종 1차 이관 완료",
+          "2월: 계층별 관측 대시보드 통합 및 장애 격리 시뮬레이션 실시",
+          "3월: 전사 핵심 서비스 6종 전환 완료 및 구형 연동 인터페이스 단계적 폐기"
+        ],
+        notes: "마무리 슬라이드: 1분기 월별 마일스톤과 의사결정 요청 사항을 명확히 짚고 질의응답으로 넘어갑니다."
+      }
+    ];
+    /* === AI EDITABLE ZONE END === */
+
+    /* =========================================================================
+       Embedded Offline Chart Library (charts/ 4종 통합 내장)
+       ========================================================================= */
+    (function registerInlineCharts() {
+      window.AIReportCharts = window.AIReportCharts || {};
+      const NS = "http://www.w3.org/2000/svg";
+      const FONT = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic",-apple-system,sans-serif';
+      const C = {
+        ink: "var(--chart-ink,#1F2937)",
+        muted: "var(--chart-muted,#6B7280)",
+        grid: "var(--chart-grid,#E5E7EB)",
+        accent: "var(--chart-accent,#1E3A5F)",
+        dim: "var(--chart-dim,#64748B)",
+        base: "var(--chart-base,#CBD5E1)",
+        baseLine: "var(--chart-base-line,#94A3B8)",
+        surface: "var(--chart-surface,#FAFAFA)",
+        pos: "var(--color-positive,#15803D)",
+        neg: "var(--color-negative,#B91C1C)"
+      };
+      const fin = (v) => (v === null || v === undefined || v === "" ? null : (Number.isFinite(Number(v)) ? Number(v) : null));
+      const finPos = (v) => { const n = fin(v); return n !== null && n > 0 ? n : 0; };
+      const mk = (tag, attrs, parent, txt) => {
+        const el = document.createElementNS(NS, tag);
+        if (attrs) Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+        if (txt !== undefined) el.textContent = String(txt);
+        if (parent) parent.appendChild(el);
+        return el;
+      };
+
+      function grouped_bar(el, data, options = {}) {
+        if (!el) return;
+        el.textContent = "";
+        const o = Object.assign({ unit: "%", targetLine: null, highlightIdx: null, showDelta: true, height: 240, width: 560, baselineLabel: "기준값", currentLabel: "현재값" }, options || {});
+        const W = fin(o.width) > 120 ? fin(o.width) : 560, H = fin(o.height) > 100 ? fin(o.height) : 240;
+        const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "그룹 막대 비교 차트", style: `display:block;max-width:100%;height:auto;font-family:${FONT};font-variant-numeric:tabular-nums;` }, el);
+        const rows = Array.isArray(data) ? data.filter((d) => d && typeof d === "object") : [];
+        const tLine = fin(o.targetLine);
+        const nums = rows.flatMap((d) => [fin(d.baseline), fin(d.current)]).filter((n) => n !== null);
+        if (tLine !== null) nums.push(tLine);
+        if (!rows.length || !nums.length) { mk("text", { x: W / 2, y: H / 2, "text-anchor": "middle", fill: C.muted, "font-size": 12.5 }, svg, "표시할 데이터가 없습니다 (—)"); return; }
+
+        const pad = { top: 38, right: 16, bottom: 32, left: 40 }, plotW = W - pad.left - pad.right, plotH = H - pad.top - pad.bottom;
+        const rawMax = Math.max(10, ...nums), rawMin = Math.min(0, ...nums), span = rawMax - rawMin || 10;
+        const yMax = Math.ceil((rawMax + span * 0.18) / 10) * 10, yMin = rawMin < 0 ? Math.floor((rawMin - span * 0.1) / 10) * 10 : 0, ySpan = yMax - yMin || 1;
+        const yOf = (v) => pad.top + plotH - ((v - yMin) / ySpan) * plotH;
+
+        let lx = W - pad.right;
+        const addLeg = (label, color, dashed) => {
+          lx -= label.length * 9 + 20;
+          if (dashed) mk("line", { x1: lx, y1: 12, x2: lx + 12, y2: 12, stroke: color, "stroke-width": 1.5, "stroke-dasharray": "3 2" }, svg);
+          else mk("rect", { x: lx, y: 7.5, width: 9, height: 9, rx: 1.5, fill: color }, svg);
+          mk("text", { x: lx + 14, y: 15.5, fill: C.muted, "font-size": 11 }, svg, label);
+          lx -= 10;
+        };
+        if (tLine !== null) addLeg(`목표 ${tLine.toFixed(1)}${o.unit || ""}`, C.ink, true);
+        addLeg(o.currentLabel, C.accent, false);
+        addLeg(o.baselineLabel, C.base, false);
+
+        for (let i = 0; i <= 4; i++) {
+          const val = yMin + (ySpan * i) / 4, y = yOf(val);
+          mk("line", { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: i === 0 ? "#CBD5E1" : C.grid, "stroke-width": 1 }, svg);
+          mk("text", { x: pad.left - 8, y: y + 3.5, "text-anchor": "end", fill: C.muted, "font-size": 11 }, svg, Math.round(val));
+        }
+
+        const slotW = plotW / rows.length, barW = Math.min(30, Math.max(12, slotW * 0.26)), gap = 5, zeroY = yOf(0);
+        const hasHi = Number.isInteger(o.highlightIdx) && o.highlightIdx >= 0 && o.highlightIdx < rows.length;
+        const deltaUnit = o.unit === "%" ? "%p" : (o.unit || "");
+        const labelGroup = mk("g", {}, svg);
+
+        rows.forEach((d, idx) => {
+          const cx = pad.left + slotW * (idx + 0.5), bVal = fin(d.baseline), cVal = fin(d.current);
+          const curFill = hasHi && idx !== o.highlightIdx ? C.dim : C.accent;
+          const drawBar = (x, val, fill, txtFill, bold) => {
+            if (val === null) { mk("text", { x: x + barW / 2, y: zeroY - 6, "text-anchor": "middle", fill: C.muted, "font-size": 11 }, labelGroup, "—"); return; }
+            const yTop = Math.min(yOf(val), zeroY), bh = Math.max(1, Math.abs(zeroY - yOf(val)));
+            mk("rect", { x: x.toFixed(1), y: yTop.toFixed(1), width: barW.toFixed(1), height: bh.toFixed(1), rx: 2, fill }, svg);
+            mk("text", { x: (x + barW / 2).toFixed(1), y: Math.max(pad.top + 8, yTop - 5).toFixed(1), "text-anchor": "middle", fill: txtFill, "font-size": 11, "font-weight": bold ? 600 : 500, style: "paint-order:stroke;stroke:var(--chart-surface,#FAFAFA);stroke-width:3px;stroke-linejoin:round;" }, labelGroup, val.toFixed(1));
+          };
+          drawBar(cx - barW - gap / 2, bVal, C.base, C.muted, false);
+          drawBar(cx + gap / 2, cVal, curFill, curFill, true);
+          if (o.showDelta && bVal !== null && cVal !== null) {
+            const diff = cVal - bVal, topY = Math.min(yOf(bVal), yOf(cVal));
+            mk("text", { x: cx.toFixed(1), y: Math.max(pad.top - 2, topY - 19).toFixed(1), "text-anchor": "middle", fill: Math.abs(diff) < 0.05 ? C.muted : (diff > 0 ? C.pos : C.neg), "font-size": 10.5, "font-weight": 600, style: "paint-order:stroke;stroke:var(--chart-surface,#FAFAFA);stroke-width:3px;" }, labelGroup, `${diff > 0 ? "+" : ""}${diff.toFixed(1)}${deltaUnit}`);
+          }
+          mk("text", { x: cx.toFixed(1), y: H - 10, "text-anchor": "middle", fill: hasHi && idx === o.highlightIdx ? C.ink : C.muted, "font-size": 11.5, "font-weight": hasHi && idx === o.highlightIdx ? 600 : 500 }, svg, d.label || `항목 ${idx + 1}`);
+        });
+        if (tLine !== null) {
+          const ty = yOf(tLine);
+          svg.insertBefore(mk("line", { x1: pad.left, y1: ty, x2: W - pad.right, y2: ty, stroke: C.ink, "stroke-width": 1.25, "stroke-dasharray": "4 3" }), labelGroup);
+        }
+        svg.appendChild(labelGroup);
+      }
+
+      function dual_line(el, data, options = {}) {
+        if (!el) return;
+        el.textContent = "";
+        const o = Object.assign({ unit: "%", yMin: null, yMax: null, targetLine: null, calloutIdx: null, height: 240, width: 560, baselineLabel: "기준선", currentLabel: "실적" }, options || {});
+        const W = fin(o.width) > 120 ? fin(o.width) : 560, H = fin(o.height) > 100 ? fin(o.height) : 240;
+        const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "2중 라인 트렌드 차트", style: `display:block;max-width:100%;height:auto;font-family:${FONT};font-variant-numeric:tabular-nums;` }, el);
+        const rows = Array.isArray(data) ? data.filter((d) => d && typeof d === "object") : [];
+        const tLine = fin(o.targetLine);
+        const nums = rows.flatMap((d) => [fin(d.baseline), fin(d.current)]).filter((n) => n !== null);
+        if (tLine !== null) nums.push(tLine);
+        if (!rows.length || !nums.length) { mk("text", { x: W / 2, y: H / 2, "text-anchor": "middle", fill: C.muted, "font-size": 12.5 }, svg, "표시할 데이터가 없습니다 (—)"); return; }
+
+        const pad = { top: 28, right: 86, bottom: 32, left: 40 }, plotW = W - pad.left - pad.right, plotH = H - pad.top - pad.bottom;
+        const minD = Math.min(...nums), maxD = Math.max(...nums), span = maxD - minD || 10;
+        const yMin = fin(o.yMin) !== null ? fin(o.yMin) : Math.floor((minD - span * 0.2) / 5) * 5;
+        const yMax = fin(o.yMax) !== null ? fin(o.yMax) : Math.ceil((maxD + span * 0.2) / 5) * 5;
+        const ySpan = yMax - yMin || 1;
+        const xOf = (i) => (rows.length === 1 ? pad.left + plotW / 2 : pad.left + (plotW * i) / (rows.length - 1));
+        const yOf = (v) => pad.top + plotH - ((v - yMin) / ySpan) * plotH;
+
+        for (let i = 0; i <= 4; i++) {
+          const val = yMin + (ySpan * i) / 4, y = yOf(val);
+          mk("line", { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: i === 0 ? "#CBD5E1" : C.grid, "stroke-width": 1 }, svg);
+          mk("text", { x: pad.left - 8, y: y + 3.5, "text-anchor": "end", fill: C.muted, "font-size": 11 }, svg, Number(val.toFixed(1)));
+        }
+        if (tLine !== null) {
+          const ty = yOf(tLine);
+          mk("line", { x1: pad.left, y1: ty, x2: W - pad.right, y2: ty, stroke: C.ink, "stroke-width": 1.15, "stroke-dasharray": "2 3" }, svg);
+          mk("text", { x: pad.left + 4, y: ty - 5, fill: C.ink, "font-size": 10.5, "font-weight": 600 }, svg, `목표 ${tLine.toFixed(1)}${o.unit || ""}`);
+        }
+        const buildPath = (key) => {
+          let d = "", open = false;
+          rows.forEach((r, i) => { const v = fin(r[key]); if (v === null) { open = false; return; } d += `${open ? "L" : "M"}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`; open = true; });
+          return d;
+        };
+        const baseD = buildPath("baseline"), curD = buildPath("current");
+        if (baseD) mk("path", { d: baseD, fill: "none", stroke: C.baseLine, "stroke-width": 1.8, "stroke-dasharray": "4 4" }, svg);
+        if (curD) mk("path", { d: curD, fill: "none", stroke: C.accent, "stroke-width": 2.2 }, svg);
+
+        let lastB = null, lastC = null;
+        rows.forEach((r, i) => {
+          const cx = xOf(i), bVal = fin(r.baseline), cVal = fin(r.current);
+          if (bVal !== null) { lastB = { y: yOf(bVal), val: bVal }; mk("circle", { cx: cx.toFixed(1), cy: lastB.y.toFixed(1), r: 2.6, fill: C.surface, stroke: C.baseLine, "stroke-width": 1.5 }, svg); }
+          if (cVal !== null) { lastC = { y: yOf(cVal), val: cVal }; mk("circle", { cx: cx.toFixed(1), cy: lastC.y.toFixed(1), r: 3.6, fill: C.accent, stroke: C.surface, "stroke-width": 1.5 }, svg); }
+          mk("text", { x: cx.toFixed(1), y: H - 10, "text-anchor": "middle", fill: C.muted, "font-size": 11.5 }, svg, r.x || `T${i + 1}`);
+        });
+        if (lastC && lastB) {
+          let cy = lastC.y, by = lastB.y;
+          if (Math.abs(cy - by) < 15) { cy += cy <= by ? -7.5 : 7.5; by += cy <= by ? 7.5 : -7.5; }
+          mk("text", { x: W - pad.right + 8, y: cy + 4, fill: C.accent, "font-size": 11.5, "font-weight": 600 }, svg, `${o.currentLabel} ${lastC.val.toFixed(1)}${o.unit || ""}`);
+          mk("text", { x: W - pad.right + 8, y: by + 4, fill: C.muted, "font-size": 11 }, svg, `${o.baselineLabel} ${lastB.val.toFixed(1)}${o.unit || ""}`);
+        }
+        if (Number.isInteger(o.calloutIdx) && o.calloutIdx >= 0 && o.calloutIdx < rows.length) {
+          const t = rows[o.calloutIdx], cVal = fin(t.current), bVal = fin(t.baseline);
+          if (cVal !== null) {
+            const cx = xOf(o.calloutIdx), cy = yOf(cVal), du = o.unit === "%" ? "%p" : (o.unit || "");
+            const diff = bVal !== null ? cVal - bVal : null;
+            const txt = `${cVal.toFixed(1)}${o.unit || ""}${diff !== null ? ` (${diff > 0 ? "+" : ""}${diff.toFixed(1)}${du})` : ""}`;
+            const bw = Math.max(82, txt.length * 6.6 + 14), bh = 22;
+            const bx = Math.min(W - pad.right - bw, Math.max(pad.left, cx - bw / 2));
+            const by = cy - bh - 10 < 4 ? cy + 10 : cy - bh - 10;
+            mk("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: 5.5, fill: "none", stroke: C.accent, "stroke-width": 1.5 }, svg);
+            mk("rect", { x: bx.toFixed(1), y: by.toFixed(1), width: bw.toFixed(1), height: bh, rx: 4, fill: C.surface, stroke: C.accent, "stroke-width": 1 }, svg);
+            mk("text", { x: (bx + bw / 2).toFixed(1), y: (by + 15).toFixed(1), "text-anchor": "middle", fill: diff !== null && Math.abs(diff) >= 0.05 ? (diff > 0 ? C.pos : C.neg) : C.ink, "font-size": 11, "font-weight": 600 }, svg, txt);
+          }
+        }
+      }
+
+      function bullet_kpi(el, data, options = {}) {
+        if (!el) return;
+        el.textContent = "";
+        const o = Object.assign({ unit: "%", higherIsBetter: true, height: "auto", width: 560 }, options || {});
+        const rows = Array.isArray(data) ? data.filter((d) => d && typeof d === "object") : [];
+        const W = fin(o.width) > 160 ? fin(o.width) : 560, rowH = 56, pad = { top: 10, right: 12, bottom: 16, left: 12 };
+        const H = o.height === "auto" || fin(o.height) === null ? Math.max(80, pad.top + rows.length * rowH + pad.bottom) : fin(o.height);
+        const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "핵심 KPI 불릿 차트", style: `display:block;max-width:100%;height:auto;font-family:${FONT};font-variant-numeric:tabular-nums;` }, el);
+        if (!rows.length) { mk("text", { x: W / 2, y: H / 2, "text-anchor": "middle", fill: C.muted, "font-size": 12.5 }, svg, "표시할 데이터가 없습니다 (—)"); return; }
+        const barX = pad.left, barW = W - pad.left - pad.right, bandH = 18, actH = 8;
+        rows.forEach((d, idx) => {
+          const y0 = pad.top + idx * rowH, val = fin(d.value), tgt = fin(d.target);
+          const ranges = Array.isArray(d.ranges) ? d.ranges.map(fin).filter((n) => n !== null).sort((a, b) => a - b) : [];
+          const maxD = Math.max(1, ...ranges, val ?? 0, tgt ?? 0), xOf = (v) => barX + Math.max(0, Math.min(1, v / maxD)) * barW;
+          mk("text", { x: barX, y: y0 + 13, fill: C.ink, "font-size": 12.5, "font-weight": 600 }, svg, d.label || `지표 ${idx + 1}`);
+          const unit = d.unit !== undefined ? d.unit : (o.unit || "");
+          const statusCol = val !== null && tgt !== null ? ((o.higherIsBetter !== false ? val >= tgt : val <= tgt) ? C.pos : C.neg) : C.ink;
+          const rt = mk("text", { x: barX + barW, y: y0 + 13, "text-anchor": "end", "font-size": 12 }, svg);
+          mk("tspan", { fill: statusCol, "font-weight": 700 }, rt, val !== null ? `${val.toFixed(1)}${unit}` : "—");
+          mk("tspan", { fill: C.muted }, rt, `  /  ${tgt !== null ? `목표 ${tgt.toFixed(1)}${unit}` : "목표 —"}`);
+          const by = y0 + 22, r0 = ranges[0] ?? maxD * 0.6, r1 = ranges[1] ?? maxD * 0.85, r2 = ranges[2] ?? maxD;
+          mk("rect", { x: barX, y: by, width: barW, height: bandH, rx: 2, fill: "#F8FAFC", stroke: "#D1D5DB", "stroke-width": 0.75 }, svg);
+          mk("rect", { x: barX, y: by, width: Math.max(0, xOf(r1) - barX).toFixed(1), height: bandH, rx: 1.5, fill: "#F1F5F9" }, svg);
+          mk("rect", { x: barX, y: by, width: Math.max(0, xOf(r0) - barX).toFixed(1), height: bandH, rx: 1.5, fill: "#E5E7EB" }, svg);
+          if (val !== null) mk("rect", { x: barX, y: by + (bandH - actH) / 2, width: Math.max(2, xOf(val) - barX).toFixed(1), height: actH, rx: 1.5, fill: C.accent }, svg);
+          if (tgt !== null) { const tx = xOf(tgt).toFixed(1); mk("line", { x1: tx, y1: by - 3, x2: tx, y2: by + bandH + 3, stroke: C.ink, "stroke-width": 2 }, svg); }
+          if (idx === rows.length - 1) [0, r0, r1, r2].forEach((tv, ti) => mk("text", { x: xOf(tv).toFixed(1), y: by + bandH + 14, "text-anchor": ti === 0 ? "start" : (ti === 3 ? "end" : "middle"), fill: C.muted, "font-size": 10.5 }, svg, Math.round(tv)));
+        });
+      }
+
+      function stacked_bar(el, data, options = {}) {
+        if (!el) return;
+        el.textContent = "";
+        const o = Object.assign({ orientation: "horizontal", showPercent: true, highlightSeriesIdx: 0, height: 220, width: 560 }, options || {});
+        const W = fin(o.width) > 160 ? fin(o.width) : 560, H = fin(o.height) > 100 ? fin(o.height) : 220;
+        const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "100% 구성비 스택 막대 차트", style: `display:block;max-width:100%;height:auto;font-family:${FONT};font-variant-numeric:tabular-nums;` }, el);
+        const cats = data && Array.isArray(data.categories) ? data.categories : [];
+        const series = data && Array.isArray(data.series) ? data.series.filter((s) => s && Array.isArray(s.values)) : [];
+        if (!cats.length || !series.length) { mk("text", { x: W / 2, y: H / 2, "text-anchor": "middle", fill: C.muted, "font-size": 12.5 }, svg, "표시할 데이터가 없습니다 (—)"); return; }
+        const grays = ["#64748B", "#CBD5E1", "#E2E8F0", "#F1F5F9"];
+        let gPtr = 0;
+        const pal = series.map((_, i) => (i === o.highlightSeriesIdx ? { fill: C.accent, txt: "#FFFFFF" } : { fill: grays[gPtr % grays.length], txt: gPtr++ === 0 ? "#FFFFFF" : C.ink }));
+        let lx = 12;
+        series.forEach((s, i) => {
+          const name = s.name || `시리즈 ${i + 1}`;
+          mk("rect", { x: lx, y: 9, width: 10, height: 10, rx: 1.5, fill: pal[i].fill }, svg);
+          mk("text", { x: lx + 14, y: 17.5, fill: i === o.highlightSeriesIdx ? C.ink : C.muted, "font-size": 11.5, "font-weight": i === o.highlightSeriesIdx ? 600 : 500 }, svg, name);
+          lx += name.length * 10 + 28;
+        });
+        const pad = { top: 34, right: 16, bottom: 24, left: 60 }, plotW = W - pad.left - pad.right, plotH = H - pad.top - pad.bottom;
+        const rowH = plotH / cats.length, barH = Math.min(28, Math.max(16, rowH * 0.58));
+        cats.forEach((cat, ci) => {
+          const total = series.reduce((a, s) => a + finPos(s.values[ci]), 0);
+          const by = pad.top + rowH * ci + (rowH - barH) / 2;
+          mk("text", { x: pad.left - 10, y: by + barH / 2 + 4, "text-anchor": "end", fill: C.ink, "font-size": 12, "font-weight": 500 }, svg, cat);
+          if (total <= 0) { mk("text", { x: pad.left + 8, y: by + barH / 2 + 4, fill: C.muted, "font-size": 11 }, svg, "—"); return; }
+          let cx = pad.left;
+          series.forEach((s, si) => {
+            const pct = (finPos(s.values[ci]) / total) * 100, sw = (pct / 100) * plotW;
+            if (sw > 0.5) {
+              mk("rect", { x: cx.toFixed(1), y: by.toFixed(1), width: sw.toFixed(1), height: barH.toFixed(1), fill: pal[si].fill }, svg);
+              if (o.showPercent && pct >= 10) mk("text", { x: (cx + sw / 2).toFixed(1), y: (by + barH / 2 + 4).toFixed(1), "text-anchor": "middle", fill: pal[si].txt, "font-size": 11, "font-weight": 600 }, svg, `${Math.round(pct)}%`);
+              cx += sw;
+            }
+          });
+        });
+        [0, 50, 100].forEach((p) => mk("text", { x: (pad.left + (p / 100) * plotW).toFixed(1), y: H - 6, "text-anchor": p === 0 ? "start" : (p === 100 ? "end" : "middle"), fill: C.muted, "font-size": 10.5 }, svg, `${p}%`));
+      }
+
+      Object.assign(window.AIReportCharts, {
+        grouped_bar, groupedBar: grouped_bar,
+        dual_line, dualLine: dual_line,
+        bullet_kpi, bulletKpi: bullet_kpi,
+        stacked_bar, stackedBar: stacked_bar
+      });
+    })();
+
+    /* =========================================================================
+       Offline Hairline Isometric Engine (Hub, Exploded, Pipeline, Loop)
+       5:4 viewBox (400x320), --hairline-plate sync, bidirectional setFocus/onSelect
+       ========================================================================= */
+    const HairlineMini = (() => {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const r2 = (n) => Math.round(n * 100) / 100;
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeLift = (t) => (t <= 0 ? 0 : (t >= 1 ? 1 : 1 - (1 - t) ** 3 * (1 - 0.28 * t)));
+      const reducedMotion = () => typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const Cam = (azDeg, k, S) => { const a = (azDeg * Math.PI) / 180; return { ca: Math.cos(a), sa: Math.sin(a), k, S, ox: 200, oy: 160 }; };
+      const rawProj = (C, x, y, z) => [(x * C.ca - y * C.sa) * C.S, ((x * C.sa + y * C.ca) * C.k - z) * C.S];
+      const fit = (C, pts, cx, cy) => {
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        pts.forEach(([x, y, z]) => { const [sx, sy] = rawProj(C, x, y, z); minX = Math.min(minX, sx); maxX = Math.max(maxX, sx); minY = Math.min(minY, sy); maxY = Math.max(maxY, sy); });
+        C.ox = cx - (minX + maxX) / 2; C.oy = cy - (minY + maxY) / 2;
+      };
+      const proj = (C) => (x, y, z) => { const [sx, sy] = rawProj(C, x, y, z); return [r2(C.ox + sx), r2(C.oy + sy)]; };
+      const unproj = (C, sx, sy, z) => { const px = (sx - C.ox) / C.S, py = ((sy - C.oy) / C.S + z) / C.k; return [px * C.ca + py * C.sa, -px * C.sa + py * C.ca]; };
+      const facing = (C) => (s) => s.nu * C.sa + s.nv * C.ca > 0;
+      const rrect = (u0, v0, u1, v1, r, n = 5) => {
+        const rad = Math.max(0.1, Math.min(r, (u1 - u0) / 2, (v1 - v0) / 2));
+        const corners = [[u1 - rad, v0 + rad, -Math.PI / 2, 0], [u1 - rad, v1 - rad, 0, Math.PI / 2], [u0 + rad, v1 - rad, Math.PI / 2, Math.PI], [u0 + rad, v0 + rad, Math.PI, Math.PI * 1.5]];
+        const out = [];
+        corners.forEach(([cx, cy, a0, a1]) => { for (let i = 0; i <= n; i++) { const a = lerp(a0, a1, i / n), nu = Math.cos(a), nv = Math.sin(a); out.push({ u: cx + rad * nu, v: cy + rad * nv, nu, nv }); } });
+        return out;
+      };
+      const rings = (x0, y0, x1, y1, r, b) => [rrect(x0, y0, x1, y1, r, 5), rrect(x0 + b, y0 + b, x1 - b, y1 - b, Math.max(0.2, r - b), 5)];
+      const ringAt = (P, ring, z) => ring.map((s) => P(s.u, s.v, z));
+      const hull = (pts) => {
+        const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+        if (p.length <= 2) return p;
+        const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+        const lo = [], hi = [];
+        for (const pt of p) { while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], pt) <= 0) lo.pop(); lo.push(pt); }
+        for (let i = p.length - 1; i >= 0; i--) { const pt = p[i]; while (hi.length >= 2 && cross(hi[hi.length - 2], hi[hi.length - 1], pt) <= 0) hi.pop(); hi.push(pt); }
+        lo.pop(); hi.pop(); return lo.concat(hi);
+      };
+      const run = (ring, keep) => {
+        const flags = ring.map(keep), n = ring.length;
+        let start = -1;
+        for (let i = 0; i < n; i++) if (flags[i] && !flags[(i - 1 + n) % n]) { start = i; break; }
+        if (start < 0) return ring.filter(keep);
+        const out = [];
+        for (let k = 0; k < n; k++) { const idx = (start + k) % n; if (!flags[idx]) break; out.push(ring[idx]); }
+        return out;
+      };
+      const poly = (pts) => (pts.length ? "M" + pts.map((p) => `${p[0]},${p[1]}`).join("L") + "Z" : "");
+      const open = (pts) => (pts.length ? "M" + pts.map((p) => `${p[0]},${p[1]}`).join("L") : "");
+      const seg = (a, b) => `M${a[0]},${a[1]}L${b[0]},${b[1]}`;
+      const prism = (P, front, ring, inner, z0, z1) => ({ sil: poly(hull(ringAt(P, ring, z0).concat(ringAt(P, ring, z1)))), crease: open(ringAt(P, run(inner, front), z1)) });
+      const mk = (tag, attrs, parent) => { const el = document.createElementNS(SVG_NS, tag); Object.entries(attrs || {}).forEach(([k, v]) => el.setAttribute(k, String(v))); if (parent) parent.appendChild(el); return el; };
+      const solid = (parent) => { const g = mk("g", {}, parent); return { g, sil: mk("path", { class: "sil" }, g), cr: mk("path", { class: "lo" }, g) }; };
+      const put = (s, paths) => { s.sil.setAttribute("d", paths.sil); s.cr.setAttribute("d", paths.crease); };
+      const flatDot = (parent, C, r, cls) => mk("ellipse", { rx: r2(r * C.S), ry: r2(r * C.S * C.k), class: cls || "dot" }, parent);
+      const place = (el, pt) => { el.setAttribute("cx", String(pt[0])); el.setAttribute("cy", String(pt[1])); };
+      const tween = (v, dur = 700) => ({ from: v, to: v, start: 0, dur, delay: 0 });
+      const tval = (tw, now) => { if (reducedMotion()) return tw.to; const e = now - tw.start - tw.delay; return e <= 0 ? tw.from : (e >= tw.dur ? tw.to : lerp(tw.from, tw.to, easeLift(e / tw.dur))); };
+      const tset = (tw, to, now, delay = 0) => { if (Math.abs(tw.to - to) < 1e-4) return; tw.from = tval(tw, now); tw.to = to; tw.start = now; tw.delay = delay; };
+      const tdone = (tw, now) => reducedMotion() || now - tw.start - tw.delay >= tw.dur;
+
+      function createLoop(stage, onTick, hitTest, onHover, onClick, onLeave) {
+        let raf = 0;
+        const step = (now) => { raf = 0; if (onTick(now)) raf = requestAnimationFrame(step); };
+        const wake = () => { if (!raf) raf = requestAnimationFrame(step); };
+        const toVB = (e) => { const r = stage.getBoundingClientRect(); return r.width && r.height ? [((e.clientX - r.left) / r.width) * 400, ((e.clientY - r.top) / r.height) * 320] : null; };
+        stage.addEventListener("pointermove", (e) => { const pt = toVB(e); if (pt) { onHover(hitTest(pt), performance.now()); wake(); } });
+        stage.addEventListener("click", (e) => { const pt = toVB(e); if (pt) { const idx = hitTest(pt); if (idx !== null) { onClick(idx, performance.now()); wake(); } } });
+        stage.addEventListener("pointerleave", () => { onLeave(performance.now()); wake(); });
+        onTick(performance.now());
+        return wake;
+      }
+
+      /* 1. HUB: Index 0..3 = 4 outer nodes, null = central core at rest */
+      function mountHub(stage, opts) {
+        const svg = mk("svg", { viewBox: "0 0 400 320", class: "hl-svg", "aria-hidden": "true" }, stage);
+        const C = Cam(45, 0.5, 1.82);
+        const nodesDef = [
+          { idx: 0, x: 0, y: -62, w: 30, h: 30, zRest: 2, zLift: 18, r: 6 },
+          { idx: 1, x: -62, y: 0, w: 30, h: 30, zRest: 2, zLift: 18, r: 6 },
+          { idx: -1, x: 0, y: 0, w: 46, h: 46, zRest: 12, zLift: 22, r: 9, isCore: true },
+          { idx: 2, x: 62, y: 0, w: 30, h: 30, zRest: 2, zLift: 18, r: 6 },
+          { idx: 3, x: 0, y: 62, w: 30, h: 30, zRest: 2, zLift: 18, r: 6 }
+        ];
+        fit(C, nodesDef.flatMap((n) => [[n.x - n.w / 2, n.y - n.h / 2, 0], [n.x + n.w / 2, n.y + n.h / 2, n.zLift + 16]]), 200, 168);
+        const P = proj(C), front = facing(C);
+        const traceGroup = mk("g", {}, svg);
+        const traceDefs = [
+          { idx: 0, a: [0, -23], b: [0, -47] },
+          { idx: 1, a: [-23, 0], b: [-47, 0] },
+          { idx: 2, a: [23, 0], b: [47, 0] },
+          { idx: 3, a: [0, 23], b: [0, 47] }
+        ];
+        const traceEls = traceDefs.map((t) => ({ idx: t.idx, el: mk("path", { class: "dash", d: seg(P(t.a[0], t.a[1], 0), P(t.b[0], t.b[1], 0)) }, traceGroup) }));
+
+        const items = nodesDef.slice().sort((a, b) => (a.x + a.y) - (b.x + b.y)).map((n) => {
+          const [outer, inner] = rings(n.x - n.w / 2, n.y - n.h / 2, n.x + n.w / 2, n.y + n.h / 2, n.r, 1.8);
+          const wrap = mk("g", {}, svg);
+          const drop = mk("path", { class: "dash" }, wrap);
+          const s = solid(wrap);
+          const dot = flatDot(wrap, C, n.isCore ? 2.4 : 1.8, n.isCore ? "dot" : "dot off");
+          return { def: n, outer, inner, wrap, drop, solid: s, dot, tw: tween(n.zRest, 700), lastKey: "" };
+        });
+
+        let externalFocus = null, hoverFocus = null;
+        const activeIdx = () => (hoverFocus !== null ? hoverFocus : externalFocus);
+
+        const applyTargets = (now) => {
+          const cur = activeIdx();
+          items.forEach((it) => {
+            const targetZ = cur === null ? it.def.zRest : (it.def.idx === cur ? it.def.zLift : (it.def.isCore ? 8 : it.def.zRest));
+            tset(it.tw, targetZ, now, it.def.idx === cur ? 0 : 40);
+          });
+        };
+
+        const draw = (now) => {
+          let moving = false;
+          const cur = activeIdx();
+          traceEls.forEach((t) => t.el.classList.toggle("hi", cur === t.idx));
+          items.forEach((it) => {
+            const z = tval(it.tw, now); if (!tdone(it.tw, now)) moving = true;
+            const isHi = cur === null ? Boolean(it.def.isCore) : it.def.idx === cur;
+            const isDim = cur !== null && !isHi && !it.def.isCore;
+            const key = `${r2(z)}|${isHi}|${isDim}`;
+            if (it.lastKey !== key) {
+              const th = it.def.isCore ? 14 : 10;
+              put(it.solid, prism(P, front, it.outer, it.inner, z, z + th));
+              it.solid.sil.classList.toggle("hi", isHi);
+              it.wrap.classList.toggle("is-dim", isDim);
+              it.dot.setAttribute("class", isHi ? "dot" : (it.def.isCore ? "dot m" : "dot off"));
+              place(it.dot, P(it.def.x, it.def.y, z + th));
+              it.drop.setAttribute("d", z > 1 ? seg(P(it.def.x, it.def.y, 0), P(it.def.x, it.def.y, z)) : "");
+              it.lastKey = key;
+            }
+          });
+          return moving;
+        };
+
+        const hitTest = ([sx, sy]) => {
+          const [wx, wy] = unproj(C, sx, sy, 6);
+          let best = null, bestD = 38;
+          nodesDef.forEach((n) => {
+            if (n.idx < 0) return;
+            const d = Math.hypot(wx - n.x, wy - n.y);
+            if (d < bestD) { bestD = d; best = n.idx; }
+          });
+          return best;
+        };
+
+        const wake = createLoop(
+          stage, draw, hitTest,
+          (idx, now) => { hoverFocus = idx; applyTargets(now); },
+          (idx, now) => { externalFocus = idx; applyTargets(now); if (opts.onSelect) opts.onSelect(idx); },
+          (now) => { hoverFocus = null; applyTargets(now); }
+        );
+
+        return {
+          setFocus(idx) { externalFocus = idx === null || idx === undefined ? null : (idx % 4); applyTargets(performance.now()); wake(); },
+          reset() { externalFocus = null; hoverFocus = null; applyTargets(performance.now()); wake(); }
+        };
+      }
+
+      /* 2. EXPLODED: Index 0..3 = 4 stacked layers bottom-to-top */
+      function mountExploded(stage, opts) {
+        const svg = mk("svg", { viewBox: "0 0 400 320", class: "hl-svg", "aria-hidden": "true" }, stage);
+        const C = Cam(45, 0.5, 1.72), N = 4, gap = 22, th = 8, W = 74, H = 74;
+        fit(C, [[-W / 2, -H / 2, 0], [W / 2, H / 2, (N - 1) * gap + 34]], 200, 166);
+        const P = proj(C), front = facing(C);
+        const guides = [[-W / 2 + 8, -H / 2 + 8], [W / 2 - 8, -H / 2 + 8], [-W / 2 + 8, H / 2 - 8]];
+        const gGroup = mk("g", {}, svg), gPaths = guides.map(() => mk("path", { class: "dash" }, gGroup));
+        const [outer, inner] = rings(-W / 2, -H / 2, W / 2, H / 2, 10, 2.0);
+        const layers = Array.from({ length: N }, (_, i) => {
+          const wrap = mk("g", {}, svg);
+          const s = solid(wrap);
+          const dots = Array.from({ length: i + 1 }, () => flatDot(wrap, C, 1.7, i === N - 1 ? "dot" : "dot off"));
+          return { idx: i, wrap, solid: s, dots, tw: tween(i * gap, 700), lastKey: "" };
+        });
+
+        let externalFocus = null, hoverFocus = null;
+        const activeIdx = () => (hoverFocus !== null ? hoverFocus : externalFocus);
+
+        const applyTargets = (now) => {
+          const cur = activeIdx();
+          layers.forEach((ly) => {
+            const baseZ = ly.idx * gap;
+            const offset = cur === null ? 0 : (ly.idx > cur ? 16 : (ly.idx === cur ? 6 : -4));
+            const delay = cur === null ? Math.abs(ly.idx - (N - 1)) * 35 : Math.abs(ly.idx - cur) * 45;
+            tset(ly.tw, Math.max(0, baseZ + offset), now, delay);
+          });
+        };
+
+        const draw = (now) => {
+          let moving = false, zMin = Infinity, zMax = -Infinity;
+          const cur = activeIdx();
+          layers.forEach((ly) => {
+            const z = tval(ly.tw, now); if (!tdone(ly.tw, now)) moving = true;
+            zMin = Math.min(zMin, z); zMax = Math.max(zMax, z + th);
+            const isHi = cur === null ? ly.idx === N - 1 : ly.idx === cur;
+            const isDim = cur !== null && !isHi;
+            const key = `${r2(z)}|${isHi}|${isDim}`;
+            if (ly.lastKey !== key) {
+              put(ly.solid, prism(P, front, outer, inner, z, z + th));
+              ly.solid.sil.classList.toggle("hi", isHi);
+              ly.wrap.classList.toggle("is-dim", isDim);
+              ly.dots.forEach((dot, dIdx) => { dot.setAttribute("class", isHi ? "dot" : "dot off"); place(dot, P(-W / 2 + 16 + dIdx * 9, H / 2 - 14, z + th)); });
+              ly.lastKey = key;
+            }
+          });
+          guides.forEach(([gx, gy], idx) => gPaths[idx].setAttribute("d", seg(P(gx, gy, zMin), P(gx, gy, zMax))));
+          return moving;
+        };
+
+        const hitTest = ([sx, sy]) => {
+          if (sx < 60 || sx > 340) return null;
+          let best = 0, bestD = Infinity;
+          for (let i = 0; i < N; i++) { const d = Math.abs(sy - P(0, 0, i * gap + th)[1]); if (d < bestD) { bestD = d; best = i; } }
+          return best;
+        };
+
+        const wake = createLoop(
+          stage, draw, hitTest,
+          (idx, now) => { hoverFocus = idx; applyTargets(now); },
+          (idx, now) => { externalFocus = idx; applyTargets(now); if (opts.onSelect) opts.onSelect(idx); },
+          (now) => { hoverFocus = null; applyTargets(now); }
+        );
+
+        return {
+          setFocus(idx) { externalFocus = idx === null || idx === undefined ? null : (idx % N); applyTargets(performance.now()); wake(); },
+          reset() { externalFocus = null; hoverFocus = null; applyTargets(performance.now()); wake(); }
+        };
+      }
+
+      /* 3. PIPELINE (Custom): 4 sequential isometric gate/filter plates along a rail */
+      function mountPipeline(stage, opts) {
+        const svg = mk("svg", { viewBox: "0 0 400 320", class: "hl-svg", "aria-hidden": "true" }, stage);
+        const C = Cam(45, 0.5, 1.85), N = 4, spacing = 36, gW = 14, gH = 54, th = 28;
+        const xs = Array.from({ length: N }, (_, i) => (i - (N - 1) / 2) * spacing);
+        fit(C, [[xs[0] - 18, -gH / 2 - 6, 0], [xs[N - 1] + 18, gH / 2 + 6, th + 24]], 200, 168);
+        const P = proj(C), front = facing(C);
+
+        // Floor flow rails drawn strictly behind gate plates (Rule 06: honesty)
+        const railGroup = mk("g", {}, svg);
+        [-14, 0, 14].forEach((ry) => {
+          mk("path", { class: "dash", d: seg(P(xs[0] - 20, ry, 0), P(xs[N - 1] + 20, ry, 0)) }, railGroup);
+        });
+        const activeRail = mk("path", { class: "dash hi", d: "" }, railGroup);
+
+        const gates = xs.map((gx, i) => {
+          const [outer, inner] = rings(gx - gW / 2, -gH / 2, gx + gW / 2, gH / 2, 4.5, 1.4);
+          const wrap = mk("g", {}, svg);
+          const drop = mk("path", { class: "dash" }, wrap);
+          const s = solid(wrap);
+          const dots = Array.from({ length: i + 1 }, () => flatDot(wrap, C, 1.5, i === 0 ? "dot" : "dot off"));
+          const zRest = 4 + (i % 2) * 3;
+          return { idx: i, gx, outer, inner, wrap, drop, solid: s, dots, zRest, tw: tween(zRest, 700), lastKey: "" };
+        });
+
+        let externalFocus = null, hoverFocus = null;
+        const activeIdx = () => (hoverFocus !== null ? hoverFocus : externalFocus);
+
+        const applyTargets = (now) => {
+          const cur = activeIdx();
+          gates.forEach((g) => {
+            const targetZ = cur === null ? g.zRest : (g.idx === cur ? 20 : (Math.abs(g.idx - cur) === 1 ? 7 : 3));
+            const delay = cur === null ? g.idx * 35 : Math.abs(g.idx - cur) * 45;
+            tset(g.tw, targetZ, now, delay);
+          });
+        };
+
+        const draw = (now) => {
+          let moving = false;
+          const cur = activeIdx();
+          const railEndIdx = cur === null ? 0 : cur;
+          activeRail.setAttribute("d", seg(P(xs[0] - 20, 0, 0), P(xs[railEndIdx], 0, 0)));
+          gates.forEach((g) => {
+            const z = tval(g.tw, now); if (!tdone(g.tw, now)) moving = true;
+            const isHi = cur === null ? g.idx === 0 : g.idx === cur;
+            const isDim = cur !== null && !isHi;
+            const key = `${r2(z)}|${isHi}|${isDim}`;
+            if (g.lastKey !== key) {
+              put(g.solid, prism(P, front, g.outer, g.inner, z, z + th));
+              g.solid.sil.classList.toggle("hi", isHi);
+              g.wrap.classList.toggle("is-dim", isDim);
+              g.dots.forEach((dot, dIdx) => {
+                dot.setAttribute("class", isHi ? "dot" : "dot off");
+                place(dot, P(g.gx, -gH / 2 + 10 + dIdx * 8, z + th));
+              });
+              g.drop.setAttribute("d", seg(P(g.gx, 0, 0), P(g.gx, 0, z)));
+              g.lastKey = key;
+            }
+          });
+          return moving;
+        };
+
+        const hitTest = ([sx, sy]) => {
+          const [wx, wy] = unproj(C, sx, sy, 14);
+          if (Math.abs(wy) > 46) return null;
+          let best = null, bestD = 22;
+          gates.forEach((g) => { const d = Math.abs(wx - g.gx); if (d < bestD) { bestD = d; best = g.idx; } });
+          return best;
+        };
+
+        const wake = createLoop(
+          stage, draw, hitTest,
+          (idx, now) => { hoverFocus = idx; applyTargets(now); },
+          (idx, now) => { externalFocus = idx; applyTargets(now); if (opts.onSelect) opts.onSelect(idx); },
+          (now) => { hoverFocus = null; applyTargets(now); }
+        );
+
+        return {
+          setFocus(idx) { externalFocus = idx === null || idx === undefined ? null : (idx % N); applyTargets(performance.now()); wake(); },
+          reset() { externalFocus = null; hoverFocus = null; applyTargets(performance.now()); wake(); }
+        };
+      }
+
+      /* 4. LOOP (Custom): Feedback ring of 4 clockwise segments around a central core */
+      function mountLoop(stage, opts) {
+        const svg = mk("svg", { viewBox: "0 0 400 320", class: "hl-svg", "aria-hidden": "true" }, stage);
+        const C = Cam(45, 0.5, 1.75), R = 52;
+        // Clockwise order: 0 Top-Far (-R,-R), 1 Right (R,-R), 2 Near (R,R), 3 Left (-R,R) + Core (-1)
+        const partsDef = [
+          { idx: 0, x: -R, y: -R, w: 34, h: 24, zRest: 4, zLift: 18, r: 6 },
+          { idx: 1, x: R, y: -R, w: 24, h: 34, zRest: 4, zLift: 18, r: 6 },
+          { idx: -1, x: 0, y: 0, w: 32, h: 32, zRest: 10, zLift: 20, r: 10, isCore: true },
+          { idx: 3, x: -R, y: R, w: 24, h: 34, zRest: 4, zLift: 18, r: 6 },
+          { idx: 2, x: R, y: R, w: 34, h: 24, zRest: 4, zLift: 18, r: 6 }
+        ];
+        fit(C, partsDef.flatMap((n) => [[n.x - n.w / 2, n.y - n.h / 2, 0], [n.x + n.w / 2, n.y + n.h / 2, n.zLift + 14]]), 200, 168);
+        const P = proj(C), front = facing(C);
+
+        // Feedback ring dashed links drawn behind plates (Rule 06)
+        const linkGroup = mk("g", {}, svg);
+        const linkDefs = [
+          { idx: 0, a: [-R, -R], b: [R, -R] },
+          { idx: 1, a: [R, -R], b: [R, R] },
+          { idx: 2, a: [R, R], b: [-R, R] },
+          { idx: 3, a: [-R, R], b: [-R, -R] }
+        ];
+        const linkEls = linkDefs.map((l) => ({ idx: l.idx, el: mk("path", { class: "dash", d: seg(P(l.a[0], l.a[1], 4), P(l.b[0], l.b[1], 4)) }, linkGroup) }));
+
+        const items = partsDef.slice().sort((a, b) => (a.x + a.y) - (b.x + b.y)).map((n) => {
+          const [outer, inner] = rings(n.x - n.w / 2, n.y - n.h / 2, n.x + n.w / 2, n.y + n.h / 2, n.r, 1.8);
+          const wrap = mk("g", {}, svg);
+          const s = solid(wrap);
+          const dot = flatDot(wrap, C, n.isCore ? 2.4 : 1.7, n.isCore ? "dot" : "dot off");
+          return { def: n, outer, inner, wrap, solid: s, dot, tw: tween(n.zRest, 700), lastKey: "" };
+        });
+
+        let externalFocus = null, hoverFocus = null;
+        const activeIdx = () => (hoverFocus !== null ? hoverFocus : externalFocus);
+
+        const applyTargets = (now) => {
+          const cur = activeIdx();
+          items.forEach((it) => {
+            const targetZ = cur === null ? it.def.zRest : (it.def.idx === cur ? it.def.zLift : (it.def.isCore ? 8 : it.def.zRest));
+            tset(it.tw, targetZ, now, it.def.idx === cur ? 0 : 40);
+          });
+        };
+
+        const draw = (now) => {
+          let moving = false;
+          const cur = activeIdx();
+          linkEls.forEach((l) => l.el.classList.toggle("hi", cur === l.idx));
+          items.forEach((it) => {
+            const z = tval(it.tw, now); if (!tdone(it.tw, now)) moving = true;
+            const isHi = cur === null ? Boolean(it.def.isCore) : it.def.idx === cur;
+            const isDim = cur !== null && !isHi && !it.def.isCore;
+            const key = `${r2(z)}|${isHi}|${isDim}`;
+            if (it.lastKey !== key) {
+              const th = it.def.isCore ? 12 : 9;
+              put(it.solid, prism(P, front, it.outer, it.inner, z, z + th));
+              it.solid.sil.classList.toggle("hi", isHi);
+              it.wrap.classList.toggle("is-dim", isDim);
+              it.dot.setAttribute("class", isHi ? "dot" : (it.def.isCore ? "dot m" : "dot off"));
+              place(it.dot, P(it.def.x, it.def.y, z + th));
+              it.lastKey = key;
+            }
+          });
+          return moving;
+        };
+
+        const hitTest = ([sx, sy]) => {
+          const [wx, wy] = unproj(C, sx, sy, 8);
+          let best = null, bestD = 36;
+          partsDef.forEach((n) => {
+            if (n.idx < 0) return;
+            const d = Math.hypot(wx - n.x, wy - n.y);
+            if (d < bestD) { bestD = d; best = n.idx; }
+          });
+          return best;
+        };
+
+        const wake = createLoop(
+          stage, draw, hitTest,
+          (idx, now) => { hoverFocus = idx; applyTargets(now); },
+          (idx, now) => { externalFocus = idx; applyTargets(now); if (opts.onSelect) opts.onSelect(idx); },
+          (now) => { hoverFocus = null; applyTargets(now); }
+        );
+
+        return {
+          setFocus(idx) { externalFocus = idx === null || idx === undefined ? null : (idx % 4); applyTargets(performance.now()); wake(); },
+          reset() { externalFocus = null; hoverFocus = null; applyTargets(performance.now()); wake(); }
+        };
+      }
+
+      /* 5. MATRIX: 2x2 strategic priority quadrants */
+      function mountMatrix(stage, opts) {
+        const svg = mk("svg", { viewBox: "0 0 400 320", class: "hl-svg", "aria-hidden": "true" }, stage);
+        const C = Cam(45, 0.5, 1.8), D = 34, S = 52;
+        const quads = [
+          { idx: 0, x: -D, y: -D, zRest: 10, zLift: 24, th: 12 },
+          { idx: 1, x: D, y: -D, zRest: 4, zLift: 20, th: 10 },
+          { idx: 2, x: -D, y: D, zRest: 4, zLift: 20, th: 10 },
+          { idx: 3, x: D, y: D, zRest: 2, zLift: 18, th: 9 }
+        ];
+        fit(C, [[-D - S / 2 - 14, -D - S / 2 - 14, 0], [D + S / 2 + 14, D + S / 2 + 14, 38]], 200, 168);
+        const P = proj(C), front = facing(C);
+        const axisGroup = mk("g", {}, svg);
+        mk("path", { class: "dash", d: seg(P(-D - S / 2 - 14, 0, 0), P(D + S / 2 + 14, 0, 0)) }, axisGroup);
+        mk("path", { class: "dash", d: seg(P(0, -D - S / 2 - 14, 0), P(0, D + S / 2 + 14, 0)) }, axisGroup);
+        const items = quads.slice().sort((a, b) => (a.x + a.y) - (b.x + b.y)).map((q) => {
+          const [outer, inner] = rings(q.x - S / 2, q.y - S / 2, q.x + S / 2, q.y + S / 2, 8, 1.8);
+          const wrap = mk("g", {}, svg);
+          return { def: q, outer, inner, wrap, solid: solid(wrap), dots: Array.from({ length: q.idx + 1 }, () => flatDot(wrap, C, 1.6, q.idx === 0 ? "dot" : "dot off")), tw: tween(q.zRest, 700), lastKey: "" };
+        });
+        let ext = null, hov = null;
+        const curIdx = () => (hov !== null ? hov : ext);
+        const apply = (now) => { const cur = curIdx(); items.forEach((it) => tset(it.tw, cur === null ? it.def.zRest : (it.def.idx === cur ? it.def.zLift : 2), now, cur === null ? it.def.idx * 30 : Math.abs(it.def.idx - cur) * 40)); };
+        const draw = (now) => {
+          let moving = false; const cur = curIdx();
+          items.forEach((it) => {
+            const z = tval(it.tw, now); if (!tdone(it.tw, now)) moving = true;
+            const isHi = cur === null ? it.def.idx === 0 : it.def.idx === cur, isDim = cur !== null && !isHi;
+            const key = `${r2(z)}|${isHi}|${isDim}`;
+            if (it.lastKey !== key) {
+              put(it.solid, prism(P, front, it.outer, it.inner, z, z + it.def.th));
+              it.solid.sil.classList.toggle("hi", isHi); it.wrap.classList.toggle("is-dim", isDim);
+              it.dots.forEach((dot, dIdx) => { dot.setAttribute("class", isHi ? "dot" : "dot off"); place(dot, P(it.def.x - 12 + dIdx * 8, it.def.y + 12, z + it.def.th)); });
+              it.lastKey = key;
+            }
+          });
+          return moving;
+        };
+        const hit = ([sx, sy]) => { const [wx, wy] = unproj(C, sx, sy, 8); let best = null, bestD = 38; quads.forEach((q) => { const d = Math.hypot(wx - q.x, wy - q.y); if (d < bestD) { bestD = d; best = q.idx; } }); return best; };
+        const wake = createLoop(stage, draw, hit, (i, n) => { hov = i; apply(n); }, (i, n) => { ext = i; apply(n); if (opts.onSelect) opts.onSelect(i); }, (n) => { hov = null; apply(n); });
+        return { setFocus(i) { ext = i === null || i === undefined ? null : (i % 4); apply(performance.now()); wake(); }, reset() { ext = null; hov = null; apply(performance.now()); wake(); } };
+      }
+
+      /* 6. FUNNEL: 4 vertically tapering conversion stages */
+      function mountFunnel(stage, opts) {
+        const svg = mk("svg", { viewBox: "0 0 400 320", class: "hl-svg", "aria-hidden": "true" }, stage);
+        const C = Cam(45, 0.5, 1.65), th = 9;
+        const defs = [
+          { idx: 3, size: 34, zBase: 4, r: 6 },
+          { idx: 2, size: 50, zBase: 28, r: 8 },
+          { idx: 1, size: 68, zBase: 52, r: 9 },
+          { idx: 0, size: 86, zBase: 76, r: 11 }
+        ];
+        fit(C, [[-46, -46, 0], [46, 46, 106]], 200, 166);
+        const P = proj(C), front = facing(C);
+        const axis = mk("path", { class: "dash", d: seg(P(0, 0, 0), P(0, 0, 96)) }, svg);
+        const stages = defs.map((d) => {
+          const half = d.size / 2, [outer, inner] = rings(-half, -half, half, half, d.r, 1.8), wrap = mk("g", {}, svg);
+          return { def: d, outer, inner, wrap, solid: solid(wrap), dot: flatDot(wrap, C, 1.9, d.idx === 0 ? "dot" : "dot off"), tw: tween(d.zBase, 700), lastKey: "" };
+        });
+        let ext = null, hov = null;
+        const curIdx = () => (hov !== null ? hov : ext);
+        const apply = (now) => { const cur = curIdx(); stages.forEach((st) => tset(st.tw, Math.max(0, st.def.zBase + (cur === null ? 0 : (st.def.idx < cur ? 12 : (st.def.idx === cur ? 5 : -3)))), now, cur === null ? st.def.idx * 35 : Math.abs(st.def.idx - cur) * 45)); };
+        const draw = (now) => {
+          let moving = false, zMax = 0; const cur = curIdx();
+          stages.forEach((st) => {
+            const z = tval(st.tw, now); if (!tdone(st.tw, now)) moving = true; zMax = Math.max(zMax, z + th);
+            const isHi = cur === null ? st.def.idx === 0 : st.def.idx === cur, isDim = cur !== null && !isHi;
+            const key = `${r2(z)}|${isHi}|${isDim}`;
+            if (st.lastKey !== key) {
+              put(st.solid, prism(P, front, st.outer, st.inner, z, z + th));
+              st.solid.sil.classList.toggle("hi", isHi); st.wrap.classList.toggle("is-dim", isDim);
+              st.dot.setAttribute("class", isHi ? "dot" : "dot off"); place(st.dot, P(0, st.def.size / 2 - 9, z + th));
+              st.lastKey = key;
+            }
+          });
+          axis.setAttribute("d", seg(P(0, 0, 0), P(0, 0, zMax + 4)));
+          return moving;
+        };
+        const hit = ([sx, sy]) => { if (sx < 60 || sx > 340) return null; let best = 0, bestD = Infinity; defs.forEach((d) => { const dist = Math.abs(sy - P(0, 0, d.zBase + th)[1]); if (dist < bestD) { bestD = dist; best = d.idx; } }); return best; };
+        const wake = createLoop(stage, draw, hit, (i, n) => { hov = i; apply(n); }, (i, n) => { ext = i; apply(n); if (opts.onSelect) opts.onSelect(i); }, (n) => { hov = null; apply(n); });
+        return { setFocus(i) { ext = i === null || i === undefined ? null : (i % 4); apply(performance.now()); wake(); }, reset() { ext = null; hov = null; apply(performance.now()); wake(); } };
+      }
+
+      /* 7. BRIDGE: As-Is to To-Be stepped transition piers */
+      function mountBridge(stage, opts) {
+        const svg = mk("svg", { viewBox: "0 0 400 320", class: "hl-svg", "aria-hidden": "true" }, stage);
+        const C = Cam(45, 0.5, 1.72);
+        const piers = [
+          { idx: 0, x: -64, y: 0, w: 30, h: 48, zRest: 2, zLift: 12, th: 16 },
+          { idx: 1, x: -22, y: 0, w: 22, h: 34, zRest: 8, zLift: 20, th: 10 },
+          { idx: 2, x: 22, y: 0, w: 22, h: 34, zRest: 16, zLift: 28, th: 10 },
+          { idx: 3, x: 64, y: 0, w: 32, h: 48, zRest: 22, zLift: 34, th: 18 }
+        ];
+        fit(C, [[-82, -28, 0], [84, 28, 56]], 200, 170);
+        const P = proj(C), front = facing(C);
+        const spanGroup = mk("g", {}, svg);
+        mk("path", { class: "dash", d: seg(P(-64, 0, 0), P(64, 0, 0)) }, spanGroup);
+        const activeSpan = mk("path", { class: "dash hi", d: "" }, spanGroup);
+        const items = piers.map((p) => {
+          const [outer, inner] = rings(p.x - p.w / 2, -p.h / 2, p.x + p.w / 2, p.h / 2, 6, 1.6), wrap = mk("g", {}, svg);
+          return { def: p, outer, inner, wrap, drop: mk("path", { class: "dash" }, wrap), solid: solid(wrap), dot: flatDot(wrap, C, 1.8, p.idx === 3 ? "dot" : "dot off"), tw: tween(p.zRest, 700), lastKey: "" };
+        });
+        let ext = null, hov = null;
+        const curIdx = () => (hov !== null ? hov : ext);
+        const apply = (now) => { const cur = curIdx(); items.forEach((it) => tset(it.tw, cur === null ? it.def.zRest : (it.def.idx === cur ? it.def.zLift : it.def.zRest), now, cur === null ? it.def.idx * 35 : Math.abs(it.def.idx - cur) * 45)); };
+        const draw = (now) => {
+          let moving = false; const cur = curIdx();
+          activeSpan.setAttribute("d", seg(P(-64, 0, 0), P(piers[cur === null ? 3 : cur].x, 0, 0)));
+          items.forEach((it) => {
+            const z = tval(it.tw, now); if (!tdone(it.tw, now)) moving = true;
+            const isHi = cur === null ? it.def.idx === 3 : it.def.idx === cur, isDim = cur !== null && !isHi;
+            const key = `${r2(z)}|${isHi}|${isDim}`;
+            if (it.lastKey !== key) {
+              put(it.solid, prism(P, front, it.outer, it.inner, z, z + it.def.th));
+              it.solid.sil.classList.toggle("hi", isHi); it.wrap.classList.toggle("is-dim", isDim);
+              it.dot.setAttribute("class", isHi ? "dot" : "dot off"); place(it.dot, P(it.def.x, 0, z + it.def.th));
+              it.drop.setAttribute("d", z > 2 ? seg(P(it.def.x, 0, 0), P(it.def.x, 0, z)) : "");
+              it.lastKey = key;
+            }
+          });
+          return moving;
+        };
+        const hit = ([sx, sy]) => { const [wx, wy] = unproj(C, sx, sy, 14); if (Math.abs(wy) > 42) return null; let best = null, bestD = 24; piers.forEach((p) => { const d = Math.abs(wx - p.x); if (d < bestD) { bestD = d; best = p.idx; } }); return best; };
+        const wake = createLoop(stage, draw, hit, (i, n) => { hov = i; apply(n); }, (i, n) => { ext = i; apply(n); if (opts.onSelect) opts.onSelect(i); }, (n) => { hov = null; apply(n); });
+        return { setFocus(i) { ext = i === null || i === undefined ? null : (i % 4); apply(performance.now()); wake(); }, reset() { ext = null; hov = null; apply(performance.now()); wake(); } };
+      }
+
+      /* 8. TREE: 1 rear root prism branching to 3 forward child nodes */
+      function mountTree(stage, opts) {
+        const svg = mk("svg", { viewBox: "0 0 400 320", class: "hl-svg", "aria-hidden": "true" }, stage);
+        const C = Cam(45, 0.5, 1.75);
+        const nodes = [
+          { idx: 0, x: -46, y: -46, w: 42, h: 42, zRest: 12, zLift: 24, th: 14, r: 8 },
+          { idx: 1, x: 46, y: -46, w: 30, h: 30, zRest: 4, zLift: 18, th: 10, r: 6 },
+          { idx: 2, x: 26, y: 26, w: 30, h: 30, zRest: 4, zLift: 18, th: 10, r: 6 },
+          { idx: 3, x: -46, y: 46, w: 30, h: 30, zRest: 4, zLift: 18, th: 10, r: 6 }
+        ];
+        fit(C, [[-70, -70, 0], [66, 66, 40]], 200, 168);
+        const P = proj(C), front = facing(C);
+        const branchGroup = mk("g", {}, svg);
+        const branches = [
+          { idx: 1, d: open([P(-46, -46, 0), P(0, -46, 0), P(46, -46, 0)]) },
+          { idx: 2, d: open([P(-46, -46, 0), P(0, 0, 0), P(26, 26, 0)]) },
+          { idx: 3, d: open([P(-46, -46, 0), P(-46, 0, 0), P(-46, 46, 0)]) }
+        ].map((b) => ({ idx: b.idx, el: mk("path", { class: "dash", d: b.d }, branchGroup) }));
+        const items = nodes.slice().sort((a, b) => (a.x + a.y) - (b.x + b.y)).map((n) => {
+          const [outer, inner] = rings(n.x - n.w / 2, n.y - n.h / 2, n.x + n.w / 2, n.y + n.h / 2, n.r, 1.8), wrap = mk("g", {}, svg);
+          return { def: n, outer, inner, wrap, drop: mk("path", { class: "dash" }, wrap), solid: solid(wrap), dot: flatDot(wrap, C, n.idx === 0 ? 2.3 : 1.7, n.idx === 0 ? "dot" : "dot off"), tw: tween(n.zRest, 700), lastKey: "" };
+        });
+        let ext = null, hov = null;
+        const curIdx = () => (hov !== null ? hov : ext);
+        const apply = (now) => { const cur = curIdx(); items.forEach((it) => tset(it.tw, cur === null ? it.def.zRest : (it.def.idx === cur ? it.def.zLift : it.def.zRest), now, it.def.idx === cur ? 0 : 40)); };
+        const draw = (now) => {
+          let moving = false; const cur = curIdx();
+          branches.forEach((b) => b.el.classList.toggle("hi", cur === 0 || cur === b.idx));
+          items.forEach((it) => {
+            const z = tval(it.tw, now); if (!tdone(it.tw, now)) moving = true;
+            const isHi = cur === null ? it.def.idx === 0 : it.def.idx === cur, isDim = cur !== null && !isHi && !(it.def.idx === 0 && cur > 0);
+            const key = `${r2(z)}|${isHi}|${isDim}`;
+            if (it.lastKey !== key) {
+              put(it.solid, prism(P, front, it.outer, it.inner, z, z + it.def.th));
+              it.solid.sil.classList.toggle("hi", isHi); it.wrap.classList.toggle("is-dim", isDim);
+              it.dot.setAttribute("class", isHi ? "dot" : (it.def.idx === 0 ? "dot m" : "dot off")); place(it.dot, P(it.def.x, it.def.y, z + it.def.th));
+              it.drop.setAttribute("d", z > 2 ? seg(P(it.def.x, it.def.y, 0), P(it.def.x, it.def.y, z)) : "");
+              it.lastKey = key;
+            }
+          });
+          return moving;
+        };
+        const hit = ([sx, sy]) => { const [wx, wy] = unproj(C, sx, sy, 8); let best = null, bestD = 36; nodes.forEach((n) => { const d = Math.hypot(wx - n.x, wy - n.y); if (d < bestD) { bestD = d; best = n.idx; } }); return best; };
+        const wake = createLoop(stage, draw, hit, (i, n) => { hov = i; apply(n); }, (i, n) => { ext = i; apply(n); if (opts.onSelect) opts.onSelect(i); }, (n) => { hov = null; apply(n); });
+        return { setFocus(i) { ext = i === null || i === undefined ? null : (i % 4); apply(performance.now()); wake(); }, reset() { ext = null; hov = null; apply(performance.now()); wake(); } };
+      }
+
+      /* 9. VAULT: 3 stepped security barrier shields protecting an inner core */
+      function mountVault(stage, opts) {
+        const svg = mk("svg", { viewBox: "0 0 400 320", class: "hl-svg", "aria-hidden": "true" }, stage);
+        const C = Cam(45, 0.5, 1.82);
+        const defs = [
+          { idx: 3, x: 0, y: -50, w: 36, h: 36, zRest: 14, zLift: 26, th: 26, r: 8, isCore: true },
+          { idx: 2, x: 0, y: -12, w: 54, h: 12, zRest: 6, zLift: 18, th: 24, r: 4 },
+          { idx: 1, x: 0, y: 18, w: 66, h: 12, zRest: 4, zLift: 16, th: 22, r: 4 },
+          { idx: 0, x: 0, y: 48, w: 78, h: 12, zRest: 2, zLift: 14, th: 20, r: 4 }
+        ];
+        fit(C, [[-44, -72, 0], [44, 60, 54]], 200, 168);
+        const P = proj(C), front = facing(C);
+        const floorGroup = mk("g", {}, svg);
+        mk("path", { class: "dash", d: seg(P(0, -50, 0), P(0, 62, 0)) }, floorGroup);
+        mk("path", { class: "dash", d: seg(P(-42, 48, 0), P(42, 48, 0)) }, floorGroup);
+        const items = defs.map((d) => {
+          const [outer, inner] = rings(d.x - d.w / 2, d.y - d.h / 2, d.x + d.w / 2, d.y + d.h / 2, d.r, 1.5), wrap = mk("g", {}, svg);
+          return { def: d, outer, inner, wrap, drop: mk("path", { class: "dash" }, wrap), solid: solid(wrap), dot: flatDot(wrap, C, d.isCore ? 2.4 : 1.6, d.isCore ? "dot" : "dot off"), tw: tween(d.zRest, 700), lastKey: "" };
+        });
+        let ext = null, hov = null;
+        const curIdx = () => (hov !== null ? hov : ext);
+        const apply = (now) => { const cur = curIdx(); items.forEach((it) => tset(it.tw, cur === null ? it.def.zRest : (it.def.idx === cur ? it.def.zLift : it.def.zRest), now, cur === null ? it.def.idx * 35 : Math.abs(it.def.idx - cur) * 45)); };
+        const draw = (now) => {
+          let moving = false; const cur = curIdx();
+          items.forEach((it) => {
+            const z = tval(it.tw, now); if (!tdone(it.tw, now)) moving = true;
+            const isHi = cur === null ? Boolean(it.def.isCore) : it.def.idx === cur, isDim = cur !== null && !isHi;
+            const key = `${r2(z)}|${isHi}|${isDim}`;
+            if (it.lastKey !== key) {
+              put(it.solid, prism(P, front, it.outer, it.inner, z, z + it.def.th));
+              it.solid.sil.classList.toggle("hi", isHi); it.wrap.classList.toggle("is-dim", isDim);
+              it.dot.setAttribute("class", isHi ? "dot" : (it.def.isCore ? "dot m" : "dot off")); place(it.dot, P(it.def.x, it.def.y, z + it.def.th));
+              it.drop.setAttribute("d", z > 2 ? seg(P(it.def.x, it.def.y, 0), P(it.def.x, it.def.y, z)) : "");
+              it.lastKey = key;
+            }
+          });
+          return moving;
+        };
+        const hit = ([sx, sy]) => { const [wx, wy] = unproj(C, sx, sy, 14); if (Math.abs(wx) > 48) return null; let best = null, bestD = 24; defs.forEach((d) => { const dist = Math.abs(wy - d.y); if (dist < bestD) { bestD = dist; best = d.idx; } }); return best; };
+        const wake = createLoop(stage, draw, hit, (i, n) => { hov = i; apply(n); }, (i, n) => { ext = i; apply(n); if (opts.onSelect) opts.onSelect(i); }, (n) => { hov = null; apply(n); });
+        return { setFocus(i) { ext = i === null || i === undefined ? null : (i % 4); apply(performance.now()); wake(); }, reset() { ext = null; hov = null; apply(performance.now()); wake(); } };
+      }
+
+      /* 10. SCALE: Trade-off balance beam (0=Left, 1=Pivot, 2=Right, 3=Balanced) */
+      function mountScale(stage, opts) {
+        const svg = mk("svg", { viewBox: "0 0 400 320", class: "hl-svg", "aria-hidden": "true" }, stage);
+        const C = Cam(45, 0.5, 1.82);
+        const defs = [
+          { idx: 0, x: -58, y: 0, w: 38, h: 38, th: 12, r: 7 },
+          { idx: 1, x: 0, y: 0, w: 28, h: 28, th: 24, r: 6, isPivot: true },
+          { idx: 2, x: 58, y: 0, w: 38, h: 38, th: 12, r: 7 }
+        ];
+        fit(C, [[-82, -26, 0], [82, 26, 48]], 200, 170);
+        const P = proj(C), front = facing(C);
+        const beamGroup = mk("g", {}, svg);
+        mk("path", { class: "dash", d: seg(P(-58, 0, 0), P(58, 0, 0)) }, beamGroup);
+        const beamLine = mk("path", { class: "sil", d: "" }, beamGroup);
+        const items = defs.map((d) => {
+          const [outer, inner] = rings(d.x - d.w / 2, -d.h / 2, d.x + d.w / 2, d.h / 2, d.r, 1.7), wrap = mk("g", {}, svg);
+          return { def: d, outer, inner, wrap, drop: mk("path", { class: "dash" }, wrap), solid: solid(wrap), dot: flatDot(wrap, C, d.isPivot ? 2.2 : 1.8, d.isPivot ? "dot" : "dot off"), tw: tween(d.isPivot ? 2 : 18, 700), lastKey: "" };
+        });
+        let ext = null, hov = null;
+        const curIdx = () => (hov !== null ? hov : ext);
+        const apply = (now) => {
+          const cur = curIdx();
+          items.forEach((it) => {
+            let zT = it.def.isPivot ? 2 : 18;
+            if (cur === 0) zT = it.def.idx === 0 ? 28 : (it.def.idx === 2 ? 8 : 2);
+            else if (cur === 2) zT = it.def.idx === 2 ? 28 : (it.def.idx === 0 ? 8 : 2);
+            else if (cur === 1) zT = it.def.isPivot ? 8 : 20;
+            tset(it.tw, zT, now, 0);
+          });
+        };
+        const draw = (now) => {
+          let moving = false; const cur = curIdx();
+          const zL = tval(items[0].tw, now), zR = tval(items[2].tw, now);
+          beamLine.setAttribute("d", seg(P(-58, 0, zL), P(58, 0, zR)));
+          beamLine.classList.toggle("hi", cur === 1 || cur === 3);
+          items.forEach((it) => {
+            const z = tval(it.tw, now); if (!tdone(it.tw, now)) moving = true;
+            const isHi = cur === null ? Boolean(it.def.isPivot) : (cur === 3 ? true : it.def.idx === cur);
+            const isDim = cur !== null && cur !== 3 && !isHi && !it.def.isPivot;
+            const key = `${r2(z)}|${isHi}|${isDim}`;
+            if (it.lastKey !== key) {
+              put(it.solid, prism(P, front, it.outer, it.inner, z, z + it.def.th));
+              it.solid.sil.classList.toggle("hi", isHi); it.wrap.classList.toggle("is-dim", isDim);
+              it.dot.setAttribute("class", isHi ? "dot" : (it.def.isPivot ? "dot m" : "dot off")); place(it.dot, P(it.def.x, 0, z + it.def.th));
+              it.drop.setAttribute("d", !it.def.isPivot ? seg(P(it.def.x, 0, 0), P(it.def.x, 0, z)) : "");
+              it.lastKey = key;
+            }
+          });
+          return moving;
+        };
+        const hit = ([sx, sy]) => { const [wx, wy] = unproj(C, sx, sy, 16); if (Math.abs(wy) > 36) return null; let best = null, bestD = 28; defs.forEach((d) => { const dist = Math.abs(wx - d.x); if (dist < bestD) { bestD = dist; best = d.idx; } }); return best; };
+        const wake = createLoop(stage, draw, hit, (i, n) => { hov = i; apply(n); }, (i, n) => { ext = i; apply(n); if (opts.onSelect) opts.onSelect(i); }, (n) => { hov = null; apply(n); });
+        return { setFocus(i) { ext = i === null || i === undefined ? null : (i % 4); apply(performance.now()); wake(); }, reset() { ext = null; hov = null; apply(performance.now()); wake(); } };
+      }
+
+      const REGISTRY = {
+        hub: { fn: mountHub, label: "중앙 허브 연결 구조 아이소메트릭 도형" },
+        exploded: { fn: mountExploded, label: "4계층 분리 스택 아이소메트릭 도형" },
+        pipeline: { fn: mountPipeline, label: "4단계 게이트 파이프라인 아이소메트릭 도형" },
+        loop: { fn: mountLoop, label: "4구간 순환 피드백 루프 아이소메트릭 도형" },
+        matrix: { fn: mountMatrix, label: "2x2 전략 매트릭스 사분면 아이소메트릭 도형" },
+        funnel: { fn: mountFunnel, label: "4단계 전환 깔때기 아이소메트릭 도형" },
+        bridge: { fn: mountBridge, label: "As-Is에서 To-Be 전환 브리지 아이소메트릭 도형" },
+        tree: { fn: mountTree, label: "계층 분기 트리 아이소메트릭 도형" },
+        vault: { fn: mountVault, label: "다중 보안 격리 방벽 아이소메트릭 도형" },
+        scale: { fn: mountScale, label: "트레이드오프 균형 저울 아이소메트릭 도형" }
+      };
+
+      function mount(container, kind, opts = {}) {
+        if (!container || !Object.prototype.hasOwnProperty.call(REGISTRY, kind)) return null;
+        const stage = document.createElement("div");
+        stage.className = "hl-stage";
+        stage.setAttribute("role", "img");
+        stage.setAttribute("aria-label", REGISTRY[kind].label);
+        container.appendChild(stage);
+        return REGISTRY[kind].fn(stage, opts);
+      }
+
+      const api = { mount, isValid: (k) => Boolean(k && Object.prototype.hasOwnProperty.call(REGISTRY, k)), list: () => Object.keys(REGISTRY) };
+      window.AIReportFigures = api;
+      return api;
+    })();
+
+    /* =========================================================================
+       Minimalist Offline Animated Backdrops (circuit-pulse, chip-fanout, matrix-ripple)
+       Scoped strictly to title & divider slides; zero glow, zero external URLs
+       ========================================================================= */
+    const SlideBackdrops = (() => {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const isReducedMotion = () => typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function parseColorToRgb(raw, fallback) {
+        const s = (raw || "").trim();
+        if (s.startsWith("#")) {
+          const hex = s.slice(1);
+          if (hex.length === 3) {
+            return [parseInt(hex[0] + hex[0], 16), parseInt(hex[1] + hex[1], 16), parseInt(hex[2] + hex[2], 16)];
+          }
+          if (hex.length === 6) {
+            return [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16)];
+          }
+        }
+        const m = s.match(/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i);
+        if (m) return [Number(m[1]), Number(m[2]), Number(m[3])];
+        return fallback;
+      }
+
+      const ptsToD = (pts) => "M " + pts.map(([x, y]) => `${x} ${y}`).join(" L ");
+
+      function createPulseLayer(container, slideEl, pulseDefs) {
+        const canvas = document.createElement("canvas");
+        canvas.className = "cb-pulse-canvas";
+        canvas.setAttribute("aria-hidden", "true");
+        container.appendChild(canvas);
+        const ctx = canvas.getContext("2d");
+
+        const tracks = pulseDefs.map((p) => {
+          const cum = [0];
+          let total = 0;
+          for (let i = 1; i < p.pts.length; i++) {
+            total += Math.hypot(p.pts[i][0] - p.pts[i - 1][0], p.pts[i][1] - p.pts[i - 1][1]);
+            cum.push(total);
+          }
+          return {
+            pts: p.pts,
+            cum,
+            total,
+            period: p.period || 8.0,
+            offset: p.offset || 0,
+            length: p.length || 34,
+            width: p.width || 1.8
+          };
+        });
+
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let isActive = false;
+        let rafId = 0;
+        let startTime = 0;
+        let accentRgb = [30, 58, 95];
+
+        function readThemeColors() {
+          const cs = getComputedStyle(slideEl);
+          accentRgb = parseColorToRgb(cs.getPropertyValue("--backdrop-accent"), [30, 58, 95]);
+        }
+
+        function resize() {
+          const rect = container.getBoundingClientRect();
+          const w = Math.round(rect.width);
+          const h = Math.round(rect.height);
+          if (w <= 0 || h <= 0) return false;
+          const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (w !== width || h !== height || nextDpr !== dpr) {
+            width = w;
+            height = h;
+            dpr = nextDpr;
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+          }
+          readThemeColors();
+          if (isReducedMotion() && isActive) {
+            drawFrame(2.4);
+          }
+          return true;
+        }
+
+        function sampleAt(track, dist) {
+          const { pts, cum } = track;
+          for (let i = 0; i < pts.length - 1; i++) {
+            if (dist <= cum[i + 1] || i === pts.length - 2) {
+              const segLen = cum[i + 1] - cum[i];
+              const u = segLen > 0 ? Math.max(0, Math.min(1, (dist - cum[i]) / segLen)) : 0;
+              return [
+                pts[i][0] + (pts[i + 1][0] - pts[i][0]) * u,
+                pts[i][1] + (pts[i + 1][1] - pts[i][1]) * u
+              ];
+            }
+          }
+          return pts[pts.length - 1];
+        }
+
+        function drawFrame(elapsedSec) {
+          if (!ctx || width <= 0 || height <= 0) return;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+
+          // Exact preserveAspectRatio="xMidYMid slice" mapping from 1280x720 viewBox
+          const scale = Math.max(width / 1280, height / 720);
+          const ox = (width - 1280 * scale) * 0.5;
+          const oy = (height - 720 * scale) * 0.5;
+          ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * ox, dpr * oy);
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+
+          for (let tIdx = 0; tIdx < tracks.length; tIdx++) {
+            const tr = tracks[tIdx];
+            if (tr.total <= 0) continue;
+            const travel = tr.total + tr.length;
+            const phase = ((((elapsedSec + tr.offset) % tr.period) + tr.period) % tr.period) / tr.period;
+            const head = phase * travel;
+            const tail = head - tr.length;
+            const s0 = Math.max(0, tail);
+            const s1 = Math.min(tr.total, head);
+            if (s1 - s0 < 0.5) continue;
+
+            const fadeIn = Math.min(1, phase / 0.12);
+            const fadeOut = Math.min(1, (1 - phase) / 0.12);
+            const alpha = 0.92 * fadeIn * fadeOut;
+            if (alpha < 0.01) continue;
+
+            const pStart = sampleAt(tr, s0);
+            const pEnd = sampleAt(tr, s1);
+            ctx.beginPath();
+            ctx.moveTo(pStart[0], pStart[1]);
+            for (let i = 1; i < tr.pts.length - 1; i++) {
+              if (tr.cum[i] > s0 && tr.cum[i] < s1) {
+                ctx.lineTo(tr.pts[i][0], tr.pts[i][1]);
+              }
+            }
+            ctx.lineTo(pEnd[0], pEnd[1]);
+            ctx.lineWidth = tr.width / scale;
+            ctx.strokeStyle = `rgba(${accentRgb[0]}, ${accentRgb[1]}, ${accentRgb[2]}, ${alpha.toFixed(3)})`;
+            ctx.stroke();
+          }
+        }
+
+        function stopLoop() {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }
+
+        function tick(now) {
+          if (!isActive || document.hidden || isReducedMotion()) {
+            rafId = 0;
+            return;
+          }
+          if (!startTime) startTime = now;
+          drawFrame((now - startTime) * 0.001);
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function syncLoop() {
+          if (!isActive || document.hidden) {
+            stopLoop();
+            return;
+          }
+          if (!resize()) return;
+          if (isReducedMotion()) {
+            stopLoop();
+            drawFrame(2.4);
+            return;
+          }
+          if (!rafId) {
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        document.addEventListener("visibilitychange", syncLoop);
+
+        return {
+          setActive(active) {
+            isActive = Boolean(active);
+            syncLoop();
+          },
+          refreshTheme() {
+            readThemeColors();
+            if (isActive && width > 0 && height > 0) {
+              if (isReducedMotion()) {
+                drawFrame(2.4);
+              } else if (!rafId && !document.hidden) {
+                rafId = requestAnimationFrame(tick);
+              }
+            }
+          },
+          resize() {
+            if (isActive) resize();
+          }
+        };
+      }
+
+      function mountCircuitPulse(container, slideEl) {
+        const mk = (tag, attrs, parent) => {
+          const el = document.createElementNS(SVG_NS, tag);
+          Object.entries(attrs || {}).forEach(([k, v]) => el.setAttribute(k, String(v)));
+          if (parent) parent.appendChild(el);
+          return el;
+        };
+
+        const svg = mk("svg", {
+          viewBox: "0 0 1280 720",
+          width: "100%",
+          height: "100%",
+          preserveAspectRatio: "xMidYMid slice",
+          "aria-hidden": "true"
+        }, container);
+
+        const busTraces = [
+          // 1. Top Descending Buses (y=0, x=736..1116, 10 traces in 3 parallel groups)
+          { pts: [[736, 0], [736, 110], [800, 174], [800, 256]], end: [800, 256] },
+          { pts: [[750, 0], [750, 102], [814, 166], [814, 224]], end: [814, 224] },
+          { pts: [[764, 0], [764, 94], [828, 158], [828, 272]], end: [828, 272] },
+          { pts: [[876, 0], [876, 128], [924, 176], [924, 296]], end: [924, 296] },
+          { pts: [[892, 0], [892, 120], [940, 168], [940, 252]], end: [940, 252] },
+          { pts: [[908, 0], [908, 112], [956, 160], [956, 304]], end: [956, 304] },
+          { pts: [[924, 0], [924, 104], [972, 152], [972, 232]], end: [972, 232] },
+          { pts: [[1084, 0], [1084, 84], [1036, 132], [1036, 192]], end: [1036, 192] },
+          { pts: [[1100, 0], [1100, 92], [1052, 140], [1052, 226]], end: [1052, 226] },
+          { pts: [[1116, 0], [1116, 100], [1068, 148], [1068, 184]], end: [1068, 184] },
+          // 2. Upper-Right & Mid-Right Horizontal Buses (x=1280, y=78..494, 12 traces in 3 parallel groups)
+          { pts: [[1280, 78], [1192, 78], [1102, 168], [1088, 168]], end: [1088, 168] },
+          { pts: [[1280, 92], [1198, 92], [1108, 182], [1096, 182]], end: [1096, 182] },
+          { pts: [[1280, 106], [1204, 106], [1100, 210], [1082, 210]], end: [1082, 210] },
+          { pts: [[1280, 120], [1210, 120], [1096, 234], [1052, 234]], end: [1052, 234] },
+          { pts: [[1280, 282], [1168, 282], [1108, 342], [1044, 342]], end: [1044, 342] },
+          { pts: [[1280, 296], [1174, 296], [1114, 356], [1058, 356]], end: [1058, 356] },
+          { pts: [[1280, 310], [1180, 310], [1120, 370], [1032, 370]], end: [1032, 370] },
+          { pts: [[1280, 324], [1186, 324], [1126, 384], [1072, 384]], end: [1072, 384] },
+          { pts: [[1280, 452], [1182, 452], [1128, 506], [1086, 506]], end: [1086, 506] },
+          { pts: [[1280, 466], [1188, 466], [1134, 520], [1104, 520]], end: [1104, 520] },
+          { pts: [[1280, 480], [1194, 480], [1140, 534], [1092, 534]], end: [1092, 534] },
+          { pts: [[1280, 494], [1200, 494], [1146, 548], [1118, 548]], end: [1118, 548] },
+          // 3. Bottom Ascending Buses (y=720, x=896..1068, 8 traces in 2 parallel groups)
+          { pts: [[896, 720], [896, 572], [852, 528], [852, 440]], end: [852, 440] },
+          { pts: [[912, 720], [912, 564], [868, 520], [868, 476]], end: [868, 476] },
+          { pts: [[928, 720], [928, 556], [884, 512], [884, 424]], end: [884, 424] },
+          { pts: [[944, 720], [944, 548], [900, 504], [900, 462]], end: [900, 462] },
+          { pts: [[1020, 720], [1020, 584], [976, 540], [976, 436]], end: [976, 436] },
+          { pts: [[1036, 720], [1036, 576], [992, 532], [992, 482]], end: [992, 482] },
+          { pts: [[1052, 720], [1052, 568], [1008, 524], [1008, 448]], end: [1008, 448] },
+          { pts: [[1068, 720], [1068, 560], [1024, 516], [1024, 496]], end: [1024, 496] },
+          // 4. Long Bottom-Left Sweeping Bus (x=360..548, y=568..648, 6 long parallel traces)
+          { pts: [[360, 568], [672, 568], [728, 512], [824, 512]], end: [824, 512] },
+          { pts: [[396, 584], [680, 584], [736, 528], [808, 528]], end: [808, 528] },
+          { pts: [[432, 600], [688, 600], [744, 544], [834, 544]], end: [834, 544] },
+          { pts: [[468, 616], [696, 616], [752, 560], [814, 560]], end: [814, 560] },
+          { pts: [[504, 632], [704, 632], [760, 576], [836, 576]], end: [836, 576] },
+          { pts: [[548, 648], [712, 648], [768, 592], [820, 592]], end: [820, 592] }
+        ];
+
+        const traceGroup = mk("g", {}, svg);
+        busTraces.forEach((t) => mk("path", { class: "cb-trace", d: ptsToD(t.pts) }, traceGroup));
+
+        const solidNodes = [
+          [736, 110], [814, 166], [876, 128], [956, 160], [1084, 84], [1052, 140],
+          [1192, 78], [1100, 210], [1168, 282], [1120, 370], [1182, 452], [1140, 534],
+          [896, 572], [884, 512], [1020, 584], [1008, 524],
+          [672, 568], [736, 528], [752, 560], [712, 648]
+        ];
+
+        const nodeGroup = mk("g", {}, svg);
+        busTraces.forEach((t) => mk("circle", { class: "cb-node-hollow", cx: t.end[0], cy: t.end[1], r: "2.4" }, nodeGroup));
+        solidNodes.forEach(([cx, cy]) => mk("circle", { class: "cb-node-solid", cx, cy, r: "2" }, nodeGroup));
+
+        const pulseDefs = [
+          { pts: busTraces[1].pts, period: 7.4, offset: 1.2, length: 34, width: 1.8 },
+          { pts: busTraces[5].pts, period: 8.2, offset: 4.1, length: 34, width: 1.8 },
+          { pts: busTraces[8].pts, period: 6.8, offset: 2.6, length: 34, width: 1.8 },
+          { pts: busTraces[12].pts, period: 8.6, offset: 5.3, length: 34, width: 1.8 },
+          { pts: busTraces[16].pts, period: 7.2, offset: 0.8, length: 34, width: 1.8 },
+          { pts: busTraces[26].pts, period: 9.0, offset: 3.5, length: 34, width: 1.8 },
+          { pts: busTraces[30].pts, period: 10.6, offset: 6.2, length: 34, width: 1.8 }
+        ];
+
+        return createPulseLayer(container, slideEl, pulseDefs);
+      }
+
+      function mountChipFanout(container, slideEl) {
+        const mk = (tag, attrs, parent) => {
+          const el = document.createElementNS(SVG_NS, tag);
+          Object.entries(attrs || {}).forEach(([k, v]) => el.setAttribute(k, String(v)));
+          if (parent) parent.appendChild(el);
+          return el;
+        };
+
+        const svg = mk("svg", {
+          viewBox: "0 0 1280 720",
+          width: "100%",
+          height: "100%",
+          preserveAspectRatio: "xMidYMid slice",
+          "aria-hidden": "true"
+        }, container);
+
+        const fanoutTraces = [
+          // Top 8 pins (y=298, x=871..969)
+          { pts: [[871, 298], [871, 264], [647, 40], [647, 0]] },
+          { pts: [[885, 298], [885, 244], [723, 82], [723, 0]] },
+          { pts: [[899, 298], [899, 224], [795, 120], [795, 78]], end: [795, 78] },
+          { pts: [[913, 298], [913, 204], [867, 158], [867, 0]] },
+          { pts: [[927, 298], [927, 204], [973, 158], [973, 0]] },
+          { pts: [[941, 298], [941, 224], [1045, 120], [1045, 92]], end: [1045, 92] },
+          { pts: [[955, 298], [955, 244], [1117, 82], [1117, 0]] },
+          { pts: [[969, 298], [969, 264], [1193, 40], [1193, 0]] },
+          // Bottom 8 pins (y=422, x=871..969)
+          { pts: [[871, 422], [871, 456], [647, 680], [647, 720]] },
+          { pts: [[885, 422], [885, 476], [723, 638], [723, 720]] },
+          { pts: [[899, 422], [899, 496], [795, 600], [795, 642]], end: [795, 642] },
+          { pts: [[913, 422], [913, 516], [867, 562], [867, 720]] },
+          { pts: [[927, 422], [927, 516], [973, 562], [973, 720]] },
+          { pts: [[941, 422], [941, 496], [1045, 600], [1045, 628]], end: [1045, 628] },
+          { pts: [[955, 422], [955, 476], [1117, 638], [1117, 720]] },
+          { pts: [[969, 422], [969, 456], [1193, 680], [1193, 720]] },
+          // Right 8 pins (x=982, y=311..409)
+          { pts: [[982, 311], [1016, 311], [1226, 101], [1280, 101]] },
+          { pts: [[982, 325], [1036, 325], [1186, 175], [1280, 175]] },
+          { pts: [[982, 339], [1056, 339], [1146, 249], [1280, 249]] },
+          { pts: [[982, 353], [1076, 353], [1106, 323], [1280, 323]] },
+          { pts: [[982, 367], [1076, 367], [1106, 397], [1280, 397]] },
+          { pts: [[982, 381], [1056, 381], [1146, 471], [1280, 471]] },
+          { pts: [[982, 395], [1036, 395], [1186, 545], [1280, 545]] },
+          { pts: [[982, 409], [1016, 409], [1226, 619], [1280, 619]] },
+          // Left 8 pins (x=858, y=311..409) terminating in crisp hollow circles
+          { pts: [[858, 311], [824, 311], [634, 121], [520, 121]], end: [520, 121] },
+          { pts: [[858, 325], [804, 325], [664, 185], [468, 185]], end: [468, 185] },
+          { pts: [[858, 339], [784, 339], [694, 249], [420, 249]], end: [420, 249] },
+          { pts: [[858, 353], [764, 353], [724, 313], [392, 313]], end: [392, 313] },
+          { pts: [[858, 367], [764, 367], [724, 407], [408, 407]], end: [408, 407] },
+          { pts: [[858, 381], [784, 381], [694, 471], [444, 471]], end: [444, 471] },
+          { pts: [[858, 395], [804, 395], [664, 535], [488, 535]], end: [488, 535] },
+          { pts: [[858, 409], [824, 409], [634, 599], [540, 599]], end: [540, 599] }
+        ];
+
+        const traceGroup = mk("g", {}, svg);
+        fanoutTraces.forEach((t) => mk("path", { class: "cb-trace", d: ptsToD(t.pts) }, traceGroup));
+
+        // Central square silicon IC die (124x124 centered at 920, 360) + inner die frame
+        const dieGroup = mk("g", {}, svg);
+        mk("rect", {
+          x: "858",
+          y: "298",
+          width: "124",
+          height: "124",
+          rx: "4",
+          fill: "var(--color-slide-bg)",
+          stroke: "var(--backdrop-line)",
+          "stroke-width": "1",
+          opacity: "0.9",
+          "vector-effect": "non-scaling-stroke"
+        }, dieGroup);
+        mk("rect", {
+          x: "872",
+          y: "312",
+          width: "96",
+          height: "96",
+          rx: "2",
+          fill: "none",
+          stroke: "var(--backdrop-line)",
+          "stroke-width": "1",
+          opacity: "0.45",
+          "vector-effect": "non-scaling-stroke"
+        }, dieGroup);
+
+        // 32 perimeter pin pads (8 per side, 14px spacing) + terminal hollow nodes
+        const nodeGroup = mk("g", {}, svg);
+        const pinXs = [871, 885, 899, 913, 927, 941, 955, 969];
+        const pinYs = [311, 325, 339, 353, 367, 381, 395, 409];
+        pinXs.forEach((cx) => {
+          mk("circle", { class: "cb-node-solid", cx, cy: "298", r: "2.4" }, nodeGroup);
+          mk("circle", { class: "cb-node-solid", cx, cy: "422", r: "2.4" }, nodeGroup);
+        });
+        pinYs.forEach((cy) => {
+          mk("circle", { class: "cb-node-solid", cx: "858", cy, r: "2.4" }, nodeGroup);
+          mk("circle", { class: "cb-node-solid", cx: "982", cy, r: "2.4" }, nodeGroup);
+        });
+        fanoutTraces.forEach((t) => {
+          if (t.end) {
+            mk("circle", { class: "cb-node-hollow", cx: t.end[0], cy: t.end[1], r: "2.4" }, nodeGroup);
+          }
+        });
+
+        const pulseDefs = [
+          { pts: fanoutTraces[0].pts, period: 8.4, offset: 0.9, length: 36, width: 1.8 },
+          { pts: fanoutTraces[6].pts, period: 7.6, offset: 4.2, length: 36, width: 1.8 },
+          { pts: fanoutTraces[9].pts, period: 8.8, offset: 2.5, length: 36, width: 1.8 },
+          { pts: fanoutTraces[15].pts, period: 7.8, offset: 5.7, length: 36, width: 1.8 },
+          { pts: fanoutTraces[17].pts, period: 6.8, offset: 1.8, length: 36, width: 1.8 },
+          { pts: fanoutTraces[22].pts, period: 7.4, offset: 4.9, length: 36, width: 1.8 },
+          { pts: fanoutTraces[25].pts, period: 9.6, offset: 3.1, length: 36, width: 1.8 },
+          { pts: fanoutTraces[29].pts, period: 10.2, offset: 6.4, length: 36, width: 1.8 }
+        ];
+
+        return createPulseLayer(container, slideEl, pulseDefs);
+      }
+
+      function mountMatrixRipple(container, slideEl, stageEl) {
+        const canvas = document.createElement("canvas");
+        canvas.setAttribute("aria-hidden", "true");
+        container.appendChild(canvas);
+        const ctx = canvas.getContext("2d");
+
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let isActive = false;
+        let rafId = 0;
+        let startTime = 0;
+        let lineRgb = [203, 213, 225];
+        let accentRgb = [30, 58, 95];
+        const pointer = { x: -9999, y: -9999, active: false };
+
+        function readThemeColors() {
+          const cs = getComputedStyle(slideEl);
+          lineRgb = parseColorToRgb(cs.getPropertyValue("--backdrop-line"), [203, 213, 225]);
+          accentRgb = parseColorToRgb(cs.getPropertyValue("--backdrop-accent"), [30, 58, 95]);
+        }
+
+        function resize() {
+          const rect = container.getBoundingClientRect();
+          const w = Math.round(rect.width);
+          const h = Math.round(rect.height);
+          if (w <= 0 || h <= 0) return false;
+          const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (w !== width || h !== height || nextDpr !== dpr) {
+            width = w;
+            height = h;
+            dpr = nextDpr;
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+          }
+          readThemeColors();
+          if (isReducedMotion() && isActive) {
+            drawFrame(2.6);
+          }
+          return true;
+        }
+
+        function drawFrame(elapsedSec) {
+          if (!ctx || width <= 0 || height <= 0) return;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+
+          const spacing = 24;
+          const arm = 2.5;
+          const cx = width * 0.78;
+          const cy = height * 0.54;
+          const maxR = height * 0.38;
+          const period = 6.4;
+          const waveCount = 3;
+          const bandW = 38;
+
+          const waves = [];
+          for (let i = 0; i < waveCount; i++) {
+            const phase = ((elapsedSec / period) + i / waveCount) % 1;
+            const radius = phase * maxR;
+            const env = Math.sin(Math.PI * phase);
+            waves.push({ radius, env });
+          }
+
+          // 5 evenly spaced thin concentric guide circles
+          const guideFracs = [0.2, 0.4, 0.6, 0.8, 1.0];
+          ctx.lineWidth = 1;
+          for (let g = 0; g < guideFracs.length; g++) {
+            const gr = maxR * guideFracs[g];
+            let ringBoost = 0;
+            for (let i = 0; i < waves.length; i++) {
+              const diff = Math.abs(gr - waves[i].radius);
+              if (diff < bandW) {
+                const crest = 0.5 * (1 + Math.cos((Math.PI * diff) / bandW));
+                const val = crest * waves[i].env;
+                if (val > ringBoost) ringBoost = val;
+              }
+            }
+            const rr = Math.round(lineRgb[0] + (accentRgb[0] - lineRgb[0]) * ringBoost * 0.65);
+            const rg = Math.round(lineRgb[1] + (accentRgb[1] - lineRgb[1]) * ringBoost * 0.65);
+            const rb = Math.round(lineRgb[2] + (accentRgb[2] - lineRgb[2]) * ringBoost * 0.65);
+            const ra = 0.45 + ringBoost * 0.25;
+            ctx.beginPath();
+            ctx.arc(cx, cy, gr, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(${rr}, ${rg}, ${rb}, ${ra.toFixed(3)})`;
+            ctx.stroke();
+          }
+
+          // 3 expanding wave front ripple rings
+          for (let i = 0; i < waves.length; i++) {
+            const wv = waves[i];
+            const ringAlpha = 0.24 * wv.env;
+            if (ringAlpha > 0.008 && wv.radius > 4) {
+              ctx.beginPath();
+              ctx.arc(cx, cy, wv.radius, 0, Math.PI * 2);
+              ctx.strokeStyle = `rgba(${accentRgb[0]}, ${accentRgb[1]}, ${accentRgb[2]}, ${ringAlpha.toFixed(3)})`;
+              ctx.stroke();
+            }
+          }
+
+          // Regular grid of crisp 1px '+' cross markers
+          const startX = Math.floor((width % spacing) * 0.5) + spacing * 0.5;
+          const startY = Math.floor((height % spacing) * 0.5) + spacing * 0.5;
+          const baseStroke = `rgba(${lineRgb[0]}, ${lineRgb[1]}, ${lineRgb[2]}, 0.62)`;
+
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          const highlighted = [];
+
+          for (let y = startY; y < height; y += spacing) {
+            const py = Math.round(y) + 0.5;
+            const dy = py - cy;
+            const pDy = pointer.active ? py - pointer.y : 0;
+
+            for (let x = startX; x < width; x += spacing) {
+              const px = Math.round(x) + 0.5;
+              const dx = px - cx;
+              const dist = Math.hypot(dx, dy);
+
+              let boost = 0;
+              if (dist <= maxR + bandW) {
+                for (let i = 0; i < waves.length; i++) {
+                  const diff = Math.abs(dist - waves[i].radius);
+                  if (diff < bandW) {
+                    const crest = 0.5 * (1 + Math.cos((Math.PI * diff) / bandW));
+                    const val = crest * waves[i].env;
+                    if (val > boost) boost = val;
+                  }
+                }
+              }
+
+              if (pointer.active) {
+                const pDist = Math.hypot(px - pointer.x, pDy);
+                if (pDist < 78) {
+                  const u = 1 - pDist / 78;
+                  const pBoost = u * u * 0.9;
+                  if (pBoost > boost) boost = pBoost;
+                }
+              }
+
+              if (boost < 0.04) {
+                ctx.moveTo(px - arm, py);
+                ctx.lineTo(px + arm, py);
+                ctx.moveTo(px, py - arm);
+                ctx.lineTo(px, py + arm);
+              } else {
+                highlighted.push([px, py, Math.min(1, boost)]);
+              }
+            }
+          }
+          ctx.strokeStyle = baseStroke;
+          ctx.stroke();
+
+          ctx.lineWidth = 1.4;
+          for (let i = 0; i < highlighted.length; i++) {
+            const [px, py, k] = highlighted[i];
+            const r = Math.round(lineRgb[0] + (accentRgb[0] - lineRgb[0]) * k);
+            const g = Math.round(lineRgb[1] + (accentRgb[1] - lineRgb[1]) * k);
+            const b = Math.round(lineRgb[2] + (accentRgb[2] - lineRgb[2]) * k);
+            const a = 0.45 + 0.5 * k;
+            ctx.beginPath();
+            ctx.moveTo(px - arm, py);
+            ctx.lineTo(px + arm, py);
+            ctx.moveTo(px, py - arm);
+            ctx.lineTo(px, py + arm);
+            ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${a.toFixed(3)})`;
+            ctx.stroke();
+          }
+        }
+
+        function stopLoop() {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }
+
+        function tick(now) {
+          if (!isActive || document.hidden || isReducedMotion()) {
+            rafId = 0;
+            return;
+          }
+          if (!startTime) startTime = now;
+          const elapsedSec = (now - startTime) * 0.001;
+          drawFrame(elapsedSec);
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function syncLoop() {
+          if (!isActive || document.hidden) {
+            stopLoop();
+            return;
+          }
+          if (!resize()) return;
+          if (isReducedMotion()) {
+            stopLoop();
+            drawFrame(2.6);
+            return;
+          }
+          if (!rafId) {
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        if (stageEl) {
+          stageEl.addEventListener("pointermove", (e) => {
+            if (!isActive || isReducedMotion()) return;
+            const rect = stageEl.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+              pointer.x = e.clientX - rect.left;
+              pointer.y = e.clientY - rect.top;
+              pointer.active = true;
+            }
+          });
+          stageEl.addEventListener("pointerleave", () => {
+            pointer.active = false;
+          });
+        }
+
+        document.addEventListener("visibilitychange", () => {
+          syncLoop();
+        });
+
+        return {
+          setActive(active) {
+            isActive = Boolean(active);
+            if (!isActive) pointer.active = false;
+            syncLoop();
+          },
+          refreshTheme() {
+            readThemeColors();
+            if (isActive && width > 0 && height > 0) {
+              if (isReducedMotion()) {
+                drawFrame(2.6);
+              } else if (!rafId && !document.hidden) {
+                rafId = requestAnimationFrame(tick);
+              }
+            }
+          },
+          resize() {
+            if (isActive) resize();
+          }
+        };
+      }
+
+      function mount(slideEl, stageEl, kind, hasFigure) {
+        if (kind !== "circuit-pulse" && kind !== "chip-fanout" && kind !== "matrix-ripple") return null;
+        const wrap = document.createElement("div");
+        wrap.className = `slide-backdrop${hasFigure ? " has-figure" : ""}`;
+        wrap.setAttribute("data-backdrop-kind", kind);
+        wrap.setAttribute("aria-hidden", "true");
+        slideEl.appendChild(wrap);
+        if (kind === "circuit-pulse") return mountCircuitPulse(wrap, slideEl);
+        if (kind === "chip-fanout") return mountChipFanout(wrap, slideEl);
+        return mountMatrixRipple(wrap, slideEl, stageEl);
+      }
+
+      return { mount };
+    })();
+
+    /* =========================================================================
+       Declarative Slide Engine (Bidirectional Sync, Split, Auto-Compact, Reveal)
+       ========================================================================= */
+    (function initSlidesDeck() {
+      document.documentElement.classList.add("js-ready");
+
+      const slides = Array.isArray(SLIDES_DATA) && SLIDES_DATA.length > 0
+        ? SLIDES_DATA
+        : [{ type: "title", title: "[슬라이드 데이터 확인 필요]", subtitle: "" }];
+
+      const stage = document.getElementById("slides-stage");
+      const progressBar = document.getElementById("progress-bar");
+      const counterEl = document.getElementById("slide-counter");
+      const prevBtn = document.getElementById("btn-prev");
+      const nextBtn = document.getElementById("btn-next");
+      const themeBtn = document.getElementById("btn-theme");
+      const notesBtn = document.getElementById("btn-notes");
+      const notesOverlay = document.getElementById("notes-overlay");
+      const notesBody = document.getElementById("notes-body");
+      const printBtn = document.getElementById("btn-print");
+
+      const backdropControllers = [];
+      let currentTheme = (typeof DECK_CONFIG === "object" && DECK_CONFIG && DECK_CONFIG.theme === "dark") ? "dark" : "light";
+      function applyTheme(next) {
+        currentTheme = next === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", currentTheme);
+        if (themeBtn) {
+          themeBtn.setAttribute("aria-pressed", String(currentTheme === "dark"));
+          themeBtn.textContent = currentTheme === "dark" ? "라이트 (T)" : "다크 (T)";
+        }
+        backdropControllers.forEach((ctrl) => { if (ctrl) ctrl.refreshTheme(); });
+      }
+      applyTheme(currentTheme);
+
+      if (slides[0] && slides[0].title) document.title = slides[0].title;
+      const pad2 = (n) => String(n).padStart(2, "0");
+      const total = slides.length;
+
+      function shouldCompact(s) {
+        if (s.density === "compact") return true;
+        if (Array.isArray(s.bullets) && s.bullets.length >= 5) return true;
+        if (s.table && Array.isArray(s.table.rows) && s.table.rows.length >= 7) return true;
+        const checkSlot = (slot) => {
+          if (!slot || typeof slot !== "object") return false;
+          if (Array.isArray(slot.items) && slot.items.length >= 5) return true;
+          if (Array.isArray(slot.rows) && slot.rows.length >= 7) return true;
+          return false;
+        };
+        return checkSlot(s.left) || checkSlot(s.right);
+      }
+
+      function createStepCounter(enableReveal) {
+        let count = 0;
+        return (el) => {
+          if (enableReveal && el) {
+            count += 1;
+            el.setAttribute("data-step", String(count));
+          }
+        };
+      }
+
+      function renderSparkline(arr) {
+        const vals = Array.isArray(arr) ? arr.map(Number).filter(Number.isFinite) : [];
+        if (vals.length < 2) return null;
+        const ns = "http://www.w3.org/2000/svg";
+        const W = 68, H = 20, px = 4, py = 4;
+        const min = Math.min(...vals), max = Math.max(...vals), span = max - min || 1;
+        const pts = vals.map((v, i) => [px + ((W - px * 2) * i) / (vals.length - 1), H - py - ((v - min) / span) * (H - py * 2)]);
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        svg.setAttribute("width", String(W));
+        svg.setAttribute("height", String(H));
+        svg.setAttribute("class", "sparkline-svg");
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", `추이 스파크라인 (${vals[0]}에서 ${vals[vals.length - 1]})`);
+        const base = document.createElementNS(ns, "line");
+        base.setAttribute("x1", String(px)); base.setAttribute("y1", String(H - 2));
+        base.setAttribute("x2", String(W - px)); base.setAttribute("y2", String(H - 2));
+        base.setAttribute("stroke", "var(--spark-track)"); base.setAttribute("stroke-width", "1");
+        const pl = document.createElementNS(ns, "polyline");
+        pl.setAttribute("fill", "none"); pl.setAttribute("stroke", "var(--spark-line)");
+        pl.setAttribute("stroke-width", "1.6"); pl.setAttribute("stroke-linecap", "round"); pl.setAttribute("stroke-linejoin", "round");
+        pl.setAttribute("points", pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" "));
+        const last = pts[pts.length - 1];
+        const dot = document.createElementNS(ns, "circle");
+        dot.setAttribute("cx", last[0].toFixed(1)); dot.setAttribute("cy", last[1].toFixed(1));
+        dot.setAttribute("r", "2.3"); dot.setAttribute("fill", "var(--spark-dot)");
+        svg.appendChild(base); svg.appendChild(pl); svg.appendChild(dot);
+        return svg;
+      }
+
+      function renderTable(tblData) {
+        const table = document.createElement("table");
+        table.className = "deck-table";
+        const headers = Array.isArray(tblData.headers) ? tblData.headers : [];
+        const rows = Array.isArray(tblData.rows) ? tblData.rows : [];
+        const validStatuses = new Set(["good", "warn", "alert"]);
+        const thead = document.createElement("thead");
+        const hRow = document.createElement("tr");
+        headers.forEach((h) => { const th = document.createElement("th"); th.scope = "col"; th.textContent = h != null ? String(h) : ""; hRow.appendChild(th); });
+        thead.appendChild(hRow);
+        table.appendChild(thead);
+        const tbody = document.createElement("tbody");
+        rows.forEach((r) => {
+          if (!Array.isArray(r)) return;
+          const tr = document.createElement("tr");
+          headers.forEach((_, ci) => {
+            const td = document.createElement("td");
+            const cellVal = r[ci];
+            if (cellVal && typeof cellVal === "object" && !Array.isArray(cellVal)) {
+              if (Array.isArray(cellVal.trend)) {
+                const sp = renderSparkline(cellVal.trend);
+                if (sp) td.appendChild(sp);
+                else td.textContent = "—";
+              } else {
+                if (validStatuses.has(cellVal.status)) td.dataset.status = cellVal.status;
+                td.textContent = cellVal.value != null ? String(cellVal.value) : "—";
+              }
+            } else {
+              td.textContent = cellVal != null ? String(cellVal) : "";
+            }
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        return table;
+      }
+
+      function buildBulletList(rawBullets, tagStep, defaultSlideFocus) {
+        const ul = document.createElement("ul");
+        ul.className = "keynote-bullets";
+        const itemsMeta = [];
+        (Array.isArray(rawBullets) ? rawBullets : []).forEach((item, bi) => {
+          const text = typeof item === "string" ? item : (item && item.text ? String(item.text) : "");
+          if (!text.trim()) return;
+          const figIdx = typeof item === "object" && Number.isInteger(item.focusIndex)
+            ? item.focusIndex
+            : (Number.isInteger(defaultSlideFocus) ? defaultSlideFocus : bi);
+          const li = document.createElement("li");
+          li.className = "keynote-bullet";
+          li.dataset.figIndex = String(figIdx);
+          tagStep(li);
+          const n = document.createElement("span"); n.className = "bullet-idx"; n.textContent = "—";
+          const t = document.createElement("span"); t.textContent = text.trim();
+          li.appendChild(n); li.appendChild(t);
+          ul.appendChild(li);
+          itemsMeta.push({ el: li, figIdx });
+        });
+        return { ul, itemsMeta };
+      }
+
+      const slideNodes = [];
+      const slideSyncControllers = [];
+
+      function attachBidirectionalSync(slideIdx, bulletListObj, figSlotEl, figKind) {
+        if (!figSlotEl || !HairlineMini.isValid(figKind)) return null;
+        let lockedBulletIdx = null;
+        let figureCtrl = null;
+
+        const highlightBullet = (bulletPos) => {
+          if (!bulletListObj) return;
+          const { ul, itemsMeta } = bulletListObj;
+          ul.classList.toggle("has-focus", bulletPos !== null);
+          itemsMeta.forEach((m, i) => m.el.classList.toggle("is-focused", i === bulletPos));
+        };
+
+        const selectByBulletPos = (pos, lock = false) => {
+          if (lock) lockedBulletIdx = pos;
+          highlightBullet(pos);
+          if (figureCtrl) {
+            if (pos === null || !bulletListObj || !bulletListObj.itemsMeta[pos]) figureCtrl.reset();
+            else figureCtrl.setFocus(bulletListObj.itemsMeta[pos].figIdx);
+          }
+        };
+
+        figureCtrl = HairlineMini.mount(figSlotEl, figKind, {
+          onSelect: (figIdx) => {
+            if (!bulletListObj) return;
+            const pos = bulletListObj.itemsMeta.findIndex((m) => m.figIdx === figIdx);
+            if (pos >= 0) {
+              // Ensure clicked bullet is visible if slide uses reveal
+              if (slideIdx === currentIdx && slides[slideIdx].reveal === true) {
+                const targetStep = Number(bulletListObj.itemsMeta[pos].el.getAttribute("data-step") || 0);
+                if (targetStep > currentStep) {
+                  currentStep = targetStep;
+                  syncReveal(currentIdx);
+                }
+              }
+              selectByBulletPos(pos, true);
+            }
+          }
+        });
+
+        if (bulletListObj && bulletListObj.itemsMeta.length > 0) {
+          bulletListObj.itemsMeta.forEach((m, pos) => {
+            m.el.classList.add("is-interactive");
+            m.el.setAttribute("tabindex", "0");
+            m.el.addEventListener("mouseenter", () => {
+              highlightBullet(pos);
+              if (figureCtrl) figureCtrl.setFocus(m.figIdx);
+            });
+            m.el.addEventListener("mouseleave", () => {
+              selectByBulletPos(lockedBulletIdx, false);
+            });
+            m.el.addEventListener("click", () => {
+              selectByBulletPos(lockedBulletIdx === pos ? null : pos, true);
+            });
+            m.el.addEventListener("keydown", (e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                selectByBulletPos(lockedBulletIdx === pos ? null : pos, true);
+              }
+            });
+          });
+        }
+
+        return {
+          syncToStep(stepCount) {
+            if (!bulletListObj || bulletListObj.itemsMeta.length === 0) return;
+            if (stepCount <= 0) {
+              lockedBulletIdx = null;
+              selectByBulletPos(null, false);
+              return;
+            }
+            const pos = Math.min(stepCount - 1, bulletListObj.itemsMeta.length - 1);
+            lockedBulletIdx = pos;
+            selectByBulletPos(pos, false);
+          },
+          reset() {
+            lockedBulletIdx = null;
+            selectByBulletPos(null, false);
+          }
+        };
+      }
+
+      function renderBlock(cfg, tagStep, syncBag) {
+        const wrap = document.createElement("div");
+        wrap.className = "sb-slot";
+        if (!cfg || typeof cfg !== "object") return wrap;
+
+        if (cfg.caption) {
+          const cap = document.createElement("p");
+          cap.className = "sb-block-caption";
+          cap.textContent = cfg.caption;
+          wrap.appendChild(cap);
+        }
+
+        const kind = cfg.block || cfg.type;
+
+        if (kind === "kpi_3col") {
+          const items = Array.isArray(cfg.items) ? cfg.items : [];
+          const grid = document.createElement("div");
+          grid.className = "sb-kpi-grid";
+          grid.setAttribute("data-columns", String(cfg.columns || Math.min(4, Math.max(2, items.length || 3))));
+          items.forEach((it) => {
+            const card = document.createElement("div");
+            card.className = "sb-kpi-item";
+            card.setAttribute("data-tone", it.tone || "neutral");
+            tagStep(card);
+            const lbl = document.createElement("span"); lbl.className = "sb-kpi-label"; lbl.textContent = it.label || "—";
+            const val = document.createElement("span"); val.className = "sb-kpi-value"; val.textContent = it.value || "—";
+            card.appendChild(lbl); card.appendChild(val);
+            if (it.delta) { const d = document.createElement("span"); d.className = "sb-kpi-delta"; d.textContent = it.delta; card.appendChild(d); }
+            if (it.desc) { const p = document.createElement("p"); p.className = "sb-kpi-desc"; p.textContent = it.desc; card.appendChild(p); }
+            grid.appendChild(card);
+          });
+          wrap.appendChild(grid);
+        } else if (kind === "as_is_to_be") {
+          const comp = document.createElement("div");
+          comp.className = "sb-compare";
+          if (cfg.splitRatio === "40:60" || cfg.split === "40:60") comp.setAttribute("data-split", "40:60");
+          const buildCol = (colData, cls, fallbackTitle) => {
+            const col = document.createElement("div");
+            col.className = `sb-compare-col ${cls}`;
+            const h = document.createElement("h3"); h.className = "sb-compare-head"; h.textContent = (colData && colData.title) || fallbackTitle;
+            col.appendChild(h);
+            const ul = document.createElement("ul"); ul.className = "sb-compare-list";
+            ((colData && Array.isArray(colData.items)) ? colData.items : []).forEach((txt) => {
+              const li = document.createElement("li"); li.textContent = txt; tagStep(li); ul.appendChild(li);
+            });
+            col.appendChild(ul);
+            return col;
+          };
+          comp.appendChild(buildCol(cfg.asIs, "is-asis", "현행 (As-Is)"));
+          const bridge = document.createElement("div");
+          bridge.className = "sb-compare-bridge";
+          bridge.setAttribute("aria-hidden", "true");
+          if (cfg.arrowLabel) { const lbl = document.createElement("span"); lbl.className = "sb-compare-arrow-label"; lbl.textContent = cfg.arrowLabel; bridge.appendChild(lbl); }
+          const svgNS = "http://www.w3.org/2000/svg";
+          const arr = document.createElementNS(svgNS, "svg");
+          arr.setAttribute("viewBox", "0 0 44 16"); arr.setAttribute("width", "44"); arr.setAttribute("height", "16"); arr.setAttribute("fill", "none");
+          const l1 = document.createElementNS(svgNS, "line"); l1.setAttribute("x1", "2"); l1.setAttribute("y1", "8"); l1.setAttribute("x2", "36"); l1.setAttribute("y2", "8"); l1.setAttribute("stroke", "var(--color-accent)"); l1.setAttribute("stroke-width", "1.5");
+          const pl = document.createElementNS(svgNS, "polyline"); pl.setAttribute("points", "31,3 38,8 31,13"); pl.setAttribute("stroke", "var(--color-accent)"); pl.setAttribute("stroke-width", "1.5");
+          arr.appendChild(l1); arr.appendChild(pl); bridge.appendChild(arr);
+          comp.appendChild(bridge);
+          comp.appendChild(buildCol(cfg.toBe, "is-tobe", "개선 (To-Be)"));
+          wrap.appendChild(comp);
+        } else if (kind === "process_steps") {
+          const rawSteps = Array.isArray(cfg.steps) ? cfg.steps : [];
+          const ol = document.createElement("ol");
+          ol.className = "sb-steps";
+          ol.setAttribute("data-steps", String(Math.min(5, Math.max(3, rawSteps.length || 3))));
+          rawSteps.forEach((st, idx) => {
+            const li = document.createElement("li");
+            li.className = "sb-step" + (Number(cfg.activeStep) === idx + 1 ? " is-active" : "");
+            tagStep(li);
+            const num = document.createElement("span"); num.className = "sb-step-num"; num.textContent = pad2(idx + 1);
+            const title = document.createElement("h3"); title.className = "sb-step-title"; title.textContent = typeof st === "string" ? st : (st.title || "");
+            li.appendChild(num); li.appendChild(title);
+            if (typeof st === "object" && st.desc) { const d = document.createElement("p"); d.className = "sb-step-desc"; d.textContent = st.desc; li.appendChild(d); }
+            ol.appendChild(li);
+          });
+          wrap.appendChild(ol);
+        } else if (kind === "table") {
+          wrap.appendChild(renderTable(cfg));
+        } else if (kind === "chart") {
+          const mountEl = document.createElement("div");
+          wrap.appendChild(mountEl);
+          const fn = window.AIReportCharts && window.AIReportCharts[cfg.chartType];
+          if (typeof fn === "function") fn(mountEl, cfg.data, cfg.options || {});
+        } else if (kind === "bullets") {
+          const bObj = buildBulletList(cfg.items, tagStep, cfg.focusIndex);
+          wrap.appendChild(bObj.ul);
+          if (syncBag) syncBag.bullets = bObj;
+        } else if (kind === "figure") {
+          const slot = document.createElement("div");
+          slot.className = "figure-slot";
+          wrap.appendChild(slot);
+          if (syncBag) {
+            syncBag.figSlot = slot;
+            syncBag.figKind = cfg.figure || "hub";
+          } else {
+            HairlineMini.mount(slot, cfg.figure || "hub");
+          }
+        }
+        return wrap;
+      }
+
+      slides.forEach((s, idx) => {
+        const slideEl = document.createElement("section");
+        slideEl.className = "slide";
+        slideEl.setAttribute("aria-label", `슬라이드 ${idx + 1} / ${total}`);
+        if (shouldCompact(s)) slideEl.setAttribute("data-density", "compact");
+        const isReveal = s.reveal === true;
+        if (isReveal) slideEl.setAttribute("data-reveal", "true");
+        const tagStep = createStepCounter(isReveal);
+
+        const type = s.type || "keynote-visual";
+        const isHeroType = type === "title" || type === "divider";
+
+        const backdropKind = (type === "title" || type === "divider")
+          ? (s.backdrop || (typeof DECK_CONFIG === "object" && DECK_CONFIG && DECK_CONFIG.backdrop) || "none")
+          : "none";
+        const hasHeroFigure = isHeroType && HairlineMini.isValid(s.figure);
+        const backdropCtrl = SlideBackdrops.mount(slideEl, stage, backdropKind, hasHeroFigure);
+
+        const header = document.createElement("header");
+        header.className = "slide-header";
+        if (typeof s.eyebrow === "string" && s.eyebrow.trim() !== "") {
+          const ctx = document.createElement("span");
+          ctx.className = "slide-context";
+          ctx.textContent = s.eyebrow.trim();
+          header.appendChild(ctx);
+        }
+        if (!isHeroType && type !== "summary") {
+          const h2 = document.createElement("h2");
+          h2.className = "slide-action-title";
+          h2.textContent = s.title || "";
+          header.appendChild(h2);
+          if (s.subtitle) {
+            const sub = document.createElement("p");
+            sub.className = "slide-action-sub";
+            sub.textContent = s.subtitle;
+            header.appendChild(sub);
+          }
+        }
+        slideEl.appendChild(header);
+
+        const main = document.createElement("div");
+        main.className = "slide-main";
+        let syncCtrl = null;
+
+        if (type === "title") {
+          const figKind = HairlineMini.isValid(s.figure) ? s.figure : null;
+          const wrap = document.createElement("div");
+          wrap.className = `layout-title${figKind ? "" : " no-figure"}`;
+          const left = document.createElement("div");
+          const h1 = document.createElement("h1"); h1.className = "title-main"; h1.textContent = s.title || "";
+          left.appendChild(h1);
+          if (s.subtitle) { const p = document.createElement("p"); p.className = "title-sub"; p.textContent = s.subtitle; left.appendChild(p); }
+          wrap.appendChild(left);
+          if (figKind) { const slot = document.createElement("div"); slot.className = "figure-slot"; HairlineMini.mount(slot, figKind); wrap.appendChild(slot); }
+          main.appendChild(wrap);
+        } else if (type === "divider") {
+          const figKind = HairlineMini.isValid(s.figure) ? s.figure : null;
+          const wrap = document.createElement("div");
+          wrap.className = `layout-divider${figKind ? "" : " no-figure"}`;
+          const left = document.createElement("div");
+          const num = document.createElement("span"); num.className = "divider-num"; num.textContent = pad2(idx + 1);
+          const h2 = document.createElement("h2"); h2.className = "divider-title"; h2.textContent = s.title || "";
+          left.appendChild(num); left.appendChild(h2);
+          if (s.subtitle) { const p = document.createElement("p"); p.className = "title-sub"; p.textContent = s.subtitle; left.appendChild(p); }
+          wrap.appendChild(left);
+          if (figKind) { const slot = document.createElement("div"); slot.className = "figure-slot"; HairlineMini.mount(slot, figKind); wrap.appendChild(slot); }
+          main.appendChild(wrap);
+        } else if (type === "split") {
+          const split = document.createElement("div");
+          split.className = "sb-split";
+          if (s.splitRatio === "55:45" || s.splitRatio === "40:60") split.setAttribute("data-split", s.splitRatio);
+          const syncBag = { bullets: null, figSlot: null, figKind: null };
+          split.appendChild(renderBlock(s.left, tagStep, syncBag));
+          split.appendChild(renderBlock(s.right, tagStep, syncBag));
+          main.appendChild(split);
+          if (syncBag.figSlot) {
+            syncCtrl = attachBidirectionalSync(idx, syncBag.bullets, syncBag.figSlot, syncBag.figKind);
+          }
+        } else if (type === "kpi_3col" || type === "as_is_to_be" || type === "process_steps") {
+          main.appendChild(renderBlock(s, tagStep, null));
+        } else if (type === "comparison") {
+          if (s.table) main.appendChild(renderTable(s.table));
+          const hl = Array.isArray(s.bullets) ? s.bullets.filter((b) => typeof b === "string" && b.trim() !== "") : [];
+          if (hl.length) {
+            const strip = document.createElement("div"); strip.className = "comp-highlights";
+            hl.forEach((txt) => { const it = document.createElement("div"); it.className = "comp-highlight-item"; it.textContent = txt; tagStep(it); strip.appendChild(it); });
+            main.appendChild(strip);
+          }
+        } else if (type === "summary") {
+          const wrap = document.createElement("div"); wrap.className = "layout-summary";
+          const left = document.createElement("div");
+          const h2 = document.createElement("h2"); h2.className = "summary-title"; h2.textContent = s.title || ""; left.appendChild(h2);
+          if (s.subtitle) { const p = document.createElement("p"); p.className = "slide-action-sub"; p.textContent = s.subtitle; left.appendChild(p); }
+          wrap.appendChild(left);
+          const ol = document.createElement("ol"); ol.className = "summary-actions";
+          (Array.isArray(s.bullets) ? s.bullets : []).forEach((txt, bi) => {
+            const li = document.createElement("li"); li.className = "summary-action-item"; tagStep(li);
+            const n = document.createElement("span"); n.className = "action-num"; n.textContent = pad2(bi + 1);
+            const t = document.createElement("span"); t.textContent = txt;
+            li.appendChild(n); li.appendChild(t); ol.appendChild(li);
+          });
+          wrap.appendChild(ol);
+          main.appendChild(wrap);
+        } else {
+          // keynote-visual: Default Left Figure (45%) + Right Text (55%); reversible via figurePosition: "right"
+          const isRight = s.figurePosition === "right";
+          const wrap = document.createElement("div");
+          wrap.className = `layout-keynote${isRight ? " figure-right" : ""}`;
+          const figKind = HairlineMini.isValid(s.figure) ? s.figure : "hub";
+          const figSlot = document.createElement("div");
+          figSlot.className = "figure-slot";
+          const bObj = buildBulletList(s.bullets, tagStep, s.focusIndex);
+
+          if (isRight) {
+            wrap.appendChild(bObj.ul);
+            wrap.appendChild(figSlot);
+          } else {
+            wrap.appendChild(figSlot);
+            wrap.appendChild(bObj.ul);
+          }
+          main.appendChild(wrap);
+          syncCtrl = attachBidirectionalSync(idx, bObj, figSlot, figKind);
+        }
+
+        slideEl.appendChild(main);
+
+        const footer = document.createElement("footer");
+        footer.className = "slide-footer";
+        const src = document.createElement("span");
+        src.textContent = s.source || (slides[0] && slides[0].title) || "";
+        const num = document.createElement("span");
+        num.textContent = `${pad2(idx + 1)} / ${pad2(total)}`;
+        footer.appendChild(src); footer.appendChild(num);
+        slideEl.appendChild(footer);
+
+        stage.insertBefore(slideEl, notesOverlay);
+        slideNodes.push(slideEl);
+        slideSyncControllers.push(syncCtrl);
+        backdropControllers.push(backdropCtrl);
+      });
+
+      let currentIdx = 0;
+      let currentStep = 0;
+      let notesOpen = false;
+
+      function getSteps(idx) {
+        return Array.from(slideNodes[idx].querySelectorAll("[data-step]"));
+      }
+
+      function syncReveal(idx) {
+        const steps = getSteps(idx);
+        steps.forEach((el, i) => el.classList.toggle("is-revealed", i < currentStep));
+        const ctrl = slideSyncControllers[idx];
+        if (ctrl && slides[idx].reveal === true) {
+          ctrl.syncToStep(currentStep);
+        }
+      }
+
+      function syncNotes() {
+        const noteText = (slides[currentIdx] && slides[currentIdx].notes) || "이 슬라이드에 등록된 발표자 노트가 없습니다.";
+        notesBody.textContent = noteText;
+        notesOverlay.classList.toggle("is-open", notesOpen);
+        notesBtn.setAttribute("aria-pressed", String(notesOpen));
+      }
+
+      function goTo(idx, revealAll = false) {
+        currentIdx = Math.max(0, Math.min(total - 1, idx));
+        slideNodes.forEach((node, i) => node.classList.toggle("is-active", i === currentIdx));
+        backdropControllers.forEach((ctrl, i) => { if (ctrl) ctrl.setActive(i === currentIdx); });
+        const steps = getSteps(currentIdx);
+        currentStep = revealAll ? steps.length : 0;
+        const ctrl = slideSyncControllers[currentIdx];
+        if (ctrl && slides[currentIdx].reveal !== true) ctrl.reset();
+        syncReveal(currentIdx);
+        counterEl.textContent = `${pad2(currentIdx + 1)} / ${pad2(total)}`;
+        progressBar.style.transform = `scaleX(${(currentIdx + 1) / total})`;
+        prevBtn.disabled = currentIdx === 0 && currentStep === 0;
+        nextBtn.disabled = currentIdx === total - 1 && currentStep >= steps.length;
+        syncNotes();
+      }
+
+      function stepForward(skipSteps = false) {
+        const steps = getSteps(currentIdx);
+        if (!skipSteps && currentStep < steps.length) {
+          currentStep += 1;
+          syncReveal(currentIdx);
+          prevBtn.disabled = false;
+          nextBtn.disabled = currentIdx === total - 1 && currentStep >= steps.length;
+        } else if (currentIdx < total - 1) {
+          goTo(currentIdx + 1, false);
+        }
+      }
+
+      function stepBackward() {
+        if (currentStep > 0) {
+          currentStep -= 1;
+          syncReveal(currentIdx);
+          prevBtn.disabled = currentIdx === 0 && currentStep === 0;
+          nextBtn.disabled = false;
+        } else if (currentIdx > 0) {
+          goTo(currentIdx - 1, true);
+        }
+      }
+
+      prevBtn.addEventListener("click", () => stepBackward());
+      nextBtn.addEventListener("click", () => stepForward(false));
+      if (themeBtn) themeBtn.addEventListener("click", () => applyTheme(currentTheme === "dark" ? "light" : "dark"));
+      notesBtn.addEventListener("click", () => { notesOpen = !notesOpen; syncNotes(); });
+      printBtn.addEventListener("click", () => window.print());
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+        if (e.key === "t" || e.key === "T") {
+          e.preventDefault();
+          applyTheme(currentTheme === "dark" ? "light" : "dark");
+        } else if (e.key === "n" || e.key === "N") {
+          e.preventDefault();
+          notesOpen = !notesOpen;
+          syncNotes();
+        } else if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+          e.preventDefault();
+          stepForward(e.shiftKey);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          stepBackward();
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          goTo(0, false);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          goTo(total - 1, true);
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        backdropControllers.forEach((ctrl) => { if (ctrl) ctrl.resize(); });
+      });
+
+      goTo(0, false);
+    })();
+  </script>
+</body>
+</html>

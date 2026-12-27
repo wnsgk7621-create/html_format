@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>재사용 부품 카탈로그 통합 프리뷰</title>
+  <meta name="description" content="ai-report-kit 오프라인 인라인 SVG 차트 4종과 16:9 슬라이드 블록 4종 통합 검수 프리뷰입니다.">
+  <style>
+    /* Hallmark · v2.0.0 · theme: custom · idea: "Offline 8-component chart and slide-block specimen catalog" · vibe: "exact, architectural, neutral, print-safe" · paper: light · display: grotesk-clean · accent: cool-navy · hero: catalog-header · signature: eight-component-offline-specimen-grid */
+    /* critique: Unified offline specimen sheet verifying charts/ 4종, slide_blocks/ 4종, NaN fallback, reveal steps, Auto-Compact density, and A4 print clarity. */
+    /* waive: 7b (pure #FFFFFF report surfaces required by TASKS_CATALOG.md) · 44b,58 (component catalog preview sheet, not a landing page) */
+
+    :root {
+      --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+      --color-canvas: #F5F6F8;
+      --color-surface: #FFFFFF;
+      --color-slide-bg: #FAFAFA;
+      --color-surface-card: #FDFDFE;
+      --color-surface-subtle: #F3F4F6;
+      --color-ink: #1F2937;
+      --color-ink-secondary: #4B5563;
+      --color-ink-muted: #6B7280;
+      --color-border: #E5E7EB;
+      --color-border-strong: #CBD5E1;
+      --color-rule-heavy: #1F2937;
+
+      --color-accent: #1E3A5F;
+      --color-accent-ink: #FFFFFF;
+      --color-accent-tint: #EEF3F8;
+      --color-accent-border: #C4D2E2;
+
+      --color-positive: #15803D;
+      --color-positive-bg: #ECFDF5;
+      --color-negative: #B91C1C;
+      --color-negative-bg: #FEF2F2;
+      --color-neutral: #374151;
+      --color-neutral-bg: #F3F4F6;
+
+      --spark-line: var(--color-accent);
+      --spark-dot: var(--color-accent);
+      --spark-track: var(--color-border);
+      --heat-good-ink: #15803D;
+      --heat-good-bg: #ECFDF5;
+      --heat-warn-ink: #B45309;
+      --heat-warn-bg: #FFFBEB;
+      --heat-alert-ink: #B91C1C;
+      --heat-alert-bg: #FEF2F2;
+
+      --hairline-plate: var(--color-slide-bg);
+      --hairline-edge: #27272A;
+      --hairline-mid: #B8C0CC;
+      --hairline-hi: var(--color-accent);
+      --hairline-sil: var(--hairline-edge);
+      --hairline-lo: #C8CDD5;
+      --hairline-dash: var(--hairline-mid);
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+
+      --container-max: 1120px;
+      --radius-xs: 4px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --transition-fast: 140ms ease;
+      --transition-step: 220ms ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-color: var(--color-border-strong) var(--color-canvas);
+    }
+
+    ::selection {
+      background-color: var(--color-accent-border);
+      color: var(--color-ink);
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--color-canvas);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .catalog-shell {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: var(--space-6) var(--space-6) var(--space-8);
+    }
+
+    .catalog-header {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-bottom: 2px solid var(--color-rule-heavy);
+      border-radius: var(--radius-md);
+      padding: var(--space-5) var(--space-6);
+      margin-bottom: var(--space-6);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-6);
+    }
+
+    .catalog-title {
+      margin: 0 0 var(--space-1) 0;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--color-ink);
+      text-wrap: balance;
+    }
+
+    .catalog-sub {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--color-ink-secondary);
+    }
+
+    .btn-action {
+      appearance: none;
+      height: 32px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-accent-border);
+      background-color: var(--color-surface);
+      color: var(--color-accent);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .btn-action:hover:not(:disabled) {
+      background-color: var(--color-accent-tint);
+      border-color: var(--color-accent);
+    }
+
+    .btn-action:active:not(:disabled) {
+      background-color: var(--color-accent);
+      color: var(--color-accent-ink);
+    }
+
+    .btn-action:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .btn-action:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .section-heading {
+      margin: var(--space-8) 0 var(--space-4) 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-ink);
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--color-border-strong);
+    }
+
+    .section-heading:first-of-type {
+      margin-top: 0;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+
+    .blocks-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .specimen-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .specimen-card.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .specimen-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .specimen-name {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--color-ink);
+    }
+
+    .specimen-fn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .specimen-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--color-ink-secondary);
+    }
+
+    .chart-mount {
+      width: 100%;
+      min-height: 80px;
+    }
+
+    .slide-preview-frame {
+      background-color: var(--color-slide-bg);
+      border: 1px solid var(--color-border);
+      border-top: 2px solid var(--color-accent);
+      padding: var(--space-6);
+      --chart-surface: var(--color-slide-bg);
+    }
+
+    /* Reveal Demo (scoped under .js-ready) */
+    .js-ready [data-reveal-demo="true"] [data-step] {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--transition-step), transform var(--transition-step);
+    }
+
+    .js-ready [data-reveal-demo="true"] [data-step].is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Slide Blocks (.sb-*) Styles */
+    .sb-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6);
+      width: 100%;
+    }
+
+    .sb-kpi-item {
+      border-top: 2px solid var(--color-accent);
+      padding-top: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      min-width: 0;
+    }
+
+    .sb-kpi-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-ink-muted);
+    }
+
+    .sb-kpi-value {
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--color-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sb-kpi-delta {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 0;
+      border-radius: 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      background-color: transparent;
+      color: var(--color-ink-muted);
+    }
+
+    .sb-kpi-item[data-tone="positive"] .sb-kpi-delta {
+      background-color: transparent;
+      color: var(--color-positive);
+    }
+
+    .sb-kpi-item[data-tone="negative"] .sb-kpi-delta {
+      background-color: transparent;
+      color: var(--color-negative);
+    }
+
+    .sb-kpi-desc {
+      margin: var(--space-1) 0 0 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--color-ink-secondary);
+    }
+
+    .sb-compare {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .sb-compare-col {
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .sb-compare-col.is-asis {
+      background-color: var(--color-surface-subtle);
+      border-top: 2px solid var(--color-ink-muted);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .sb-compare-col.is-tobe {
+      background-color: var(--color-surface-card);
+      border-top: 3px solid var(--color-accent);
+      border-right: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      border-left: 1px solid var(--color-border);
+    }
+
+    .sb-compare-head {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .sb-compare-col.is-asis .sb-compare-head { color: var(--color-ink-secondary); }
+    .sb-compare-col.is-tobe .sb-compare-head { color: var(--color-accent); }
+
+    .sb-compare-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .sb-compare-list li {
+      font-size: 14px;
+      line-height: 1.5;
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--color-border);
+      color: var(--color-ink);
+    }
+
+    .sb-compare-col.is-asis .sb-compare-list li { color: var(--color-ink-secondary); }
+
+    .sb-compare-bridge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      text-align: center;
+    }
+
+    .sb-compare-arrow-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-accent);
+    }
+
+    .sb-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-6);
+      width: 100%;
+    }
+
+    .sb-step {
+      position: relative;
+      padding: var(--space-5) var(--space-3) var(--space-3) 0;
+      border-top: 2px solid var(--color-border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      min-width: 0;
+    }
+
+    .sb-step.is-active {
+      border-top: 3px solid var(--color-accent);
+    }
+
+    .sb-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: -6px;
+      right: -12px;
+      width: 8px;
+      height: 8px;
+      border-top: 1px solid var(--color-ink-muted);
+      border-right: 1px solid var(--color-ink-muted);
+      transform: rotate(45deg);
+    }
+
+    .sb-step.is-active:not(:last-child)::after { border-color: var(--color-accent); }
+
+    .sb-step-num {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--color-ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sb-step.is-active .sb-step-num { color: var(--color-accent); }
+
+    .sb-step-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-ink);
+    }
+
+    .sb-step-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--color-ink-secondary);
+    }
+
+    .sb-tc-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: center;
+      width: 100%;
+    }
+
+    .sb-tc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+      border-top: 2px solid var(--color-rule-heavy);
+      border-bottom: 1px solid var(--color-rule-heavy);
+    }
+
+    .sb-tc-split[data-density="compact"] .sb-tc-table {
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .sb-tc-table th {
+      background-color: var(--color-surface-subtle);
+      color: var(--color-ink);
+      font-weight: 600;
+      padding: var(--space-2) var(--space-3);
+      border-bottom: 1px solid var(--color-border-strong);
+      text-align: right;
+    }
+
+    .sb-tc-table td {
+      padding: var(--space-2) var(--space-3);
+      border-bottom: 1px solid var(--color-border);
+      color: var(--color-ink);
+      text-align: right;
+    }
+
+    .sb-tc-split[data-density="compact"] .sb-tc-table th,
+    .sb-tc-split[data-density="compact"] .sb-tc-table td {
+      padding: var(--space-1) var(--space-2);
+    }
+
+    .sb-tc-table th:first-child,
+    .sb-tc-table td:first-child {
+      text-align: left;
+      padding-left: var(--space-1);
+      font-weight: 600;
+    }
+
+    .sb-tc-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .sb-tc-table td[data-status="good"] { color: var(--heat-good-ink); background-color: var(--heat-good-bg); font-weight: 600; }
+    .sb-tc-table td[data-status="warn"] { color: var(--heat-warn-ink); background-color: var(--heat-warn-bg); font-weight: 600; }
+    .sb-tc-table td[data-status="alert"] { color: var(--heat-alert-ink); background-color: var(--heat-alert-bg); font-weight: 600; }
+    .sparkline-svg { display: inline-block; vertical-align: middle; overflow: visible; }
+
+    .fallback-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+
+    .hl-preview-stage {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      aspect-ratio: 400 / 320;
+      cursor: pointer;
+    }
+
+    .hl-stage {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hl-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .hl-svg path,
+    .hl-svg ellipse {
+      fill: var(--hairline-plate);
+      stroke: var(--hairline-lo);
+      stroke-width: 1.15;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+      transition: stroke var(--transition-step), fill var(--transition-step);
+    }
+
+    .hl-svg .sil { stroke: var(--hairline-sil); stroke-width: 1.35; }
+    .hl-svg .hi { stroke: var(--hairline-hi); stroke-width: 1.75; }
+    .hl-svg .lo { stroke: var(--hairline-lo); stroke-width: 1; fill: none; }
+    .hl-svg .dash { fill: none; stroke: var(--hairline-dash); stroke-width: 1; stroke-dasharray: 3 3.5; }
+    .hl-svg .dash.hi { stroke: var(--hairline-hi); stroke-width: 1.35; stroke-dasharray: 4 2.5; }
+    .hl-svg .dot { fill: var(--hairline-hi); stroke: none; }
+    .hl-svg .dot.m { fill: var(--hairline-sil); }
+    .hl-svg .dot.off { fill: var(--hairline-lo); }
+
+    .hl-svg .is-dim .sil {
+      fill: var(--hairline-plate);
+      stroke: var(--hairline-mid);
+      stroke-width: 1.15;
+    }
+
+    .hl-svg .is-dim .lo {
+      stroke: var(--color-border);
+    }
+
+    .hl-svg .is-dim .dot,
+    .hl-svg .is-dim .dot.m,
+    .hl-svg .is-dim .dot.off {
+      fill: var(--hairline-mid);
+    }
+
+    .hl-btn-bar {
+      display: flex;
+      gap: var(--space-1);
+      flex-wrap: wrap;
+    }
+
+    .hl-idx-btn {
+      appearance: none;
+      height: 28px;
+      padding: 0 var(--space-2);
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--color-border-strong);
+      background-color: transparent;
+      color: var(--color-ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .hl-idx-btn:hover:not(:disabled) {
+      background-color: var(--color-accent-tint);
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .hl-idx-btn.is-active {
+      background-color: var(--color-accent-tint);
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .hl-idx-btn:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .hl-idx-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Section 5: Cover & Divider Animated Backdrops Preview */
+    .section-heading-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin: var(--space-8) 0 var(--space-4) 0;
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--color-border-strong);
+    }
+
+    .section-heading-row .section-heading {
+      margin: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    #backdrop-catalog-section,
+    [data-backdrop-theme="light"] {
+      --bd-bg: #FAFAFA;
+      --bd-ink: #1F2937;
+      --bd-sub: #4B5563;
+      --bd-muted: #6B7280;
+      --bd-border: #E5E7EB;
+      --backdrop-line: #CBD5E1;
+      --backdrop-accent: #1E3A5F;
+      --backdrop-scrim: linear-gradient(90deg, rgba(250, 250, 250, 0.72) 0%, rgba(250, 250, 250, 0.50) 40%, rgba(250, 250, 250, 0) 68%);
+    }
+
+    [data-backdrop-theme="dark"] {
+      --bd-bg: #0E1628;
+      --bd-ink: #F1F5F9;
+      --bd-sub: #CBD5E1;
+      --bd-muted: #94A3B8;
+      --bd-border: #253349;
+      --backdrop-line: #334155;
+      --backdrop-accent: #60A5FA;
+      --backdrop-scrim: linear-gradient(90deg, rgba(14, 22, 40, 0.74) 0%, rgba(14, 22, 40, 0.52) 40%, rgba(14, 22, 40, 0) 68%);
+    }
+
+    .bd-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background-color: var(--bd-bg);
+      border: 1px solid var(--bd-border);
+      border-top: 2px solid var(--backdrop-accent);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: var(--space-6);
+      transition: background-color var(--transition-step), border-color var(--transition-step);
+    }
+
+    .slide-backdrop {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slide-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .cb-svg,
+    .cb-pulse-canvas,
+    .bd-matrix-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cb-svg {
+      z-index: 0;
+    }
+
+    .cb-pulse-canvas {
+      z-index: 1;
+    }
+
+    .bd-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 58%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .bd-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--backdrop-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bd-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--bd-ink);
+    }
+
+    .bd-idx {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      margin-right: 4px;
+      color: var(--backdrop-accent);
+    }
+
+    .bd-subtitle {
+      margin: var(--space-1) 0 0 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--bd-sub);
+    }
+
+    .bd-meta {
+      margin-top: var(--space-3);
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--bd-border);
+      font-size: 11px;
+      color: var(--bd-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cb-trace {
+      fill: none;
+      stroke: var(--backdrop-line);
+      stroke-width: 1;
+      opacity: 0.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .cb-node {
+      fill: var(--bd-bg);
+      stroke: var(--backdrop-line);
+      stroke-width: 1.1;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .cb-node-accent {
+      fill: var(--backdrop-accent);
+      stroke: none;
+      opacity: 0.72;
+    }
+
+    .cb-chip-body {
+      fill: var(--bd-bg);
+      stroke: var(--backdrop-accent);
+      stroke-width: 1.4;
+      opacity: 0.92;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .cb-chip-inner {
+      fill: none;
+      stroke: var(--backdrop-line);
+      stroke-width: 1;
+      opacity: 0.85;
+      vector-effect: non-scaling-stroke;
+    }
+
+    @media screen and (max-width: 860px) {
+      .charts-grid,
+      .fallback-pair,
+      .sb-kpi-grid,
+      .sb-compare,
+      .sb-steps,
+      .sb-tc-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-action,
+      .js-ready [data-reveal-demo="true"] [data-step],
+      .bd-stage {
+        transition: none;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      html,
+      body {
+        background-color: var(--color-surface);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .catalog-shell {
+        max-width: none;
+        padding: 0;
+      }
+
+      .btn-action {
+        display: none;
+      }
+
+      .charts-grid,
+      .fallback-pair {
+        grid-template-columns: 1fr;
+        gap: 5mm;
+      }
+
+      .specimen-card {
+        border: 1px solid var(--color-border);
+        border-radius: 0;
+        padding: 4mm 5mm;
+      }
+
+      [data-step] {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .hl-svg .is-dim .sil {
+        stroke: var(--hairline-sil) !important;
+      }
+
+      .hl-svg .is-dim .lo {
+        stroke: var(--hairline-lo) !important;
+      }
+
+      .hl-btn-bar {
+        display: none;
+      }
+
+      .slide-backdrop {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="catalog-shell">
+    <header class="catalog-header">
+      <div>
+        <h1 class="catalog-title">ai-report-kit 재사용 부품 카탈로그 (8종 통합 프리뷰)</h1>
+        <p class="catalog-sub">오프라인 인라인 SVG 차트 4종, 16:9 슬라이드 블록 4종, 방어 폴백, 단계별 등장 및 Auto-Compact 검수</p>
+      </div>
+      <button type="button" class="btn-action" id="btn-print">A4 인쇄 / PDF</button>
+    </header>
+
+    <h2 class="section-heading">1. 순수 인라인 SVG 차트 부품 (<code>charts/*.js</code>)</h2>
+    <div class="charts-grid">
+      <article class="specimen-card">
+        <div class="specimen-head">
+          <h3 class="specimen-name">그룹 막대 차트 (Grouped Bar)</h3>
+          <span class="specimen-fn">AIReportCharts.grouped_bar</span>
+        </div>
+        <p class="specimen-desc">옵션: <code>unit="%"</code>, <code>targetLine=94</code>, <code>highlightIdx=2</code>, <code>showDelta=true</code></p>
+        <div class="chart-mount" id="chart-grouped-bar"></div>
+      </article>
+
+      <article class="specimen-card">
+        <div class="specimen-head">
+          <h3 class="specimen-name">2중 라인 트렌드 (Dual Line)</h3>
+          <span class="specimen-fn">AIReportCharts.dual_line</span>
+        </div>
+        <p class="specimen-desc">옵션: <code>unit="%"</code>, <code>targetLine=95</code>, <code>calloutIdx=4</code>, 우측 직접 라벨링</p>
+        <div class="chart-mount" id="chart-dual-line"></div>
+      </article>
+
+      <article class="specimen-card">
+        <div class="specimen-head">
+          <h3 class="specimen-name">핵심 KPI 불릿 차트 (Bullet KPI)</h3>
+          <span class="specimen-fn">AIReportCharts.bullet_kpi</span>
+        </div>
+        <p class="specimen-desc">옵션: <code>unit="%"</code>, <code>higherIsBetter=true</code>, <code>height="auto"</code> (3단계 구간 + 목표선)</p>
+        <div class="chart-mount" id="chart-bullet-kpi"></div>
+      </article>
+
+      <article class="specimen-card">
+        <div class="specimen-head">
+          <h3 class="specimen-name">100% 스택 막대 (Stacked Bar)</h3>
+          <span class="specimen-fn">AIReportCharts.stacked_bar</span>
+        </div>
+        <p class="specimen-desc">옵션: <code>orientation="horizontal"</code>, <code>highlightSeriesIdx=0</code>, 10% 미만 숫자 숨김</p>
+        <div class="chart-mount" id="chart-stacked-bar"></div>
+      </article>
+
+      <article class="specimen-card full-span">
+        <div class="specimen-head">
+          <h3 class="specimen-name">방어 로직 검증 (NaN, Infinity, 빈 데이터 폴백)</h3>
+          <span class="specimen-fn">Defensive Fallback Check</span>
+        </div>
+        <p class="specimen-desc">결측 및 NaN 값이 포함된 그룹 막대(좌)와 빈 배열이 전달된 2중 라인(우)의 안전 폴백 확인</p>
+        <div class="fallback-pair">
+          <div class="chart-mount" id="chart-fallback-nan"></div>
+          <div class="chart-mount" id="chart-fallback-empty"></div>
+        </div>
+      </article>
+    </div>
+
+    <h2 class="section-heading">2. 16:9 슬라이드 장표 블록 (<code>slide_blocks/*.html</code>)</h2>
+    <div class="blocks-stack">
+      <article class="specimen-card">
+        <div class="specimen-head">
+          <h3 class="specimen-name">핵심 지표 강조형 (<code>kpi_3col.html</code>)</h3>
+          <button type="button" class="btn-action" id="btn-reveal-demo">단계별 등장 테스트 (reveal: true)</button>
+        </div>
+        <p class="specimen-desc">옵션: <code>data-columns="3"</code>, 지표별 <code>data-tone</code>, 단계별 등장 및 인쇄 시 강제 표시</p>
+        <div class="slide-preview-frame" id="reveal-demo-box" data-reveal-demo="true">
+          <div class="sb-kpi-grid" data-columns="3">
+            <div class="sb-kpi-item is-revealed" data-tone="positive" data-step="1">
+              <span class="sb-kpi-label">핵심 지표 A</span>
+              <span class="sb-kpi-value">96.4%</span>
+              <span class="sb-kpi-delta">+4.4%p vs 기준값</span>
+              <p class="sb-kpi-desc">목표치(94.0%)를 상회하며 전 구간 안정화 달성</p>
+            </div>
+            <div class="sb-kpi-item is-revealed" data-tone="positive" data-step="2">
+              <span class="sb-kpi-label">핵심 지표 B</span>
+              <span class="sb-kpi-value">14.2분</span>
+              <span class="sb-kpi-delta">-38.0% vs 기준값</span>
+              <p class="sb-kpi-desc">자동 복구 정책 적용으로 평균 대응 시간 단축</p>
+            </div>
+            <div class="sb-kpi-item is-revealed" data-tone="neutral" data-step="3">
+              <span class="sb-kpi-label">핵심 지표 C</span>
+              <span class="sb-kpi-value">120단위</span>
+              <span class="sb-kpi-delta">전분기 동일</span>
+              <p class="sb-kpi-desc">추가 자원 증설 없이 처리 용량 기준 유지</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="specimen-card">
+        <div class="specimen-head">
+          <h3 class="specimen-name">As-Is vs To-Be 대비형 (<code>as_is_to_be.html</code>)</h3>
+          <span class="specimen-fn">data-split="50:50"</span>
+        </div>
+        <div class="slide-preview-frame">
+          <div class="sb-compare" data-split="50:50">
+            <div class="sb-compare-col is-asis">
+              <h4 class="sb-compare-head">현행 구조 (As-Is)</h4>
+              <ul class="sb-compare-list">
+                <li>항목별 개별 수작업 집계로 보고 주기 지연 발생</li>
+                <li>부서마다 상이한 지표 정의로 수치 정합성 저하</li>
+                <li>장애 발생 시 원인 구간 추적에 평균 35분 소요</li>
+              </ul>
+            </div>
+            <div class="sb-compare-bridge" aria-hidden="true">
+              <span class="sb-compare-arrow-label">표준화 전환</span>
+              <svg width="44" height="16" viewBox="0 0 44 16" fill="none">
+                <line x1="2" y1="8" x2="36" y2="8" stroke="#1E3A5F" stroke-width="1.5"/>
+                <polyline points="31,3 38,8 31,13" stroke="#1E3A5F" stroke-width="1.5" fill="none"/>
+              </svg>
+            </div>
+            <div class="sb-compare-col is-tobe">
+              <h4 class="sb-compare-head">개선 구조 (To-Be)</h4>
+              <ul class="sb-compare-list">
+                <li>단일 자동 파이프라인으로 일 단위 실시간 갱신</li>
+                <li>공통 지표 카탈로그 적용으로 전사 단일 기준 확보</li>
+                <li>단계별 관측 로그 연동으로 원인 추적 10분 이내 단축</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="specimen-card">
+        <div class="specimen-head">
+          <h3 class="specimen-name">단계별 가로 흐름도 (<code>process_steps.html</code>)</h3>
+          <span class="specimen-fn">data-steps="4", .is-active</span>
+        </div>
+        <div class="slide-preview-frame">
+          <ol class="sb-steps" data-steps="4">
+            <li class="sb-step">
+              <span class="sb-step-num">01</span>
+              <h4 class="sb-step-title">데이터 수집</h4>
+              <p class="sb-step-desc">원천 시스템에서 일 단위 정형 지표를 자동 추출합니다.</p>
+            </li>
+            <li class="sb-step is-active">
+              <span class="sb-step-num">02</span>
+              <h4 class="sb-step-title">정합성 검증</h4>
+              <p class="sb-step-desc">결측치 및 이상치를 필터링하고 기준값과 대조합니다.</p>
+            </li>
+            <li class="sb-step">
+              <span class="sb-step-num">03</span>
+              <h4 class="sb-step-title">시나리오 산출</h4>
+              <p class="sb-step-desc">가정 변수 변동에 따른 핵심 지표 민감도를 계산합니다.</p>
+            </li>
+            <li class="sb-step">
+              <span class="sb-step-num">04</span>
+              <h4 class="sb-step-title">리포트 배포</h4>
+              <p class="sb-step-desc">단일 오프라인 보고서 및 인쇄 패키지로 전달합니다.</p>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="specimen-card">
+        <div class="specimen-head">
+          <h3 class="specimen-name">좌 표 + 우 차트 2단 분할 (<code>table_chart_split.html</code>)</h3>
+          <button type="button" class="btn-action" id="btn-density-toggle">밀도 전환: normal</button>
+        </div>
+        <div class="slide-preview-frame">
+          <div class="sb-tc-split" id="tc-split-demo" data-split="50:50" data-density="normal">
+            <div>
+              <table class="sb-tc-table">
+                <thead>
+                  <tr>
+                    <th scope="col">구분 항목</th>
+                    <th scope="col">기준값</th>
+                    <th scope="col">현재값</th>
+                    <th scope="col">최근 추세</th>
+                  </tr>
+                </thead>
+                <tbody id="tc-microviz-tbody"></tbody>
+              </table>
+            </div>
+            <div class="chart-mount" id="sb-chart-slot"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <h2 class="section-heading">3. Hairline 아이소메트릭 피규어 10종 (<code>figures/hairline_pack.js</code>)</h2>
+    <div class="charts-grid" id="hairline-catalog-grid"></div>
+
+    <h2 class="section-heading">4. 반도체 · AI 도메인 특화 비주얼 4종 (<code>charts/</code> 확장 · <code>diagrams/arch_2d.js</code>)</h2>
+    <div class="charts-grid">
+      <article class="specimen-card">
+        <div class="specimen-head">
+          <h3 class="specimen-name">다이 단위 웨이퍼 빈 맵 (<code>wafer_bin_map</code>)</h3>
+          <span class="specimen-fn">AIReportCharts.wafer_bin_map</span>
+        </div>
+        <p class="specimen-desc">노치 원형 웨이퍼 내 212개 다이 결함 패턴(edge-ring) 및 수율 요약</p>
+        <div class="chart-mount" id="chart-wafer-bin"></div>
+      </article>
+
+      <article class="specimen-card">
+        <div class="specimen-head">
+          <h3 class="specimen-name">FDC / SPC 실시간 관리도 (<code>spc_control</code>)</h3>
+          <span class="specimen-fn">AIReportCharts.spc_control</span>
+        </div>
+        <p class="specimen-desc">UCL/CL/LCL 관리한계선 및 한계 이탈(OOC) 자동 마킹</p>
+        <div class="chart-mount" id="chart-spc-control"></div>
+      </article>
+
+      <article class="specimen-card full-span">
+        <div class="specimen-head">
+          <h3 class="specimen-name">AI 피처 기여도 흐름 (<code>shap_flow</code>)</h3>
+          <span class="specimen-fn">AIReportCharts.shap_flow</span>
+        </div>
+        <p class="specimen-desc">공정 파라미터별 SHAP 기여도 비중을 목표 지표로 연결하는 Sankey형 리본</p>
+        <div class="chart-mount" id="chart-shap-flow"></div>
+      </article>
+
+      <article class="specimen-card full-span">
+        <div class="specimen-head">
+          <h3 class="specimen-name">JSON 선언형 2D 아키텍처 엔진 (<code>diagrams/arch_2d.js</code>)</h3>
+          <div class="hl-btn-bar" id="arch-2d-controls"></div>
+        </div>
+        <p class="specimen-desc">groups · nodes · edges · feedback JSON 선언으로 구역 박스, 직교 연결선, 단계별 경로 점등 지원</p>
+        <div class="slide-preview-frame"><div class="chart-mount" id="diagram-arch-2d"></div></div>
+      </article>
+    </div>
+
+    <section id="backdrop-catalog-section" data-backdrop-theme="light">
+      <div class="section-heading-row">
+        <h2 class="section-heading">5. 표지·간지용 오프라인 배경 3종 (<code>circuit-pulse</code> · <code>chip-fanout</code> · <code>matrix-ripple</code>)</h2>
+        <button type="button" class="btn-action" id="btn-backdrop-theme" aria-pressed="false">다크 테마 미리보기</button>
+      </div>
+      <div class="charts-grid">
+        <article class="specimen-card">
+          <div class="specimen-head">
+            <h3 class="specimen-name"><code>circuit-pulse</code> (정적 SVG + Canvas 2D 펄스)</h3>
+            <span class="specimen-fn">Cover Mockup · 16:9</span>
+          </div>
+          <p class="specimen-desc">GPU 스크림으로 좌측 본문 보호 · 36개 비겹침 45°/90° PCB 병렬 버스(x: 360..1280)와 60fps Canvas 펄스 7개</p>
+          <div class="bd-stage" id="bd-stage-circuit">
+            <div class="slide-backdrop" aria-hidden="true">
+              <svg class="cb-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+                <g class="cb-traces">
+                  <!-- Bundle A: Top-Center Descending Bus (6 traces, x: 720..852) -->
+                  <path class="cb-trace" d="M 720 0 L 720 132 L 792 204 L 792 286"/>
+                  <path class="cb-trace" d="M 732 0 L 732 126 L 804 198 L 804 260"/>
+                  <path class="cb-trace" d="M 744 0 L 744 120 L 816 192 L 816 276"/>
+                  <path class="cb-trace" d="M 756 0 L 756 114 L 828 186 L 828 244"/>
+                  <path class="cb-trace" d="M 768 0 L 768 108 L 840 180 L 840 268"/>
+                  <path class="cb-trace" d="M 780 0 L 780 102 L 852 174 L 852 232"/>
+                  <!-- Bundle B: Top-Right Descending Bus (5 traces, x: 1076..1180) -->
+                  <path class="cb-trace" d="M 1132 0 L 1132 50 L 1076 106 L 1076 168"/>
+                  <path class="cb-trace" d="M 1144 0 L 1144 56 L 1088 112 L 1088 140"/>
+                  <path class="cb-trace" d="M 1156 0 L 1156 62 L 1100 118 L 1100 160"/>
+                  <path class="cb-trace" d="M 1168 0 L 1168 68 L 1112 124 L 1112 136"/>
+                  <path class="cb-trace" d="M 1180 0 L 1180 74 L 1124 130 L 1124 152"/>
+                  <!-- Bundle C: Upper-Right Horizontal Bus (6 traces, from x=1280) -->
+                  <path class="cb-trace" d="M 1280 180 L 1168 180 L 1112 236 L 1004 236"/>
+                  <path class="cb-trace" d="M 1280 192 L 1174 192 L 1118 248 L 1036 248"/>
+                  <path class="cb-trace" d="M 1280 204 L 1180 204 L 1124 260 L 1016 260"/>
+                  <path class="cb-trace" d="M 1280 216 L 1186 216 L 1130 272 L 1048 272"/>
+                  <path class="cb-trace" d="M 1280 228 L 1192 228 L 1136 284 L 1024 284"/>
+                  <path class="cb-trace" d="M 1280 240 L 1198 240 L 1142 296 L 1056 296"/>
+                  <!-- Bundle D: Mid-Right Horizontal Bus (6 traces, from x=1280) -->
+                  <path class="cb-trace" d="M 1280 348 L 1152 348 L 1084 416 L 1048 416"/>
+                  <path class="cb-trace" d="M 1280 360 L 1158 360 L 1090 428 L 1076 428"/>
+                  <path class="cb-trace" d="M 1280 372 L 1164 372 L 1096 440 L 1056 440"/>
+                  <path class="cb-trace" d="M 1280 384 L 1170 384 L 1102 452 L 1088 452"/>
+                  <path class="cb-trace" d="M 1280 396 L 1176 396 L 1108 464 L 1064 464"/>
+                  <path class="cb-trace" d="M 1280 408 L 1182 408 L 1114 476 L 1096 476"/>
+                  <!-- Bundle E: Bottom-Right Ascending & Lower-Right Edge (7 traces) -->
+                  <path class="cb-trace" d="M 1104 720 L 1104 606 L 1020 522 L 1020 456"/>
+                  <path class="cb-trace" d="M 1116 720 L 1116 600 L 1032 516 L 1032 484"/>
+                  <path class="cb-trace" d="M 1128 720 L 1128 594 L 1044 510 L 1044 464"/>
+                  <path class="cb-trace" d="M 1140 720 L 1140 588 L 1056 504 L 1056 488"/>
+                  <path class="cb-trace" d="M 1152 720 L 1152 582 L 1068 498 L 1068 492"/>
+                  <path class="cb-trace" d="M 1280 564 L 1196 564 L 1140 508 L 1108 508"/>
+                  <path class="cb-trace" d="M 1280 576 L 1190 576 L 1134 520 L 1120 520"/>
+                  <!-- Bundle F: Long Sweeping Bottom-Left Parallel Bus (6 traces, x: 360..920) -->
+                  <path class="cb-trace" d="M 860 720 L 860 648 L 796 584 L 360 584"/>
+                  <path class="cb-trace" d="M 872 720 L 872 642 L 802 572 L 420 572"/>
+                  <path class="cb-trace" d="M 884 720 L 884 636 L 808 560 L 384 560"/>
+                  <path class="cb-trace" d="M 896 720 L 896 630 L 814 548 L 468 548"/>
+                  <path class="cb-trace" d="M 908 720 L 908 624 L 820 536 L 408 536"/>
+                  <path class="cb-trace" d="M 920 720 L 920 618 L 826 524 L 512 524"/>
+                </g>
+                <g class="cb-nodes">
+                  <!-- Bundle A terminals -->
+                  <circle class="cb-node" cx="792" cy="286" r="2.4"/>
+                  <circle class="cb-node" cx="804" cy="260" r="2.4"/>
+                  <circle class="cb-node" cx="816" cy="276" r="2.4"/>
+                  <circle class="cb-node" cx="828" cy="244" r="2.4"/>
+                  <circle class="cb-node" cx="840" cy="268" r="2.4"/>
+                  <circle class="cb-node" cx="852" cy="232" r="2.4"/>
+                  <!-- Bundle B terminals -->
+                  <circle class="cb-node" cx="1076" cy="168" r="2.4"/>
+                  <circle class="cb-node" cx="1088" cy="140" r="2.4"/>
+                  <circle class="cb-node" cx="1100" cy="160" r="2.4"/>
+                  <circle class="cb-node" cx="1112" cy="136" r="2.4"/>
+                  <circle class="cb-node" cx="1124" cy="152" r="2.4"/>
+                  <!-- Bundle C terminals -->
+                  <circle class="cb-node" cx="1004" cy="236" r="2.4"/>
+                  <circle class="cb-node" cx="1036" cy="248" r="2.4"/>
+                  <circle class="cb-node" cx="1016" cy="260" r="2.4"/>
+                  <circle class="cb-node" cx="1048" cy="272" r="2.4"/>
+                  <circle class="cb-node" cx="1024" cy="284" r="2.4"/>
+                  <circle class="cb-node" cx="1056" cy="296" r="2.4"/>
+                  <!-- Bundle D terminals -->
+                  <circle class="cb-node" cx="1048" cy="416" r="2.4"/>
+                  <circle class="cb-node" cx="1076" cy="428" r="2.4"/>
+                  <circle class="cb-node" cx="1056" cy="440" r="2.4"/>
+                  <circle class="cb-node" cx="1088" cy="452" r="2.4"/>
+                  <circle class="cb-node" cx="1064" cy="464" r="2.4"/>
+                  <circle class="cb-node" cx="1096" cy="476" r="2.4"/>
+                  <!-- Bundle E terminals -->
+                  <circle class="cb-node" cx="1020" cy="456" r="2.4"/>
+                  <circle class="cb-node" cx="1032" cy="484" r="2.4"/>
+                  <circle class="cb-node" cx="1044" cy="464" r="2.4"/>
+                  <circle class="cb-node" cx="1056" cy="488" r="2.4"/>
+                  <circle class="cb-node" cx="1068" cy="492" r="2.4"/>
+                  <circle class="cb-node" cx="1108" cy="508" r="2.4"/>
+                  <circle class="cb-node" cx="1120" cy="520" r="2.4"/>
+                  <!-- Bundle F terminals -->
+                  <circle class="cb-node" cx="360" cy="584" r="2.4"/>
+                  <circle class="cb-node" cx="420" cy="572" r="2.4"/>
+                  <circle class="cb-node" cx="384" cy="560" r="2.4"/>
+                  <circle class="cb-node" cx="468" cy="548" r="2.4"/>
+                  <circle class="cb-node" cx="408" cy="536" r="2.4"/>
+                  <circle class="cb-node" cx="512" cy="524" r="2.4"/>
+                </g>
+              </svg>
+              <canvas class="cb-pulse-canvas" id="bd-pulse-circuit"></canvas>
+            </div>
+            <div class="bd-copy">
+              <span class="bd-kicker">COVER BACKDROP</span>
+              <h4 class="bd-title"><span class="bd-idx">01.</span>circuit-pulse</h4>
+              <p class="bd-subtitle">직교 회로 배선과 절제된 펄스</p>
+              <span class="bd-meta">Static SVG + Canvas 2D · 36 PCB Traces · 7 Pulses</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="specimen-card">
+          <div class="specimen-head">
+            <h3 class="specimen-name">IC 칩 팬아웃 배선 (<code>chip-fanout</code>)</h3>
+            <span class="specimen-fn">Static SVG + Canvas 2D</span>
+          </div>
+          <p class="specimen-desc">중앙 실리콘 IC 다이(32핀, 14px 피치) 사방 45°/90° 대칭 팬아웃 배선과 외향 Canvas 펄스 8개 (다크 시안 기준)</p>
+          <div class="bd-stage" id="bd-stage-chip">
+            <div class="slide-backdrop" aria-hidden="true">
+              <svg class="cb-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+                <g class="cb-traces">
+                  <!-- Top 8 symmetric fan-out traces (reaching y=0) -->
+                  <path class="cb-trace" d="M 871 298 L 871 274 L 713 116 L 713 0"/>
+                  <path class="cb-trace" d="M 885 298 L 885 256 L 773 144 L 773 0"/>
+                  <path class="cb-trace" d="M 899 298 L 899 238 L 833 172 L 833 0"/>
+                  <path class="cb-trace" d="M 913 298 L 913 220 L 893 200 L 893 0"/>
+                  <path class="cb-trace" d="M 927 298 L 927 220 L 947 200 L 947 0"/>
+                  <path class="cb-trace" d="M 941 298 L 941 238 L 1007 172 L 1007 0"/>
+                  <path class="cb-trace" d="M 955 298 L 955 256 L 1067 144 L 1067 0"/>
+                  <path class="cb-trace" d="M 969 298 L 969 274 L 1127 116 L 1127 0"/>
+                  <!-- Bottom 8 symmetric fan-out traces (reaching y=720) -->
+                  <path class="cb-trace" d="M 871 422 L 871 446 L 713 604 L 713 720"/>
+                  <path class="cb-trace" d="M 885 422 L 885 464 L 773 576 L 773 720"/>
+                  <path class="cb-trace" d="M 899 422 L 899 482 L 833 548 L 833 720"/>
+                  <path class="cb-trace" d="M 913 422 L 913 500 L 893 520 L 893 720"/>
+                  <path class="cb-trace" d="M 927 422 L 927 500 L 947 520 L 947 720"/>
+                  <path class="cb-trace" d="M 941 422 L 941 482 L 1007 548 L 1007 720"/>
+                  <path class="cb-trace" d="M 955 422 L 955 464 L 1067 576 L 1067 720"/>
+                  <path class="cb-trace" d="M 969 422 L 969 446 L 1127 604 L 1127 720"/>
+                  <!-- Right 8 symmetric fan-out traces (reaching x=1280) -->
+                  <path class="cb-trace" d="M 982 311 L 1006 311 L 1164 153 L 1280 153"/>
+                  <path class="cb-trace" d="M 982 325 L 1024 325 L 1136 213 L 1280 213"/>
+                  <path class="cb-trace" d="M 982 339 L 1042 339 L 1108 273 L 1280 273"/>
+                  <path class="cb-trace" d="M 982 353 L 1060 353 L 1080 333 L 1280 333"/>
+                  <path class="cb-trace" d="M 982 367 L 1060 367 L 1080 387 L 1280 387"/>
+                  <path class="cb-trace" d="M 982 381 L 1042 381 L 1108 447 L 1280 447"/>
+                  <path class="cb-trace" d="M 982 395 L 1024 395 L 1136 507 L 1280 507"/>
+                  <path class="cb-trace" d="M 982 409 L 1006 409 L 1164 567 L 1280 567"/>
+                  <!-- Left 8 symmetric fan-out traces (terminating x: 380..600) -->
+                  <path class="cb-trace" d="M 858 311 L 834 311 L 676 153 L 580 153"/>
+                  <path class="cb-trace" d="M 858 325 L 816 325 L 704 213 L 480 213"/>
+                  <path class="cb-trace" d="M 858 339 L 798 339 L 732 273 L 540 273"/>
+                  <path class="cb-trace" d="M 858 353 L 780 353 L 760 333 L 380 333"/>
+                  <path class="cb-trace" d="M 858 367 L 780 367 L 760 387 L 420 387"/>
+                  <path class="cb-trace" d="M 858 381 L 798 381 L 732 447 L 520 447"/>
+                  <path class="cb-trace" d="M 858 395 L 816 395 L 704 507 L 460 507"/>
+                  <path class="cb-trace" d="M 858 409 L 834 409 L 676 567 L 600 567"/>
+                </g>
+                <g class="cb-chip">
+                  <rect class="cb-chip-body" x="858" y="298" width="124" height="124" rx="4"/>
+                  <rect class="cb-chip-inner" x="872" y="312" width="96" height="96" rx="2"/>
+                </g>
+                <g class="cb-nodes">
+                  <!-- 32 IC die pin pads (8 per side, 14px spacing) -->
+                  <circle class="cb-node" cx="871" cy="298" r="2.4"/>
+                  <circle class="cb-node" cx="885" cy="298" r="2.4"/>
+                  <circle class="cb-node" cx="899" cy="298" r="2.4"/>
+                  <circle class="cb-node" cx="913" cy="298" r="2.4"/>
+                  <circle class="cb-node" cx="927" cy="298" r="2.4"/>
+                  <circle class="cb-node" cx="941" cy="298" r="2.4"/>
+                  <circle class="cb-node" cx="955" cy="298" r="2.4"/>
+                  <circle class="cb-node" cx="969" cy="298" r="2.4"/>
+                  <circle class="cb-node" cx="871" cy="422" r="2.4"/>
+                  <circle class="cb-node" cx="885" cy="422" r="2.4"/>
+                  <circle class="cb-node" cx="899" cy="422" r="2.4"/>
+                  <circle class="cb-node" cx="913" cy="422" r="2.4"/>
+                  <circle class="cb-node" cx="927" cy="422" r="2.4"/>
+                  <circle class="cb-node" cx="941" cy="422" r="2.4"/>
+                  <circle class="cb-node" cx="955" cy="422" r="2.4"/>
+                  <circle class="cb-node" cx="969" cy="422" r="2.4"/>
+                  <circle class="cb-node" cx="982" cy="311" r="2.4"/>
+                  <circle class="cb-node" cx="982" cy="325" r="2.4"/>
+                  <circle class="cb-node" cx="982" cy="339" r="2.4"/>
+                  <circle class="cb-node" cx="982" cy="353" r="2.4"/>
+                  <circle class="cb-node" cx="982" cy="367" r="2.4"/>
+                  <circle class="cb-node" cx="982" cy="381" r="2.4"/>
+                  <circle class="cb-node" cx="982" cy="395" r="2.4"/>
+                  <circle class="cb-node" cx="982" cy="409" r="2.4"/>
+                  <circle class="cb-node" cx="858" cy="311" r="2.4"/>
+                  <circle class="cb-node" cx="858" cy="325" r="2.4"/>
+                  <circle class="cb-node" cx="858" cy="339" r="2.4"/>
+                  <circle class="cb-node" cx="858" cy="353" r="2.4"/>
+                  <circle class="cb-node" cx="858" cy="367" r="2.4"/>
+                  <circle class="cb-node" cx="858" cy="381" r="2.4"/>
+                  <circle class="cb-node" cx="858" cy="395" r="2.4"/>
+                  <circle class="cb-node" cx="858" cy="409" r="2.4"/>
+                  <!-- 8 leftward terminal hollow nodes -->
+                  <circle class="cb-node" cx="580" cy="153" r="2.4"/>
+                  <circle class="cb-node" cx="480" cy="213" r="2.4"/>
+                  <circle class="cb-node" cx="540" cy="273" r="2.4"/>
+                  <circle class="cb-node" cx="380" cy="333" r="2.4"/>
+                  <circle class="cb-node" cx="420" cy="387" r="2.4"/>
+                  <circle class="cb-node" cx="520" cy="447" r="2.4"/>
+                  <circle class="cb-node" cx="460" cy="507" r="2.4"/>
+                  <circle class="cb-node" cx="600" cy="567" r="2.4"/>
+                </g>
+              </svg>
+              <canvas class="cb-pulse-canvas" id="bd-pulse-chip"></canvas>
+            </div>
+            <div class="bd-copy">
+              <span class="bd-kicker">COVER BACKDROP</span>
+              <h4 class="bd-title"><span class="bd-idx">02.</span>chip-fanout</h4>
+              <p class="bd-subtitle">중앙 실리콘 칩 4면 팬아웃 배선과 신호 펄스</p>
+              <span class="bd-meta">Static SVG + Canvas 2D · 32-Pin IC Fan-Out · 8 Pulses</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="specimen-card">
+          <div class="specimen-head">
+            <h3 class="specimen-name"><code>matrix-ripple</code> (경량 Vanilla Canvas 2D)</h3>
+            <span class="specimen-fn">Divider Mockup · 16:9</span>
+          </div>
+          <p class="specimen-desc">DPR 대응 <code>+</code> 격자와 우측 중심(78%, 54%) 5중 동심원 가이드 · 3개 저속 파동 및 숨김/모션감소 자동 제어</p>
+          <div class="bd-stage" id="bd-stage-matrix">
+            <div class="slide-backdrop" aria-hidden="true">
+              <canvas class="bd-matrix-canvas" id="backdrop-matrix-canvas"></canvas>
+            </div>
+            <div class="bd-copy">
+              <span class="bd-kicker">SECTION DIVIDER</span>
+              <h4 class="bd-title"><span class="bd-idx">03.</span>matrix-ripple</h4>
+              <p class="bd-subtitle">미세 십자(+) 격자와 동심원 파동</p>
+              <span class="bd-meta">Canvas 2D · DPR Aware · Hover Micro-Response</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script src="./charts/grouped_bar.js"></script>
+  <script src="./charts/dual_line.js"></script>
+  <script src="./charts/bullet_kpi.js"></script>
+  <script src="./charts/stacked_bar.js"></script>
+  <script src="./charts/wafer_bin_map.js"></script>
+  <script src="./charts/spc_control.js"></script>
+  <script src="./charts/shap_flow.js"></script>
+  <script src="./diagrams/arch_2d.js"></script>
+  <script src="./figures/hairline_pack.js"></script>
+  <script>
+    (function renderCatalogAll() {
+      document.documentElement.classList.add("js-ready");
+      document.getElementById("btn-print").addEventListener("click", () => window.print());
+
+      const groupedSample = [
+        { label: "항목 A", baseline: 91.2, current: 94.6 },
+        { label: "항목 B", baseline: 88.5, current: 86.9 },
+        { label: "항목 C", baseline: 92.0, current: 96.4 },
+        { label: "항목 D", baseline: 89.0, current: 91.8 }
+      ];
+
+      window.AIReportCharts.grouped_bar(
+        document.getElementById("chart-grouped-bar"),
+        groupedSample,
+        { unit: "%", targetLine: 94.0, highlightIdx: 2, showDelta: true, height: 240 }
+      );
+
+      window.AIReportCharts.dual_line(
+        document.getElementById("chart-dual-line"),
+        [
+          { x: "W1", baseline: 92.0, current: 91.8 },
+          { x: "W2", baseline: 92.5, current: 93.1 },
+          { x: "W3", baseline: 93.0, current: 94.0 },
+          { x: "W4", baseline: 93.2, current: 94.8 },
+          { x: "W5", baseline: 93.5, current: 96.2 },
+          { x: "W6", baseline: 93.8, current: 95.9 }
+        ],
+        { unit: "%", yMin: 88, yMax: 100, targetLine: 95.0, calloutIdx: 4, height: 240 }
+      );
+
+      window.AIReportCharts.bullet_kpi(
+        document.getElementById("chart-bullet-kpi"),
+        [
+          { label: "지표 X", value: 96.2, target: 95.0, ranges: [85, 92, 100] },
+          { label: "지표 Y", value: 91.4, target: 94.0, ranges: [80, 90, 100] },
+          { label: "지표 Z", value: 88.5, target: 85.0, ranges: [70, 82, 100] }
+        ],
+        { unit: "%", higherIsBetter: true, height: "auto" }
+      );
+
+      window.AIReportCharts.stacked_bar(
+        document.getElementById("chart-stacked-bar"),
+        {
+          categories: ["Q1", "Q2", "Q3", "Q4"],
+          series: [
+            { name: "구간 A (핵심)", values: [72, 76, 81, 84] },
+            { name: "구간 B (보통)", values: [18, 16, 13, 11] },
+            { name: "구간 C (주의)", values: [10, 8, 6, 5] }
+          ]
+        },
+        { orientation: "horizontal", showPercent: true, highlightSeriesIdx: 0, height: 220 }
+      );
+
+      window.AIReportCharts.grouped_bar(
+        document.getElementById("chart-fallback-nan"),
+        [
+          { label: "항목 A", baseline: 80.0, current: 84.5 },
+          { label: "항목 B (결측)", baseline: NaN, current: Infinity },
+          { label: "항목 C", baseline: 75.0, current: 79.2 }
+        ],
+        { unit: "%", showDelta: true, height: 180 }
+      );
+
+      window.AIReportCharts.dual_line(
+        document.getElementById("chart-fallback-empty"),
+        [],
+        { unit: "%", height: 180 }
+      );
+
+      // Mount chart inside slide_blocks/table_chart_split preview + Micro-Viz table rows
+      window.AIReportCharts.grouped_bar(
+        document.getElementById("sb-chart-slot"),
+        groupedSample,
+        { unit: "%", targetLine: 94.0, highlightIdx: 2, showDelta: true, height: 220 }
+      );
+
+      (function renderMicroVizTable() {
+        const tbody = document.getElementById("tc-microviz-tbody");
+        if (!tbody) return;
+        const rows = [
+          ["항목 A", "91.2%", { value: "94.6%", status: "good" }, { trend: [91.2, 92.5, 93.8, 94.6] }],
+          ["항목 B", "88.5%", { value: "86.9%", status: "alert" }, { trend: [88.5, 88.0, 87.4, 86.9] }],
+          ["항목 C", "92.0%", { value: "96.4%", status: "good" }, { trend: [92.0, 93.1, 95.0, 96.4] }],
+          ["항목 D (결측)", "89.0%", { value: "89.2%", status: "warn" }, { trend: [89.0] }]
+        ];
+        const mkSpark = (arr) => {
+          const vals = Array.isArray(arr) ? arr.map(Number).filter(Number.isFinite) : [];
+          if (vals.length < 2) return null;
+          const ns = "http://www.w3.org/2000/svg", W = 68, H = 20, px = 4, py = 4;
+          const min = Math.min(...vals), max = Math.max(...vals), span = max - min || 1;
+          const pts = vals.map((v, i) => [px + ((W - px * 2) * i) / (vals.length - 1), H - py - ((v - min) / span) * (H - py * 2)]);
+          const svg = document.createElementNS(ns, "svg");
+          svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", String(W)); svg.setAttribute("height", String(H)); svg.setAttribute("class", "sparkline-svg");
+          const base = document.createElementNS(ns, "line");
+          base.setAttribute("x1", String(px)); base.setAttribute("y1", String(H - 2)); base.setAttribute("x2", String(W - px)); base.setAttribute("y2", String(H - 2)); base.setAttribute("stroke", "var(--spark-track)"); base.setAttribute("stroke-width", "1");
+          const pl = document.createElementNS(ns, "polyline");
+          pl.setAttribute("fill", "none"); pl.setAttribute("stroke", "var(--spark-line)"); pl.setAttribute("stroke-width", "1.6"); pl.setAttribute("points", pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" "));
+          const last = pts[pts.length - 1];
+          const dot = document.createElementNS(ns, "circle");
+          dot.setAttribute("cx", last[0].toFixed(1)); dot.setAttribute("cy", last[1].toFixed(1)); dot.setAttribute("r", "2.3"); dot.setAttribute("fill", "var(--spark-dot)");
+          svg.appendChild(base); svg.appendChild(pl); svg.appendChild(dot);
+          return svg;
+        };
+        rows.forEach((r) => {
+          const tr = document.createElement("tr");
+          r.forEach((cell) => {
+            const td = document.createElement("td");
+            if (cell && typeof cell === "object") {
+              if (Array.isArray(cell.trend)) {
+                const sp = mkSpark(cell.trend);
+                if (sp) td.appendChild(sp); else td.textContent = "—";
+              } else {
+                if (cell.status) td.dataset.status = cell.status;
+                td.textContent = cell.value;
+              }
+            } else {
+              td.textContent = String(cell);
+            }
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+      })();
+
+      // Reveal step demo
+      const revealBox = document.getElementById("reveal-demo-box");
+      const revealBtn = document.getElementById("btn-reveal-demo");
+      const steps = Array.from(revealBox.querySelectorAll("[data-step]"));
+      let stepState = steps.length;
+      revealBtn.addEventListener("click", () => {
+        stepState = (stepState + 1) % (steps.length + 1);
+        steps.forEach((el, i) => el.classList.toggle("is-revealed", i < stepState));
+        revealBtn.textContent = stepState === 0
+          ? "단계별 등장: 0/3 (다음 클릭)"
+          : (stepState < steps.length ? `단계별 등장: ${stepState}/3` : "단계별 등장 테스트 (reveal: true)");
+      });
+
+      // Auto-Compact density demo
+      const tcSplit = document.getElementById("tc-split-demo");
+      const densityBtn = document.getElementById("btn-density-toggle");
+      densityBtn.addEventListener("click", () => {
+        const next = tcSplit.getAttribute("data-density") === "compact" ? "normal" : "compact";
+        tcSplit.setAttribute("data-density", next);
+        densityBtn.textContent = `밀도 전환: ${next}`;
+      });
+
+      // Section 3: Mount all 10 Hairline Figures directly from figures/hairline_pack.js
+      (function mountHairlineCatalog() {
+        const grid = document.getElementById("hairline-catalog-grid");
+        if (!grid || !window.AIReportFigures) return;
+        const catalog = [
+          { kind: "hub", name: "중앙 허브", desc: "통합 게이트웨이·API 허브 (외곽 노드 4개 연동, Rest 시 중앙 코어 강조)" },
+          { kind: "exploded", name: "4계층 분리 스택", desc: "플랫폼 아키텍처·계층 분리 (4개 계층 스태거 분리 및 하이라이트)" },
+          { kind: "pipeline", name: "4단계 게이트 파이프라인", desc: "데이터 파이프라인·품질 검사 (바닥 레일 활성 구간 강조 + 게이트 리프트)" },
+          { kind: "loop", name: "순환 피드백 루프", desc: "PDCA·MLOps·모니터링 순환 (중심 코어 + 시계 방향 4구간 궤도 강조)" },
+          { kind: "matrix", name: "2x2 전략 매트릭스", desc: "우선순위·영향도×난이도·리스크 사분면 (직교 축 위 4사분면 타일 연동)" },
+          { kind: "funnel", name: "4단계 전환 깔때기", desc: "고객 전환율·심사·필터링 압축 (상단 유입→하단 전환 4단 축소 플레이트)" },
+          { kind: "bridge", name: "전환 브리지", desc: "As-Is→To-Be 마이그레이션·갭 해소 (계단식 교각 및 진행 스팬 강조)" },
+          { kind: "tree", name: "계층 분기 트리", desc: "전략→KPI 캐스케이딩·장애 원인 분석 (루트에서 전방 3분기 경로 점등)" },
+          { kind: "vault", name: "다중 보안 방벽", desc: "정보보안·망분리·Zero Trust (3중 계단식 방벽 + 후방 보호 코어)" },
+          { kind: "scale", name: "트레이드오프 저울", desc: "비용 vs 성능·속도 vs 안정성 (선택 축 리프트 및 빔 기울기 반응)" }
+        ];
+        const states = [{ label: "Rest", val: null }, { label: "01", val: 0 }, { label: "02", val: 1 }, { label: "03", val: 2 }, { label: "04", val: 3 }];
+
+        catalog.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "specimen-card";
+          const head = document.createElement("div");
+          head.className = "specimen-head";
+          const h3 = document.createElement("h3");
+          h3.className = "specimen-name";
+          h3.textContent = `${item.name} (${item.kind})`;
+          const bar = document.createElement("div");
+          bar.className = "hl-btn-bar";
+          head.appendChild(h3);
+          head.appendChild(bar);
+
+          const desc = document.createElement("p");
+          desc.className = "specimen-desc";
+          desc.textContent = item.desc;
+
+          const frame = document.createElement("div");
+          frame.className = "slide-preview-frame";
+          const stageHost = document.createElement("div");
+          stageHost.className = "hl-preview-stage";
+          frame.appendChild(stageHost);
+
+          card.appendChild(head);
+          card.appendChild(desc);
+          card.appendChild(frame);
+          grid.appendChild(card);
+
+          const btns = [];
+          const setActiveBtn = (val) => {
+            btns.forEach((b, i) => b.classList.toggle("is-active", states[i].val === val));
+          };
+
+          const ctrl = window.AIReportFigures.mount(stageHost, item.kind, {
+            onSelect: (idx) => setActiveBtn(idx)
+          });
+
+          states.forEach((st, bi) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "hl-idx-btn" + (bi === 0 ? " is-active" : "");
+            b.textContent = st.label;
+            b.addEventListener("click", () => {
+              setActiveBtn(st.val);
+              if (!ctrl) return;
+              if (st.val === null) ctrl.reset();
+              else ctrl.setFocus(st.val);
+            });
+            bar.appendChild(b);
+            btns.push(b);
+          });
+        });
+      })();
+
+      // Section 4: Mount 4 Semiconductor & AI Domain Visual Modules
+      if (window.AIReportCharts && window.AIReportCharts.wafer_bin_map) {
+        window.AIReportCharts.wafer_bin_map(
+          document.getElementById("chart-wafer-bin"),
+          { yieldPct: 91.4, pattern: "edge-ring", defectSummary: "Edge-Ring 불량 클러스터 탐지" }
+        );
+      }
+
+      if (window.AIReportCharts && window.AIReportCharts.spc_control) {
+        window.AIReportCharts.spc_control(
+          document.getElementById("chart-spc-control"),
+          [
+            { x: "W01", value: 94.2 }, { x: "W02", value: 95.1 }, { x: "W03", value: 94.8 },
+            { x: "W04", value: 96.0 }, { x: "W05", value: 95.4 }, { x: "W06", value: 97.2 },
+            { x: "W07", value: 99.5 }, { x: "W08", value: 102.1 }, { x: "W09", value: 105.6 },
+            { x: "W10", value: 106.2 }, { x: "W11", value: 101.0 }, { x: "W12", value: 96.4 },
+            { x: "W13", value: 95.2 }, { x: "W14", value: 94.9 }
+          ],
+          { ucl: 104, cl: 95, lcl: 86, unit: "mT", height: 240 }
+        );
+      }
+
+      if (window.AIReportCharts && window.AIReportCharts.shap_flow) {
+        window.AIReportCharts.shap_flow(
+          document.getElementById("chart-shap-flow"),
+          {
+            targetLabel: "수율 예측",
+            targetValue: "96.4%",
+            features: [
+              { name: "RF Power", share: 42, tone: "accent" },
+              { name: "Chamber 압력", share: 28, tone: "accent" },
+              { name: "가스 유량", share: 19, tone: "warn" },
+              { name: "척 온도", share: 11, tone: "neutral" }
+            ]
+          }
+        );
+      }
+
+      if (window.AIReportDiagrams && window.AIReportDiagrams.arch_2d) {
+        const archCtrl = window.AIReportDiagrams.arch_2d(
+          document.getElementById("diagram-arch-2d"),
+          {
+            groups: [
+              { title: "FAB 설비 · 센서 계층", col: 0 },
+              { title: "데이터 수집 · AI 추론", col: 1 },
+              { title: "제어 · 의사결정 계층", col: 2 }
+            ],
+            nodes: [
+              { id: "eq", col: 0, row: 0, title: "Etch / CVD 설비", sub: "챔버 12대 실시간 연동", step: 0 },
+              { id: "sen", col: 0, row: 1, title: "OES · 압력 센서", sub: "초당 1,000샘플 스트림", step: 0 },
+              { id: "fdc", col: 1, row: 0, title: "FDC 스트림 수집기", sub: "결측 필터 · 윈도우 정규화", step: 1 },
+              { id: "ai", col: 1, row: 1, title: "AI 이상탐지 · 수율모델", sub: "드리프트 · OOC 실시간 추론", step: 2 },
+              { id: "rpt", col: 2, row: 0, title: "엔지니어 알림 · 리포트", sub: "원인 파라미터 TOP-3 요약", step: 3 },
+              { id: "apc", col: 2, row: 1, title: "APC 자동 제어기", sub: "임계치 초과 시 자동 보정", step: 3 }
+            ],
+            edges: [
+              { from: "eq", to: "fdc", label: "SECS", step: 1 },
+              { from: "sen", to: "ai", label: "1kHz", step: 2 },
+              { from: "fdc", to: "ai", step: 2 },
+              { from: "fdc", to: "rpt", label: "gRPC", step: 3 },
+              { from: "ai", to: "apc", label: "<40ms", step: 3 }
+            ],
+            feedback: { from: "apc", to: "sen", label: "APC 자동 레시피 보정 피드백 루프", step: 3 }
+          }
+        );
+
+        const bar = document.getElementById("arch-2d-controls");
+        const states = [{ l: "전체", v: null }, { l: "01", v: 0 }, { l: "02", v: 1 }, { l: "03", v: 2 }, { l: "04", v: 3 }];
+        const btns = [];
+        states.forEach((st, bi) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "hl-idx-btn" + (bi === 0 ? " is-active" : "");
+          b.textContent = st.l;
+          b.addEventListener("click", () => {
+            btns.forEach((x) => x.classList.remove("is-active"));
+            b.classList.add("is-active");
+            if (archCtrl) {
+              if (st.v === null) archCtrl.reset();
+              else archCtrl.setFocus(st.v);
+            }
+          });
+          bar.appendChild(b);
+          btns.push(b);
+        });
+      }
+
+      // Section 5: Offline Animated Backdrops (Light/Dark toggle + 60fps Canvas 2D Pulses & Matrix Ripple)
+      (function initBackdropCatalog() {
+        const section = document.getElementById("backdrop-catalog-section");
+        const themeBtn = document.getElementById("btn-backdrop-theme");
+        const circuitStage = document.getElementById("bd-stage-circuit");
+        const chipStage = document.getElementById("bd-stage-chip");
+        const matrixStage = document.getElementById("bd-stage-matrix");
+        const circuitCanvas = document.getElementById("bd-pulse-circuit");
+        const chipCanvas = document.getElementById("bd-pulse-chip");
+        const matrixCanvas = document.getElementById("backdrop-matrix-canvas");
+        if (!section || !themeBtn || !matrixStage || !matrixCanvas) return;
+
+        const reducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        const parseHex = (hex, fallback) => {
+          const clean = String(hex || "").trim().replace("#", "");
+          if (clean.length === 3) {
+            return [
+              parseInt(clean[0] + clean[0], 16),
+              parseInt(clean[1] + clean[1], 16),
+              parseInt(clean[2] + clean[2], 16)
+            ];
+          }
+          if (clean.length === 6) {
+            return [
+              parseInt(clean.slice(0, 2), 16),
+              parseInt(clean.slice(2, 4), 16),
+              parseInt(clean.slice(4, 6), 16)
+            ];
+          }
+          return fallback;
+        };
+
+        const palette = {
+          line: [203, 213, 225],
+          accent: [30, 58, 95]
+        };
+
+        const refreshPalette = () => {
+          const cs = getComputedStyle(section);
+          palette.line = parseHex(cs.getPropertyValue("--backdrop-line"), [203, 213, 225]);
+          palette.accent = parseHex(cs.getPropertyValue("--backdrop-accent"), [30, 58, 95]);
+        };
+
+        // Precompute polyline cumulative lengths for exact 60fps Canvas pulse interpolation
+        const compilePulses = (specs) => specs.map((spec) => {
+          const pts = spec.pts;
+          const cum = [0];
+          let total = 0;
+          for (let i = 1; i < pts.length; i++) {
+            total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+            cum.push(total);
+          }
+          return {
+            pts,
+            cum,
+            total,
+            duration: spec.duration,
+            phase: spec.phase,
+            len: spec.len || 52
+          };
+        });
+
+        const samplePolyline = (poly, dist) => {
+          const clamped = Math.max(0, Math.min(poly.total, dist));
+          const { pts, cum } = poly;
+          for (let i = 1; i < cum.length; i++) {
+            if (clamped <= cum[i] || i === cum.length - 1) {
+              const segLen = cum[i] - cum[i - 1] || 1;
+              const t = (clamped - cum[i - 1]) / segLen;
+              return [
+                pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t,
+                pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t
+              ];
+            }
+          }
+          return pts[pts.length - 1];
+        };
+
+        const createPulseLayer = (stage, canvas, pulseSpecs) => {
+          if (!stage || !canvas) return null;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return null;
+          const pulses = compilePulses(pulseSpecs);
+          let w = 0;
+          let h = 0;
+          let dpr = 1;
+
+          const resize = () => {
+            const rect = stage.getBoundingClientRect();
+            if (rect.width <= 0 || rect.height <= 0) return;
+            w = rect.width;
+            h = rect.height;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.max(1, Math.round(w * dpr));
+            canvas.height = Math.max(1, Math.round(h * dpr));
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          };
+
+          const draw = (timeSec) => {
+            if (w <= 0 || h <= 0) return;
+            ctx.clearRect(0, 0, w, h);
+
+            // Exact SVG preserveAspectRatio="xMidYMid slice" transform for viewBox 0 0 1280 720
+            const scale = Math.max(w / 1280, h / 720);
+            const ox = (w - 1280 * scale) / 2;
+            const oy = (h - 720 * scale) / 2;
+            const [ar, ag, ab] = palette.accent;
+
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+
+            for (let i = 0; i < pulses.length; i++) {
+              const p = pulses[i];
+              const u = (((timeSec / p.duration) + p.phase) % 1 + 1) % 1;
+              const headDist = u * (p.total + p.len);
+              const tailDist = headDist - p.len;
+              const dStart = Math.max(0, tailDist);
+              const dEnd = Math.min(p.total, headDist);
+              if (dEnd - dStart < 1) continue;
+
+              // Smooth fade-in and fade-out at trace ends
+              const edgeFade = Math.min(1, u / 0.12, (1 - u) / 0.12);
+              const alpha = 0.92 * edgeFade;
+              if (alpha <= 0.01) continue;
+
+              const [x0, y0] = samplePolyline(p, dStart);
+              const [x1, y1] = samplePolyline(p, dEnd);
+              const sx0 = ox + x0 * scale;
+              const sy0 = oy + y0 * scale;
+              const sx1 = ox + x1 * scale;
+              const sy1 = oy + y1 * scale;
+
+              const grad = ctx.createLinearGradient(sx0, sy0, sx1, sy1);
+              grad.addColorStop(0, `rgba(${ar},${ag},${ab},0)`);
+              grad.addColorStop(0.75, `rgba(${ar},${ag},${ab},${(alpha * 0.85).toFixed(3)})`);
+              grad.addColorStop(1, `rgba(${ar},${ag},${ab},${alpha.toFixed(3)})`);
+
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = 1.65;
+              ctx.beginPath();
+              ctx.moveTo(sx0, sy0);
+              for (let k = 1; k < p.cum.length - 1; k++) {
+                if (p.cum[k] > dStart && p.cum[k] < dEnd) {
+                  ctx.lineTo(ox + p.pts[k][0] * scale, oy + p.pts[k][1] * scale);
+                }
+              }
+              ctx.lineTo(sx1, sy1);
+              ctx.stroke();
+            }
+          };
+
+          return { stage, resize, draw };
+        };
+
+        // Card 1: 7 smooth pulses aligned to exact circuit-pulse SVG traces
+        const circuitLayer = createPulseLayer(circuitStage, circuitCanvas, [
+          { pts: [[732, 0], [732, 126], [804, 198], [804, 260]], duration: 5.4, phase: 0.08, len: 54 },
+          { pts: [[1156, 0], [1156, 62], [1100, 118], [1100, 160]], duration: 4.8, phase: 0.34, len: 46 },
+          { pts: [[1280, 204], [1180, 204], [1124, 260], [1016, 260]], duration: 5.8, phase: 0.62, len: 56 },
+          { pts: [[1280, 360], [1158, 360], [1090, 428], [1076, 428]], duration: 5.2, phase: 0.21, len: 52 },
+          { pts: [[1116, 720], [1116, 600], [1032, 516], [1032, 484]], duration: 5.6, phase: 0.77, len: 54 },
+          { pts: [[1280, 564], [1196, 564], [1140, 508], [1108, 508]], duration: 4.6, phase: 0.49, len: 44 },
+          { pts: [[872, 720], [872, 642], [802, 572], [420, 572]], duration: 6.8, phase: 0.14, len: 68 }
+        ]);
+
+        // Card 2: 8 smooth outward pulses aligned to exact chip-fanout SVG traces (2 per side)
+        const chipLayer = createPulseLayer(chipStage, chipCanvas, [
+          { pts: [[885, 298], [885, 256], [773, 144], [773, 0]], duration: 5.4, phase: 0.05, len: 58 },
+          { pts: [[955, 298], [955, 256], [1067, 144], [1067, 0]], duration: 5.8, phase: 0.48, len: 58 },
+          { pts: [[982, 325], [1024, 325], [1136, 213], [1280, 213]], duration: 5.2, phase: 0.19, len: 56 },
+          { pts: [[982, 395], [1024, 395], [1136, 507], [1280, 507]], duration: 5.6, phase: 0.67, len: 56 },
+          { pts: [[955, 422], [955, 464], [1067, 576], [1067, 720]], duration: 5.4, phase: 0.31, len: 58 },
+          { pts: [[885, 422], [885, 464], [773, 576], [773, 720]], duration: 6.0, phase: 0.82, len: 58 },
+          { pts: [[858, 353], [780, 353], [760, 333], [380, 333]], duration: 6.2, phase: 0.12, len: 64 },
+          { pts: [[858, 395], [816, 395], [704, 507], [460, 507]], duration: 5.9, phase: 0.56, len: 60 }
+        ]);
+
+        // Card 3: Matrix Ripple Canvas 2D
+        const mCtx = matrixCanvas.getContext("2d");
+        let mWidth = 0;
+        let mHeight = 0;
+        let mDpr = 1;
+
+        const resizeMatrix = () => {
+          const rect = matrixStage.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          mWidth = rect.width;
+          mHeight = rect.height;
+          mDpr = Math.min(window.devicePixelRatio || 1, 2);
+          matrixCanvas.width = Math.max(1, Math.round(mWidth * mDpr));
+          matrixCanvas.height = Math.max(1, Math.round(mHeight * mDpr));
+          if (mCtx) mCtx.setTransform(mDpr, 0, 0, mDpr, 0, 0);
+        };
+
+        const pointer = { x: -999, y: -999, active: false, strength: 0 };
+        matrixStage.addEventListener("pointermove", (e) => {
+          const rect = matrixStage.getBoundingClientRect();
+          pointer.x = e.clientX - rect.left;
+          pointer.y = e.clientY - rect.top;
+          pointer.active = true;
+        });
+        matrixStage.addEventListener("pointerleave", () => {
+          pointer.active = false;
+        });
+
+        const drawMatrix = (timeSec) => {
+          if (!mCtx || mWidth <= 0 || mHeight <= 0) return;
+          mCtx.clearRect(0, 0, mWidth, mHeight);
+
+          const spacing = Math.max(16, Math.round(mWidth / 22));
+          const baseArm = 2.2;
+          const cx = mWidth * 0.78;
+          const cy = mHeight * 0.54;
+          const maxR = mHeight * 0.38;
+          const [lr, lg, lb] = palette.line;
+          const [ar, ag, ab] = palette.accent;
+
+          const targetStrength = pointer.active ? 1 : 0;
+          pointer.strength += (targetStrength - pointer.strength) * 0.12;
+
+          const guideRatios = [0.2, 0.4, 0.6, 0.8, 1.0];
+          mCtx.lineWidth = 1;
+          mCtx.strokeStyle = `rgba(${lr},${lg},${lb},0.42)`;
+          for (let i = 0; i < guideRatios.length; i++) {
+            mCtx.beginPath();
+            mCtx.arc(cx, cy, maxR * guideRatios[i], 0, Math.PI * 2);
+            mCtx.stroke();
+          }
+
+          const period = 6.4;
+          const bandWidth = maxR * 0.28;
+          const halfBand = bandWidth * 0.5;
+          const rippleFronts = [];
+          for (let k = 0; k < 3; k++) {
+            const phase = (((timeSec / period) + k / 3) % 1 + 1) % 1;
+            const r = phase * maxR;
+            const fade = Math.sin(phase * Math.PI);
+            rippleFronts.push({ r, fade });
+            if (r > 1.5) {
+              mCtx.strokeStyle = `rgba(${ar},${ag},${ab},${(0.32 * fade).toFixed(3)})`;
+              mCtx.beginPath();
+              mCtx.arc(cx, cy, r, 0, Math.PI * 2);
+              mCtx.stroke();
+            }
+          }
+
+          mCtx.lineCap = "square";
+
+          const cols = Math.ceil(mWidth / spacing) + 1;
+          const rows = Math.ceil(mHeight / spacing) + 1;
+          const offsetX = (mWidth - (cols - 1) * spacing) * 0.5;
+          const offsetY = (mHeight - (rows - 1) * spacing) * 0.5;
+
+          for (let r = 0; r < rows; r++) {
+            const y = offsetY + r * spacing;
+            for (let c = 0; c < cols; c++) {
+              const x = offsetX + c * spacing;
+              const dist = Math.hypot(x - cx, y - cy);
+
+              let wave = 0;
+              if (dist <= maxR + halfBand) {
+                for (let k = 0; k < rippleFronts.length; k++) {
+                  const front = rippleFronts[k];
+                  const delta = Math.abs(dist - front.r);
+                  if (delta < halfBand) {
+                    const band = 0.5 * (1 + Math.cos((delta / halfBand) * Math.PI));
+                    const intensity = band * (0.35 + 0.65 * front.fade);
+                    if (intensity > wave) wave = intensity;
+                  }
+                }
+              }
+
+              let hoverBoost = 0;
+              if (pointer.strength > 0.01) {
+                const hDist = Math.hypot(x - pointer.x, y - pointer.y);
+                if (hDist < 68) {
+                  const t = 1 - hDist / 68;
+                  hoverBoost = t * t * 0.55 * pointer.strength;
+                }
+              }
+
+              const boost = Math.min(1, Math.max(wave, hoverBoost));
+              const px = Math.round(x) + 0.5;
+              const py = Math.round(y) + 0.5;
+
+              if (boost > 0.06) {
+                const cr = Math.round(lr + (ar - lr) * boost);
+                const cg = Math.round(lg + (ag - lg) * boost);
+                const cb = Math.round(lb + (ab - lb) * boost);
+                const alpha = 0.62 + (0.95 - 0.62) * boost;
+                const arm = baseArm + 0.6 * boost;
+                mCtx.lineWidth = 1 + 0.4 * boost;
+                mCtx.strokeStyle = `rgba(${cr},${cg},${cb},${alpha.toFixed(3)})`;
+                mCtx.beginPath();
+                mCtx.moveTo(px - arm, py);
+                mCtx.lineTo(px + arm, py);
+                mCtx.moveTo(px, py - arm);
+                mCtx.lineTo(px, py + arm);
+                mCtx.stroke();
+              } else {
+                mCtx.lineWidth = 1;
+                mCtx.strokeStyle = `rgba(${lr},${lg},${lb},0.62)`;
+                mCtx.beginPath();
+                mCtx.moveTo(px - baseArm, py);
+                mCtx.lineTo(px + baseArm, py);
+                mCtx.moveTo(px, py - baseArm);
+                mCtx.lineTo(px, py + baseArm);
+                mCtx.stroke();
+              }
+            }
+          }
+        };
+
+        const resizeAll = () => {
+          if (circuitLayer) circuitLayer.resize();
+          if (chipLayer) chipLayer.resize();
+          resizeMatrix();
+        };
+
+        const drawAll = (timeSec) => {
+          if (circuitLayer) circuitLayer.draw(timeSec);
+          if (chipLayer) chipLayer.draw(timeSec);
+          drawMatrix(timeSec);
+        };
+
+        let rafId = null;
+        let startTs = null;
+        let pausedElapsed = 0;
+
+        const stopLoop = () => {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        };
+
+        const tick = (ts) => {
+          if (document.hidden || reducedMotionMq.matches) {
+            stopLoop();
+            return;
+          }
+          if (startTs === null) startTs = ts - pausedElapsed * 1000;
+          const elapsed = (ts - startTs) / 1000;
+          pausedElapsed = elapsed;
+          drawAll(elapsed);
+          rafId = requestAnimationFrame(tick);
+        };
+
+        const syncPlayback = () => {
+          stopLoop();
+          if (reducedMotionMq.matches) {
+            drawAll(1.6);
+            return;
+          }
+          if (!document.hidden) {
+            startTs = null;
+            rafId = requestAnimationFrame(tick);
+          }
+        };
+
+        themeBtn.addEventListener("click", () => {
+          const isDark = section.getAttribute("data-backdrop-theme") === "dark";
+          const next = isDark ? "light" : "dark";
+          section.setAttribute("data-backdrop-theme", next);
+          themeBtn.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
+          themeBtn.textContent = next === "dark" ? "라이트 테마 미리보기" : "다크 테마 미리보기";
+          refreshPalette();
+          drawAll(reducedMotionMq.matches ? 1.6 : pausedElapsed);
+        });
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            stopLoop();
+          } else {
+            syncPlayback();
+          }
+        });
+
+        if (typeof reducedMotionMq.addEventListener === "function") {
+          reducedMotionMq.addEventListener("change", syncPlayback);
+        }
+
+        if (typeof ResizeObserver === "function") {
+          const ro = new ResizeObserver(() => {
+            resizeAll();
+            if (reducedMotionMq.matches) drawAll(1.6);
+          });
+          if (circuitStage) ro.observe(circuitStage);
+          if (chipStage) ro.observe(chipStage);
+          ro.observe(matrixStage);
+        } else {
+          window.addEventListener("resize", () => {
+            resizeAll();
+            if (reducedMotionMq.matches) drawAll(1.6);
+          });
+        }
+
+        refreshPalette();
+        resizeAll();
+        syncPlayback();
+      })();
+    })();
+  </script>
+</body>
+</html>

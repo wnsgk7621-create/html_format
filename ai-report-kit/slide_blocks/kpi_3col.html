@@ -1,0 +1,93 @@
+<!--
+  ai-report-kit | slide_blocks/kpi_3col.html
+  용도: 핵심 성과 지표 2~4개를 대형 수치 + 증감 + 1줄 해석으로 배치 (둥근 카드 금지)
+  권장 글자 수 가이드:
+    - 액션 타이틀: 1줄 35자 이내
+    - 지표명: 12자 이내 / 수치: 8자 이내 (tabular-nums) / 증감: 14자 이내 / 1줄 해석: 32자 이내
+  옵션 (Knobs):
+    - data-columns="2|3|4" (기본 3)
+    - 지표별 data-tone="positive|negative|neutral"
+    - 단계별 등장: 각 .sb-kpi-item에 data-step="1", "2", ... 부여
+-->
+<style>
+  .sb-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    width: 100%;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, sans-serif;
+    word-break: keep-all;
+  }
+  .sb-kpi-grid[data-columns="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sb-kpi-grid[data-columns="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sb-kpi-grid[data-columns="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+
+  .sb-kpi-item {
+    border-top: 2px solid #1E3A5F;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .sb-kpi-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6B7280;
+    line-height: 1.4;
+  }
+  .sb-kpi-value {
+    font-size: clamp(32px, 3.4vw, 44px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: #1F2937;
+    font-variant-numeric: tabular-nums;
+  }
+  .sb-kpi-delta {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    padding: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: #6B7280;
+  }
+  .sb-kpi-item[data-tone="positive"] .sb-kpi-delta {
+    background-color: transparent;
+    color: #15803D;
+  }
+  .sb-kpi-item[data-tone="negative"] .sb-kpi-delta {
+    background-color: transparent;
+    color: #B91C1C;
+  }
+  .sb-kpi-desc {
+    margin: 4px 0 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #4B5563;
+  }
+</style>
+
+<div class="sb-kpi-grid" data-columns="3">
+  <div class="sb-kpi-item" data-tone="positive" data-step="1">
+    <span class="sb-kpi-label">핵심 지표 A</span>
+    <span class="sb-kpi-value">96.4%</span>
+    <span class="sb-kpi-delta">+4.4%p vs 기준값</span>
+    <p class="sb-kpi-desc">목표치(94.0%)를 상회하며 전 구간 안정화 달성</p>
+  </div>
+  <div class="sb-kpi-item" data-tone="positive" data-step="2">
+    <span class="sb-kpi-label">핵심 지표 B</span>
+    <span class="sb-kpi-value">14.2분</span>
+    <span class="sb-kpi-delta">-38.0% vs 기준값</span>
+    <p class="sb-kpi-desc">자동 복구 정책 적용으로 평균 대응 시간 단축</p>
+  </div>
+  <div class="sb-kpi-item" data-tone="neutral" data-step="3">
+    <span class="sb-kpi-label">핵심 지표 C</span>
+    <span class="sb-kpi-value">120단위</span>
+    <span class="sb-kpi-delta">전분기 동일</span>
+    <p class="sb-kpi-desc">추가 자원 증설 없이 처리 용량 기준 유지</p>
+  </div>
+</div>

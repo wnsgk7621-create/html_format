@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>정적 A4 보고서 템플릿</title>
+  <meta name="description" content="오프라인 A4 인쇄 및 PDF 배포용 정적 보고서 템플릿입니다.">
+  <style>
+    /* Hallmark · v2.0.0 · theme: custom · idea: "A4 consulting memo and research note ledger" · vibe: "austere, exact, editorial, print-ready" · paper: light · display: grotesk-clean · accent: cool-navy · hero: structured-doc-header · signature: hairline-kpi-ledger-and-bluf-bar */
+    /* critique: Built as a standalone offline A4 consulting report without SaaS cards, eyebrows, gradients, or external assets. */
+    /* waive: 7b (PRD mandates pure #FFFFFF background for A4 print fidelity) · 44b,58 (A4 document report template, not a marketing landing page) */
+
+    :root {
+      /* Typography */
+      --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, sans-serif;
+      --font-mono: "Consolas", "SFMono-Regular", ui-monospace, monospace;
+
+      /* Palette: Pure white sheet on warm editorial paper canvas, stone-charcoal ink, single restrained navy accent */
+      --color-canvas: #F4F3F0;
+      --color-surface: #FFFFFF;
+      --color-surface-subtle: #F7F6F3;
+      --color-ink: #1C1917;
+      --color-ink-secondary: #57534E;
+      --color-ink-muted: #78716C;
+      --color-border: #E7E5E4;
+      --color-border-strong: #D6D3D1;
+      --color-rule-heavy: #1C1917;
+
+      /* Single restrained accent */
+      --color-accent: #1E3A5F;
+      --color-accent-ink: #FFFFFF;
+      --color-accent-hover: #152B47;
+      --color-accent-tint: #F4F7FA;
+      --color-accent-border: #C7D5E5;
+
+      /* Semantic tones (print-safe, >= 4.5:1 contrast) */
+      --color-positive: #15803D;
+      --color-positive-bg: #ECFDF5;
+      --color-negative: #B91C1C;
+      --color-negative-bg: #FEF2F2;
+      --color-neutral: #374151;
+      --color-neutral-bg: #F3F4F6;
+
+      /* Table Micro-Visualization Tokens (Sparkline & Heatmap) */
+      --spark-line: var(--color-accent);
+      --spark-dot: var(--color-accent);
+      --spark-track: var(--color-border);
+      --heat-good-ink: #15803D;
+      --heat-good-bg: #ECFDF5;
+      --heat-warn-ink: #B45309;
+      --heat-warn-bg: #FFFBEB;
+      --heat-alert-ink: #B91C1C;
+      --heat-alert-bg: #FEF2F2;
+
+      /* Spacing scale (4px grid) */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+
+      /* Document Density Preset (default: executive) */
+      --doc-body-size: 15px;
+      --doc-body-lh: 1.68;
+      --doc-print-size: 10.5pt;
+      --doc-sheet-pad-y: var(--space-10);
+      --doc-sheet-pad-x: var(--space-12);
+      --doc-section-gap: var(--space-8);
+      --doc-table-pad-y: var(--space-3);
+      --doc-table-pad-x: var(--space-3);
+      --doc-print-table-pad-y: 5pt;
+      --doc-print-table-pad-x: 6pt;
+
+      /* Layout & Radii */
+      --sheet-max-width: 820px;
+      --radius-sm: 4px;
+      --radius-xs: 2px;
+      --transition-fast: 140ms ease;
+    }
+
+    :root[data-density="technical"] {
+      --doc-body-size: 13.5px;
+      --doc-body-lh: 1.52;
+      --doc-print-size: 9.5pt;
+      --doc-sheet-pad-y: var(--space-6);
+      --doc-sheet-pad-x: var(--space-8);
+      --doc-section-gap: var(--space-5);
+      --doc-table-pad-y: var(--space-2);
+      --doc-table-pad-x: var(--space-2);
+      --doc-print-table-pad-y: 3.5pt;
+      --doc-print-table-pad-x: 5pt;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-color: var(--color-border-strong) var(--color-canvas);
+    }
+
+    ::selection {
+      background-color: var(--color-accent-border);
+      color: var(--color-ink);
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--color-canvas);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: var(--doc-body-size);
+      line-height: var(--doc-body-lh);
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .page-shell {
+      width: 100%;
+      padding: var(--space-8) var(--space-4) var(--space-12);
+    }
+
+    .report-sheet {
+      width: 100%;
+      max-width: var(--sheet-max-width);
+      margin: 0 auto;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: var(--doc-sheet-pad-y) var(--doc-sheet-pad-x);
+    }
+
+    /* =========================================================================
+       1. Document Header
+       ========================================================================= */
+    .doc-header {
+      padding-bottom: var(--space-6);
+      border-bottom: 2px solid var(--color-rule-heavy);
+      margin-bottom: var(--space-6);
+    }
+
+    .doc-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-6);
+    }
+
+    .doc-title-group {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .doc-title {
+      margin: 0 0 var(--space-2) 0;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--color-ink);
+      text-wrap: balance;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+
+    .doc-subtitle {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--color-ink-secondary);
+    }
+
+    .print-action {
+      flex: 0 0 auto;
+      appearance: none;
+      background-color: var(--color-surface);
+      color: var(--color-accent);
+      border: 1px solid var(--color-accent-border);
+      border-radius: var(--radius-sm);
+      padding: var(--space-2) var(--space-3);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .print-action:hover {
+      background-color: var(--color-accent-tint);
+      border-color: var(--color-accent);
+    }
+
+    .print-action:active {
+      background-color: var(--color-accent);
+      color: var(--color-accent-ink);
+      border-color: var(--color-accent);
+    }
+
+    .print-action:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .print-action:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .doc-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-5);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .meta-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-ink-muted);
+      line-height: 1.4;
+    }
+
+    .meta-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+    }
+
+    #meta-doc-id,
+    #meta-date {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       2. Executive Summary (BLUF)
+       ========================================================================= */
+    .bluf-box {
+      background-color: var(--color-accent-tint);
+      border-top: 2px solid var(--color-accent);
+      border-right: 1px solid var(--color-accent-border);
+      border-bottom: 1px solid var(--color-accent-border);
+      border-left: 1px solid var(--color-accent-border);
+      padding: var(--space-5) var(--space-6);
+      margin-bottom: var(--space-8);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .bluf-heading {
+      margin: 0 0 var(--space-3) 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-accent);
+      line-height: 1.4;
+    }
+
+    .bluf-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .bluf-item {
+      display: grid;
+      grid-template-columns: 16px minmax(0, 1fr);
+      gap: var(--space-2);
+      align-items: baseline;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--color-ink);
+    }
+
+    .bluf-index {
+      width: 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-accent);
+    }
+
+    /* =========================================================================
+       3. Core KPI Summary Strip (Architectural Ledger, No SaaS Cards)
+       ========================================================================= */
+    .kpi-section {
+      margin-bottom: var(--space-8);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .kpi-ledger {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      border-top: 2px solid var(--color-rule-heavy);
+      border-bottom: 1px solid var(--color-border-strong);
+    }
+
+    .kpi-cell {
+      padding: var(--space-4) var(--space-4);
+      border-right: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      min-width: 0;
+    }
+
+    .kpi-cell:first-child {
+      padding-left: 0;
+    }
+
+    .kpi-cell:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-ink-muted);
+      line-height: 1.4;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-ink);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-delta {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: var(--space-1);
+      padding: 0;
+      border-radius: 0;
+      background-color: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-delta[data-tone="positive"] {
+      color: var(--color-positive);
+    }
+
+    .kpi-delta[data-tone="negative"] {
+      color: var(--color-negative);
+    }
+
+    .kpi-delta[data-tone="neutral"] {
+      color: var(--color-ink-muted);
+    }
+
+    /* =========================================================================
+       4. Report Body Sections & Data Tables
+       ========================================================================= */
+    .report-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--doc-section-gap);
+    }
+
+    .report-section {
+      min-width: 0;
+    }
+
+    .section-heading {
+      margin: 0 0 var(--space-3) 0;
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--color-border-strong);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: var(--color-ink);
+      text-wrap: balance;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .section-paragraphs {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .section-paragraphs:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-paragraph {
+      margin: 0;
+      font-size: var(--doc-body-size);
+      line-height: var(--doc-body-lh);
+      color: var(--color-ink);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: var(--space-4);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      border-top: 2px solid var(--color-rule-heavy);
+      border-bottom: 1px solid var(--color-rule-heavy);
+    }
+
+    .data-table thead {
+      display: table-header-group;
+    }
+
+    .data-table tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .data-table th {
+      background-color: var(--color-surface-subtle);
+      color: var(--color-ink);
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: var(--doc-table-pad-y) var(--doc-table-pad-x);
+      border-bottom: 1px solid var(--color-border-strong);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: var(--doc-table-pad-y) var(--doc-table-pad-x);
+      border-bottom: 1px solid var(--color-border);
+      color: var(--color-ink);
+      vertical-align: middle;
+    }
+
+    .data-table td[data-status="good"] {
+      color: var(--heat-good-ink);
+      background-color: var(--heat-good-bg);
+      font-weight: 600;
+    }
+
+    .data-table td[data-status="warn"] {
+      color: var(--heat-warn-ink);
+      background-color: var(--heat-warn-bg);
+      font-weight: 600;
+    }
+
+    .data-table td[data-status="alert"] {
+      color: var(--heat-alert-ink);
+      background-color: var(--heat-alert-bg);
+      font-weight: 600;
+    }
+
+    .sparkline-svg {
+      display: inline-block;
+      vertical-align: middle;
+      overflow: visible;
+    }
+
+    .data-table tbody tr:hover td {
+      background-color: var(--color-surface-subtle);
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table th.align-left,
+    .data-table td.align-left {
+      text-align: left;
+    }
+
+    .data-table th.align-right,
+    .data-table td.align-right {
+      text-align: right;
+    }
+
+    .data-table th.align-center,
+    .data-table td.align-center {
+      text-align: center;
+    }
+
+    .data-table th:first-child,
+    .data-table td:first-child {
+      padding-left: var(--space-2);
+    }
+
+    .data-table th:last-child,
+    .data-table td:last-child {
+      padding-right: var(--space-2);
+    }
+
+    /* =========================================================================
+       5. Footnotes & Sources
+       ========================================================================= */
+    .doc-footnotes {
+      margin-top: var(--space-10);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-border-strong);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .footnotes-title {
+      margin: 0 0 var(--space-2) 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-ink-secondary);
+    }
+
+    .footnotes-list {
+      margin: 0;
+      padding-left: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .footnotes-list li {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--color-ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .noscript-banner {
+      max-width: var(--sheet-max-width);
+      margin: var(--space-6) auto;
+      padding: var(--space-4) var(--space-6);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border-strong);
+      border-top: 2px solid var(--color-accent);
+      font-size: 14px;
+      color: var(--color-ink);
+    }
+
+    .is-hidden {
+      display: none;
+    }
+
+    /* =========================================================================
+       6. Responsive (Small Screens)
+       ========================================================================= */
+    @media screen and (max-width: 680px) {
+      .page-shell {
+        padding: var(--space-3) var(--space-2) var(--space-6);
+      }
+
+      .report-sheet {
+        padding: var(--space-6) var(--space-5);
+      }
+
+      .doc-header-top {
+        flex-direction: column;
+        gap: var(--space-3);
+      }
+
+      .doc-title {
+        font-size: 22px;
+      }
+
+      .doc-meta-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-3);
+      }
+
+      .kpi-ledger {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .kpi-cell {
+        padding: var(--space-3) var(--space-2);
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .kpi-cell:nth-child(odd) {
+        border-right: 1px solid var(--color-border);
+        padding-left: 0;
+      }
+
+      .kpi-cell:nth-child(even) {
+        padding-right: 0;
+      }
+    }
+
+    /* =========================================================================
+       7. Reduced Motion
+       ========================================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      .print-action {
+        transition: none;
+      }
+    }
+
+    /* =========================================================================
+       8. Print / A4 Portrait PDF Output
+       ========================================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
+    @media print {
+      html,
+      body {
+        background-color: var(--color-surface);
+        font-size: var(--doc-print-size);
+        line-height: 1.55;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page-shell {
+        padding: 0;
+      }
+
+      .report-sheet {
+        max-width: none;
+        border: none;
+        padding: 0;
+      }
+
+      .print-action {
+        display: none;
+      }
+
+      .doc-header {
+        padding-bottom: 4mm;
+        margin-bottom: 5mm;
+      }
+
+      .doc-title {
+        font-size: 18pt;
+      }
+
+      .doc-subtitle {
+        font-size: 9.5pt;
+      }
+
+      .bluf-box {
+        padding: 4mm 5mm;
+        margin-bottom: 6mm;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .kpi-section {
+        margin-bottom: 6mm;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .kpi-value {
+        font-size: 15pt;
+      }
+
+      .report-body {
+        gap: 6mm;
+      }
+
+      .report-section {
+        break-inside: auto;
+      }
+
+      .report-section.page-break-before {
+        break-before: page;
+        page-break-before: always;
+      }
+
+      .section-heading {
+        font-size: 12.5pt;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .section-paragraph {
+        font-size: var(--doc-print-size);
+        orphans: 3;
+        widows: 3;
+      }
+
+      .table-wrap {
+        overflow: visible;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .data-table {
+        font-size: 9pt;
+      }
+
+      .data-table th,
+      .data-table td {
+        padding: var(--doc-print-table-pad-y) var(--doc-print-table-pad-x);
+      }
+
+      .doc-footnotes {
+        margin-top: 7mm;
+        padding-top: 3mm;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner">
+      이 보고서는 브라우저 내 스크립트로 데이터를 렌더링합니다. JavaScript를 활성화한 뒤 다시 열어 주세요.
+    </div>
+  </noscript>
+
+  <div class="page-shell">
+    <div class="report-sheet" id="report-root">
+      <header class="doc-header">
+        <div class="doc-header-top">
+          <div class="doc-title-group">
+            <h1 class="doc-title" id="doc-title">보고서 제목</h1>
+            <p class="doc-subtitle" id="doc-subtitle"></p>
+          </div>
+          <button type="button" class="print-action" id="btn-print" aria-label="A4 인쇄 또는 PDF 저장">
+            인쇄 / PDF
+          </button>
+        </div>
+        <div class="doc-meta-grid" id="doc-meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">문서 번호</span>
+            <span class="meta-value" id="meta-doc-id">-</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">작성일</span>
+            <span class="meta-value" id="meta-date">-</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">작성자</span>
+            <span class="meta-value" id="meta-author">-</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="bluf-box" id="bluf-section" aria-labelledby="bluf-heading">
+        <h2 class="bluf-heading" id="bluf-heading">핵심 요약</h2>
+        <ul class="bluf-list" id="bluf-list"></ul>
+      </section>
+
+      <section class="kpi-section" id="kpi-section" aria-label="핵심 지표 요약">
+        <div class="kpi-ledger" id="kpi-ledger"></div>
+      </section>
+
+      <main class="report-body" id="report-body"></main>
+
+      <footer class="doc-footnotes" id="footnotes-section" aria-labelledby="footnotes-title">
+        <h2 class="footnotes-title" id="footnotes-title">출처 및 참고 주석</h2>
+        <ol class="footnotes-list" id="footnotes-list"></ol>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    /* === AI EDITABLE ZONE START === */
+    const REPORT_DATA = {
+      meta: {
+        title: "2026년 4분기 사내 클라우드 인프라 운영 효율 검토 보고서",
+        subtitle: "주요 워크로드 가동률·단위 처리 비용 분석 및 2027년 1분기 최적화 권고안",
+        date: "2026-12-26",
+        author: "인프라전략팀",
+        docId: "RPT-2026-Q4-014",
+        density: "executive" // "executive" (임원 보고용 여유) | "technical" (실무 검토용 고밀도)
+      },
+      executiveSummary: [
+        "4분기 평균 서비스 가동률은 99.94%로 목표치(99.90%)를 상회했으나, 배치 연산 노드 유휴율 증가로 단위 처리 비용이 전분기 대비 6.2% 상승했습니다.",
+        "예약 인스턴스(RI) 전환 및 야간 오토스케일링 하한 조정 시 월간 인프라 지출을 약 14.5% 절감할 수 있는 것으로 산출되었습니다.",
+        "2027년 1월 중 개발·스테이징 환경의 비업무 시간 자동 중지 정책을 우선 적용하고, 2월부터 운영 배치 클러스터 구조 개편을 착수할 것을 권고합니다."
+      ],
+      kpis: [
+        { label: "평균 가동률", value: "99.94%", delta: "+0.04%p vs 목표", tone: "positive" },
+        { label: "월간 인프라 비용", value: "4,820만원", delta: "+6.2% vs 전분기", tone: "negative" },
+        { label: "평균 CPU 활용률", value: "38.4%", delta: "-4.1%p vs 전분기", tone: "negative" },
+        { label: "장애 평균 복구(MTTR)", value: "14분", delta: "전분기 동일", tone: "neutral" }
+      ],
+      sections: [
+        {
+          heading: "1. 분기별 운영 현황 및 비용 구조 분석",
+          paragraphs: [
+            "2026년 4분기 전체 인프라 지출은 월평균 4,820만원으로 전분기(4,538만원) 대비 282만원 증가했습니다. 트래픽 증가는 2.8% 수준에 그쳤으나, 신규 분석 파이프라인 배포 과정에서 상시 가동형 고사양 인스턴스가 추가 편성되면서 고정비 비중이 확대되었습니다.",
+            "영역별 비용 비중을 점검한 결과 연산(Compute) 영역이 전체의 58.3%를 차지하며 증가분의 74%를 유발했습니다. 반면 스토리지 및 네트워크 영역은 수명주기 정책 적용으로 전분기 대비 안정적인 흐름을 유지했습니다."
+          ],
+          table: {
+            headers: ["인프라 영역", "3분기 월평균", "4분기 월평균", "증감률", "비용 비중"],
+            align: ["left", "right", "right", "right", "right"],
+            rows: [
+              ["연산 노드 (Compute)", "2,601만원", "2,810만원", "+8.0%", "58.3%"],
+              ["데이터베이스 (DB)", "1,020만원", "1,085만원", "+6.4%", "22.5%"],
+              ["스토리지 (Storage)", "542만원", "538만원", "-0.7%", "11.2%"],
+              ["네트워크 및 기타", "375만원", "387만원", "+3.2%", "8.0%"],
+              ["합계", "4,538만원", "4,820만원", "+6.2%", "100.0%"]
+            ]
+          }
+        },
+        {
+          heading: "2. 워크로드별 자원 활용률 진단",
+          paragraphs: [
+            "핵심 API 게이트웨이와 실시간 처리 클러스터는 피크 시간대 기준 62% 내외의 적정 활용률을 보였으나, 비실시간 배치 클러스터와 스테이징 환경의 평균 활용률은 각각 21.5%, 14.2%로 과잉 할당 상태가 지속되고 있습니다.",
+            "특히 야간 및 주말 시간대(평일 21:00~익일 07:00, 주말 전일)에도 개발·테스트 서버가 상시 가동되면서 월간 약 390만원 규모의 비효율 비용이 반복 발생하고 있습니다."
+          ],
+          table: {
+            headers: ["워크로드 구분", "할당 코어", "평균 CPU 활용률", "최근 4주 추이", "권장 조치"],
+            align: ["left", "right", "right", "center", "left"],
+            rows: [
+              ["실시간 API 서비스", "128 vCPU", { value: "62.4%", status: "good" }, { trend: [58, 60, 61, 62.4] }, "현행 유지 및 피크 모니터링"],
+              ["배치 데이터 파이프라인", "192 vCPU", { value: "21.5%", status: "warn" }, { trend: [29, 26, 23, 21.5] }, "스팟/예약 혼합 및 스케일 조정"],
+              ["개발·스테이징 환경", "96 vCPU", { value: "14.2%", status: "alert" }, { trend: [19, 17, 15, 14.2] }, "비업무 시간 자동 중지 적용"],
+              ["사내 모니터링·로그", "48 vCPU", { value: "44.8%", status: "good" }, { trend: [43, 44, 44.5, 44.8] }, "보관 주기 90일에서 60일로 조정"]
+            ]
+          }
+        },
+        {
+          heading: "3. 2027년 1분기 실행 계획 및 기대 효과",
+          paragraphs: [
+            "비용 절감과 운영 안정성을 동시에 확보하기 위해 영향도가 낮은 비운영 환경부터 단계적으로 정책을 적용합니다. 1단계(1월)로 개발·스테이징 자동 중지를 도입해 월 390만원을 즉시 절감하고, 2단계(2월)로 배치 클러스터의 예약 인스턴스 전환 및 노드 규격 하향을 완료합니다.",
+            "두 단계를 모두 완료할 경우 2027년 1분기 말 기준 월간 인프라 비용은 약 4,120만원 수준으로 안정화되며, 연간 환산 약 8,400만원의 예산 절감이 기대됩니다."
+          ]
+        }
+      ],
+      footnotes: [
+        "집계 기준: 2026년 10월 1일 ~ 12월 20일 사내 클라우드 과금 원장 및 모니터링 로그(일 단위 스냅샷 평균).",
+        "본 문서의 예시 수치는 템플릿 검증용 샘플이며, 실제 보고서 작성 시 원천 데이터로 대체해야 합니다."
+      ]
+    };
+    /* === AI EDITABLE ZONE END === */
+
+    (function renderStaticReport() {
+      const data = typeof REPORT_DATA === "object" && REPORT_DATA !== null ? REPORT_DATA : {};
+      const meta = data.meta || {};
+      const density = meta.density === "technical" ? "technical" : "executive";
+      document.documentElement.setAttribute("data-density", density);
+
+      const setText = (id, value, fallback = "") => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const text = typeof value === "string" && value.trim() !== "" ? value.trim() : fallback;
+        el.textContent = text;
+      };
+
+      const titleText = typeof meta.title === "string" && meta.title.trim() !== "" ? meta.title.trim() : "[제목 확인 필요]";
+      document.title = titleText;
+      setText("doc-title", titleText);
+
+      const subtitleEl = document.getElementById("doc-subtitle");
+      if (subtitleEl) {
+        if (typeof meta.subtitle === "string" && meta.subtitle.trim() !== "") {
+          subtitleEl.textContent = meta.subtitle.trim();
+        } else {
+          subtitleEl.classList.add("is-hidden");
+        }
+      }
+
+      setText("meta-doc-id", meta.docId, "-");
+      setText("meta-date", meta.date, "-");
+      setText("meta-author", meta.author, "-");
+
+      // Print button
+      const printBtn = document.getElementById("btn-print");
+      if (printBtn) {
+        printBtn.addEventListener("click", () => window.print());
+      }
+
+      // Executive Summary (BLUF)
+      const blufSection = document.getElementById("bluf-section");
+      const blufList = document.getElementById("bluf-list");
+      const summaryItems = Array.isArray(data.executiveSummary)
+        ? data.executiveSummary.filter((item) => typeof item === "string" && item.trim() !== "")
+        : [];
+
+      if (blufList && blufSection) {
+        blufList.textContent = "";
+        if (summaryItems.length === 0) {
+          blufSection.classList.add("is-hidden");
+        } else {
+          summaryItems.forEach((line) => {
+            const li = document.createElement("li");
+            li.className = "bluf-item";
+
+            const marker = document.createElement("span");
+            marker.className = "bluf-index";
+            marker.setAttribute("aria-hidden", "true");
+            marker.textContent = "—";
+
+            const body = document.createElement("span");
+            body.textContent = line.trim();
+
+            li.appendChild(marker);
+            li.appendChild(body);
+            blufList.appendChild(li);
+          });
+        }
+      }
+
+      // KPI Summary Ledger
+      const kpiSection = document.getElementById("kpi-section");
+      const kpiLedger = document.getElementById("kpi-ledger");
+      const kpis = Array.isArray(data.kpis) ? data.kpis : [];
+      const validTones = new Set(["positive", "negative", "neutral"]);
+
+      if (kpiLedger && kpiSection) {
+        kpiLedger.textContent = "";
+        if (kpis.length === 0) {
+          kpiSection.classList.add("is-hidden");
+        } else {
+          kpis.forEach((kpi) => {
+            if (!kpi || typeof kpi !== "object") return;
+            const cell = document.createElement("div");
+            cell.className = "kpi-cell";
+
+            const label = document.createElement("span");
+            label.className = "kpi-label";
+            label.textContent = kpi.label || "-";
+
+            const value = document.createElement("span");
+            value.className = "kpi-value";
+            value.textContent = kpi.value || "-";
+
+            cell.appendChild(label);
+            cell.appendChild(value);
+
+            if (typeof kpi.delta === "string" && kpi.delta.trim() !== "") {
+              const delta = document.createElement("span");
+              delta.className = "kpi-delta";
+              const tone = validTones.has(kpi.tone) ? kpi.tone : "neutral";
+              delta.dataset.tone = tone;
+              delta.textContent = kpi.delta.trim();
+              cell.appendChild(delta);
+            }
+
+            kpiLedger.appendChild(cell);
+          });
+        }
+      }
+
+      // Report Body Sections
+      const bodyEl = document.getElementById("report-body");
+      const sections = Array.isArray(data.sections) ? data.sections : [];
+
+      if (bodyEl) {
+        bodyEl.textContent = "";
+        sections.forEach((sec) => {
+          if (!sec || typeof sec !== "object") return;
+          const article = document.createElement("article");
+          article.className = "report-section";
+          if (sec.pageBreakBefore === true) {
+            article.classList.add("page-break-before");
+          }
+
+          if (typeof sec.heading === "string" && sec.heading.trim() !== "") {
+            const h2 = document.createElement("h2");
+            h2.className = "section-heading";
+            h2.textContent = sec.heading.trim();
+            article.appendChild(h2);
+          }
+
+          const paragraphs = Array.isArray(sec.paragraphs)
+            ? sec.paragraphs.filter((p) => typeof p === "string" && p.trim() !== "")
+            : [];
+
+          if (paragraphs.length > 0) {
+            const pWrap = document.createElement("div");
+            pWrap.className = "section-paragraphs";
+            paragraphs.forEach((text) => {
+              const p = document.createElement("p");
+              p.className = "section-paragraph";
+              p.textContent = text.trim();
+              pWrap.appendChild(p);
+            });
+            article.appendChild(pWrap);
+          }
+
+          if (sec.table && Array.isArray(sec.table.headers) && sec.table.headers.length > 0) {
+            const tblWrap = document.createElement("div");
+            tblWrap.className = "table-wrap";
+
+            const table = document.createElement("table");
+            table.className = "data-table";
+
+            const aligns = Array.isArray(sec.table.align) ? sec.table.align : [];
+            const getAlignClass = (colIdx) => {
+              const raw = aligns[colIdx];
+              if (raw === "right" || raw === "center" || raw === "left") {
+                return `align-${raw}`;
+              }
+              return colIdx === 0 ? "align-left" : "align-right";
+            };
+
+            const thead = document.createElement("thead");
+            const headRow = document.createElement("tr");
+            sec.table.headers.forEach((headerText, colIdx) => {
+              const th = document.createElement("th");
+              th.scope = "col";
+              th.className = getAlignClass(colIdx);
+              th.textContent = headerText != null ? String(headerText) : "";
+              headRow.appendChild(th);
+            });
+            thead.appendChild(headRow);
+            table.appendChild(thead);
+
+            const renderSparkline = (arr) => {
+              const vals = Array.isArray(arr) ? arr.map(Number).filter(Number.isFinite) : [];
+              if (vals.length < 2) return null;
+              const ns = "http://www.w3.org/2000/svg";
+              const W = 72, H = 20, px = 4, py = 4;
+              const min = Math.min(...vals), max = Math.max(...vals), span = max - min || 1;
+              const pts = vals.map((v, i) => [
+                px + ((W - px * 2) * i) / (vals.length - 1),
+                H - py - ((v - min) / span) * (H - py * 2)
+              ]);
+              const svg = document.createElementNS(ns, "svg");
+              svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+              svg.setAttribute("width", String(W));
+              svg.setAttribute("height", String(H));
+              svg.setAttribute("class", "sparkline-svg");
+              svg.setAttribute("role", "img");
+              svg.setAttribute("aria-label", `추이 스파크라인 (${vals[0]}에서 ${vals[vals.length - 1]})`);
+              const base = document.createElementNS(ns, "line");
+              base.setAttribute("x1", String(px)); base.setAttribute("y1", String(H - 2));
+              base.setAttribute("x2", String(W - px)); base.setAttribute("y2", String(H - 2));
+              base.setAttribute("stroke", "var(--spark-track)"); base.setAttribute("stroke-width", "1");
+              const pl = document.createElementNS(ns, "polyline");
+              pl.setAttribute("fill", "none"); pl.setAttribute("stroke", "var(--spark-line)");
+              pl.setAttribute("stroke-width", "1.6"); pl.setAttribute("stroke-linecap", "round"); pl.setAttribute("stroke-linejoin", "round");
+              pl.setAttribute("points", pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" "));
+              const last = pts[pts.length - 1];
+              const dot = document.createElementNS(ns, "circle");
+              dot.setAttribute("cx", last[0].toFixed(1)); dot.setAttribute("cy", last[1].toFixed(1));
+              dot.setAttribute("r", "2.4"); dot.setAttribute("fill", "var(--spark-dot)");
+              svg.appendChild(base); svg.appendChild(pl); svg.appendChild(dot);
+              return svg;
+            };
+
+            const validStatuses = new Set(["good", "warn", "alert"]);
+            const tbody = document.createElement("tbody");
+            const rows = Array.isArray(sec.table.rows) ? sec.table.rows : [];
+            rows.forEach((rowCells) => {
+              if (!Array.isArray(rowCells)) return;
+              const tr = document.createElement("tr");
+              sec.table.headers.forEach((_, colIdx) => {
+                const td = document.createElement("td");
+                td.className = getAlignClass(colIdx);
+                const cellVal = rowCells[colIdx];
+                if (cellVal && typeof cellVal === "object" && !Array.isArray(cellVal)) {
+                  if (Array.isArray(cellVal.trend)) {
+                    const sp = renderSparkline(cellVal.trend);
+                    if (sp) td.appendChild(sp);
+                    else td.textContent = "—";
+                  } else {
+                    if (validStatuses.has(cellVal.status)) td.dataset.status = cellVal.status;
+                    td.textContent = cellVal.value != null ? String(cellVal.value) : "—";
+                  }
+                } else {
+                  td.textContent = cellVal != null ? String(cellVal) : "";
+                }
+                tr.appendChild(td);
+              });
+              tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+
+            tblWrap.appendChild(table);
+            article.appendChild(tblWrap);
+          }
+
+          bodyEl.appendChild(article);
+        });
+      }
+
+      // Footnotes
+      const footnotesSection = document.getElementById("footnotes-section");
+      const footnotesList = document.getElementById("footnotes-list");
+      const footnotes = Array.isArray(data.footnotes)
+        ? data.footnotes.filter((f) => typeof f === "string" && f.trim() !== "")
+        : [];
+
+      if (footnotesSection && footnotesList) {
+        footnotesList.textContent = "";
+        if (footnotes.length === 0) {
+          footnotesSection.classList.add("is-hidden");
+        } else {
+          footnotes.forEach((note) => {
+            const li = document.createElement("li");
+            li.textContent = note.trim();
+            footnotesList.appendChild(li);
+          });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
