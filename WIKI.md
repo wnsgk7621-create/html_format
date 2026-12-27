@@ -1,6 +1,6 @@
 # `ai-report-kit` 프로젝트 위키 (`WIKI.md`)
 
-> 최종 업데이트: 2026-12-27  
+> 최종 업데이트: 2026-12-28  
 > 프로젝트 경로: `C:\project\html_format\`  
 > 반입 패키지 경로: `C:\project\html_format\ai-report-kit\`
 
@@ -87,8 +87,8 @@ ai-report-kit/
   - `"light"`(`#FAFAFA`) / `"dark"`(`#0E1628`) 전환 시 `--hairline-plate`, Hairline 선 색상, 내장 SVG 차트 4종, 스파크라인·히트맵이 일관 반전
   - `@media print` 시 다크 모드 상태여도 잉크 절약을 위해 라이트 팔레트로 강제 전환 출력
 - **표지·간지 오프라인 움직이는 배경 (`DECK_CONFIG.backdrop` / 슬라이드별 `backdrop`):**
-  - `"none"`(기본) | `"circuit-pulse"`(인라인 SVG+CSS, 우측 절반 전역 5개 PCB 평행 배선 다발과 오픈 중앙 여백 + 6개 펄스, 라이트 시안 기반) | `"chip-fanout"`(인라인 SVG+CSS, 우측 중앙 실리콘 IC 칩 4면 핀 패드 28개에서 사방으로 뻗는 45°/90° 팬아웃 배선 + 6개 펄스, 다크 시안 기반) | `"matrix-ripple"`(DPR Canvas 2D, 24px `+` 격자와 우측 중앙 최대 반지름 38% 5겹 동심원 파동 클러스터, 비활성 슬라이드·백그라운드 탭 자동 일시정지)
-  - `title`·`divider` 슬라이드에만 적용(본문 슬라이드 자동 무시), 좌측 페이드 마스크로 텍스트 보호, `T` 키 다크 모드 동기화, `hairline` 피규어 공존 시 투명도 자동 완화, `@media print` 숨김 및 `prefers-reduced-motion: reduce` 정적 1프레임 폴백 내장
+  - `"none"`(기본) | `"circuit-pulse"`(정적 1px SVG 우측 절반 전역 36가닥 평행 PCB 배선 다발 + 60fps Canvas 2D 펄스 7개, 라이트 시안 기반) | `"chip-fanout"`(정적 1px SVG 우측 중앙 실리콘 IC 다이·4면 핀 패드 32개·사방 45°/90° 팬아웃 32가닥 + 60fps Canvas 2D 펄스 8개, 다크 시안 기반) | `"matrix-ripple"`(DPR Canvas 2D 24px `+` 격자 + 우측 중앙 최대 반지름 38% 5겹 동심원 파동 클러스터)
+  - `title`·`divider` 슬라이드에만 적용(본문 슬라이드 자동 무시), 정적 GPU 좌측 스크림(`--backdrop-scrim`)으로 텍스트 보호, 비활성 슬라이드·백그라운드 탭(`document.hidden`) 시 Canvas 루프 자동 일시정지, `T` 키 다크 모드 동기화, `hairline` 피규어 공존 시 불투명도 `0.78` 자동 조정, `@media print` 숨김 및 `prefers-reduced-motion: reduce` 정적 1프레임 폴백 내장
 - **발표 편의 & 자동 방어:**
   - 최상단 2px 진행률 바(`transform: scaleX`), `Auto-Compact`(불릿 5개↑ 또는 표 7행↑ 자동 축소)
   - 단축키: `←`/`→`/`Space`(단계·슬라이드), `Shift+→`(단계 무시 다음 슬라이드), `Home`/`End`, `T`(테마), `N`(발표자 노트 오버레이)
@@ -105,6 +105,10 @@ ai-report-kit/
 | `charts/dual_line.js` (`dual_line`) | 기간별 기준선(점선) vs 실적(실선) 추이 | `unit`, `yMin`, `yMax`, `targetLine`, `calloutIdx`, `height` |
 | `charts/bullet_kpi.js` (`bullet_kpi`) | 3단계 구간·목표선 대비 KPI 달성도 | `unit`, `higherIsBetter`, `height: "auto"` |
 | `charts/stacked_bar.js` (`stacked_bar`) | 100% 구성비 변화 (10% 미만 숫자 숨김) | `orientation` (`horizontal`/`vertical`), `highlightSeriesIdx`, `showPercent` |
+| `charts/wafer_bin_map.js` (`wafer_bin_map`) | 반도체 다이 단위 웨이퍼 빈 맵 (212 다이) | `pattern` (`edge-ring`/`scratch`/`cluster`/`center`), `defectSummary` |
+| `charts/spc_control.js` (`spc_control`) | FDC/SPC 관리도 (UCL/CL/LCL + OOC 마킹) | `ucl`, `cl`, `lcl`, `unit`, `height` |
+| `charts/shap_flow.js` (`shap_flow`) | AI 피처 기여도 흐름 (SHAP Sankey 리본) | `targetLabel`, `targetValue`, `height`, `width` |
+| `diagrams/arch_2d.js` (`AIReportDiagrams.arch_2d`) | JSON 선언형 2D 아키텍처 (단계별 경로 점등) | `groups`, `nodes`, `edges`, `feedback`, `setFocus(stepIdx)` |
 
 ### 4.2 16:9 슬라이드 블록 (`slide_blocks/*.html`)
 - `kpi_3col.html`: `data-columns="2|3|4"`, `data-tone="positive|negative|neutral"`
@@ -145,4 +149,5 @@ ai-report-kit/
 - **2026-12-27 (야간):** `01`·`03` 표 내부 스파크라인·조건부 히트맵 추가, `03` 다크 키노트 모드(`T` 키 토글 + 인쇄 시 라이트 강제) 및 `01` 문서 밀도 프리셋(`executive`/`technical`) 구현 완료
 - **2026-12-27 (확장):** Hairline 피규어 6종(`matrix`, `funnel`, `bridge`, `tree`, `vault`, `scale`) 추가 및 `figures/hairline_pack.js` 모듈화(총 10종), `03_slides_deck.html` 인라인 동기화, `catalog_preview.html` 단일 소스 연동 및 `AI_GUIDE.md` 문맥→피규어 라우터표 반영 완료
 - **2026-12-27 (Unslop 마감 & 도메인 확장):** 4개 독립 에이전트 병렬 실행으로 전 포맷 AI 티 제거(`01` 웜그레이 종이 톤·상단 컬러 바/KPI 칩 제거·BLUF 대시 리듬, `02` 둥근 카드 제거→풀-블리드 워크벤치, `03` 설명 어투 카피 제거·무테 인쇄·대시 불릿) 및 반도체/AI 도메인 비주얼 4종(`wafer_bin_map`, `spc_control`, `shap_flow`, `diagrams/arch_2d`) 통합 완료 (총 18개 파일)
-- **2026-12-27 (표지·간지 오프라인 배경 추가):** `03_slides_deck.html` 및 `catalog_preview.html`에 표지(`title`)·간지(`divider`) 전용 오프라인 움직이는 배경 3종(`circuit-pulse`·`chip-fanout` SVG+CSS, `matrix-ripple` DPR Canvas 2D) 추가 및 좌측 페이드 마스크·다크 모드(`T` 키) 동기화·`hairline` 공존 투명도 완화·인쇄 숨김·`prefers-reduced-motion` 대응 완료
+- **2026-12-27 (표지·간지 오프라인 배경 추가):** `03_slides_deck.html` 및 `catalog_preview.html`에 표지(`title`)·간지(`divider`) 전용 오프라인 움직이는 배경 3종(`circuit-pulse`·`chip-fanout`·`matrix-ripple`) 추가 및 다크 모드(`T` 키) 동기화·인쇄 숨김·`prefers-reduced-motion` 대응 완료
+- **2026-12-28 (60fps 펄스 엔진 전환 & 최종 `/unslop` 마감):** CSS `stroke-dashoffset` + `mask-image` CPU 리페인트 버벅거림을 정적 1px SVG + 60fps Canvas 2D 펄스 레이어 + 정적 GPU 좌측 스크림(`--backdrop-scrim`) 3계층으로 교체하고, 1·2페이지 배선(`circuit-pulse` 36가닥 · `chip-fanout` 32핀 32가닥) 전역 확장, `/unslop` 타이포(`font-weight: 600` · `--font-mono` 인덱스 · 짧은 부제목 마침표 제거) 마감 및 `AI_GUIDE.md`·`WIKI.md` 최종 동기화 완료
