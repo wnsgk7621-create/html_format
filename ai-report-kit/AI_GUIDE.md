@@ -38,16 +38,16 @@
 ### 표지·간지 움직이는 배경 (`backdrop`)
 - **스키마:** `DECK_CONFIG.backdrop` (덱 전역) 또는 개별 슬라이드 `backdrop`: `"none" | "circuit-pulse" | "chip-fanout" | "matrix-ripple"` (기본값 `"none"`)
 - **허용 슬라이드 타입:** `type: "title"` 및 `type: "divider"` 전용 (본문 가독성 보호를 위해 콘텐츠 슬라이드에서는 자동 무시됨)
-- **`circuit-pulse`:** 인라인 SVG + CSS 기반 우측 절반 전역 5개 PCB 평행 배선 다발과 오픈 중앙 여백 + 6개 펄스 (라이트 시안 기반)
-- **`chip-fanout`:** 인라인 SVG + CSS 기반 우측 중앙 실리콘 IC 칩(4면 핀 패드 28개)에서 사방으로 뻗는 45°/90° 팬아웃 배선 + 6개 펄스 (다크 시안 기반)
-- **`matrix-ripple`:** DPR 대응 Canvas 2D 기반 24px `+` 격자와 우측 중앙 최대 반지름 38% 5겹 동심원 파동 클러스터 (비활성 슬라이드·백그라운드 탭에서 자동 일시정지)
-- **내장 안전장치:** 좌측 페이드 마스크로 텍스트 영역 가독성 보호 · `T` 키 다크 모드 전환 시 SVG/Canvas 색상 자동 동기화 · `hairline` 피규어와 공존 시 투명도 자동 하향 · `@media print` 시 숨김 · `prefers-reduced-motion: reduce` 환경에서 정적 1프레임 렌더링
+- **`circuit-pulse`:** 정적 1px SVG(우측 절반 전역 36가닥 평행 PCB 배선 다발 + 오픈 중앙 여백) + 60fps Canvas 2D 펄스 7개 (라이트 시안 기반)
+- **`chip-fanout`:** 정적 1px SVG(우측 중앙 실리콘 IC 다이 + 4면 핀 패드 32개 + 사방 45°/90° 팬아웃 32가닥) + 60fps Canvas 2D 펄스 8개 (다크 시안 기반)
+- **`matrix-ripple`:** DPR 대응 Canvas 2D 기반 24px `+` 격자와 우측 중앙 최대 반지름 38% 5겹 동심원 파동 클러스터
+- **내장 안전장치:** 정적 GPU 좌측 스크림(`--backdrop-scrim`)으로 텍스트 영역 가독성 보호 · 비활성 슬라이드/백그라운드 탭(`document.hidden`) 시 Canvas 루프 자동 일시정지 · `T` 키 다크 모드 전환 시 SVG/Canvas 색상 실시간 동기화 · `hairline` 피규어 공존 시 불투명도 `0.78` 자동 조정 · `@media print` 시 숨김 · `prefers-reduced-motion: reduce` 환경에서 정적 1프레임 렌더링
 
 ---
 
-## 4. 재사용 부품 카탈로그 (`charts/` 4종 · `slide_blocks/` 4종)
+## 4. 재사용 부품 카탈로그 (`charts/` 7종 · `diagrams/` 1종 · `figures/` 10종 · `slide_blocks/` 4종)
 
-### A. 인라인 SVG 차트 (`03_slides_deck.html` 내장 / `charts/*.js`)
+### A. 인라인 SVG 차트 (`charts/*.js`, 핵심 4종 `03_slides_deck.html` 내장)
 시그니처: `window.AIReportCharts.<chartType>(el, data, options)` (JSON `split`에서는 `chartType`만 지정)
 
 | `chartType` | 용도 | `data` 구조 | 주요 `options` (Knobs) |
