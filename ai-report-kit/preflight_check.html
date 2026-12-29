@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ai-report-kit AI 산출물 프리플라이트 검수기</title>
+  <style>
+    :root {
+      --bg-canvas: #F4F3F0;
+      --bg-panel: #FFFFFF;
+      --bg-subtle: #FAF9F7;
+      --bg-code: #F6F5F2;
+      --ink-primary: #1C1917;
+      --ink-secondary: #57534E;
+      --ink-muted: #78716C;
+      --border-hairline: #E5E2DC;
+      --border-strong: #CFCAC0;
+      --accent: #1E3A5F;
+      --accent-hover: #162C49;
+      --accent-soft: #EEF2F6;
+
+      --pass-ink: #15803D;
+      --pass-bg: #F0FDF4;
+      --pass-border: #BBF7D0;
+
+      --warn-ink: #B45309;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+
+      --fail-ink: #B91C1C;
+      --fail-bg: #FEF2F2;
+      --fail-border: #FECACA;
+
+      --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'D2Coding', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      word-break: keep-all;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Accessible focus outlines */
+    button:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    /* Header */
+    .workbench-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .header-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .header-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .header-subtitle {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.2;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-panel);
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--ink-muted);
+    }
+
+    .btn-quiet {
+      background-color: transparent;
+      border-color: var(--border-strong);
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .btn-quiet:hover {
+      background-color: var(--bg-panel);
+      color: var(--ink-primary);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    /* Panels */
+    .workbench-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-subtle);
+    }
+
+    .panel-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel-step {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border: 1px solid #D5DFE9;
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .panel-body {
+      padding: 20px;
+    }
+
+    /* Input Zone */
+    .dropzone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      padding: 24px 20px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.is-dragover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .dropzone-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .dropzone-primary {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .dropzone-secondary {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .dropzone-file-badge {
+      display: none;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      background-color: var(--bg-panel);
+      border: 1px solid #CBD5E1;
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .dropzone-file-badge.is-visible {
+      display: inline-block;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .source-block {
+      margin-top: 16px;
+    }
+
+    .source-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .source-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .source-stats {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .source-textarea {
+      width: 100%;
+      min-height: 136px;
+      max-height: 420px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--ink-primary);
+      background-color: var(--bg-code);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      resize: vertical;
+      tab-size: 2;
+    }
+
+    .source-textarea.is-collapsed {
+      display: none;
+    }
+
+    .input-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .input-actions-left,
+    .input-actions-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Results KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-panel);
+    }
+
+    .kpi-cell {
+      padding: 18px 20px;
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-cell:last-child {
+      border-right: none;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .kpi-value.mono {
+      font-family: var(--font-mono);
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+    }
+
+    .kpi-value.tone-pass { color: var(--pass-ink); }
+    .kpi-value.tone-warn { color: var(--warn-ink); }
+    .kpi-value.tone-fail { color: var(--fail-ink); }
+
+    /* Audit Metadata Bar (visible on screen & print) */
+    .audit-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 10px 20px;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Diagnostic Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .audit-table th {
+      text-align: left;
+      padding: 11px 16px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid var(--border-strong);
+      background-color: var(--bg-panel);
+    }
+
+    .audit-table td {
+      padding: 14px 16px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.88rem;
+    }
+
+    .audit-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-num { width: 52px; }
+    .col-check { width: 250px; }
+    .col-status { width: 92px; }
+    .col-summary { width: auto; }
+
+    .check-index {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .check-name {
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 3px;
+    }
+
+    .check-desc {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 58px;
+      padding: 3px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+    }
+
+    .status-pass {
+      color: var(--pass-ink);
+      background-color: var(--pass-bg);
+      border-color: var(--pass-border);
+    }
+
+    .status-warn {
+      color: var(--warn-ink);
+      background-color: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    .status-fail {
+      color: var(--fail-ink);
+      background-color: var(--fail-bg);
+      border-color: var(--fail-border);
+    }
+
+    .status-idle {
+      color: var(--ink-muted);
+      background-color: var(--bg-subtle);
+      border-color: var(--border-hairline);
+    }
+
+    .summary-line {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    /* Expandable Findings */
+    .findings-details {
+      margin-top: 8px;
+    }
+
+    .findings-details summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    .findings-details summary:hover {
+      background-color: var(--accent-soft);
+    }
+
+    .findings-list {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .finding-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 8px 10px;
+      background-color: var(--bg-code);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+    }
+
+    .finding-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .line-tag {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border: 1px solid #D5DFE9;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .finding-tag {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-secondary);
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .finding-note {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+    }
+
+    .finding-snippet {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-primary);
+      white-space: pre-wrap;
+      word-break: break-all;
+      line-height: 1.45;
+    }
+
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    .empty-state strong {
+      color: var(--ink-secondary);
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-note code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-cell:nth-child(2) {
+        border-right: none;
+      }
+      .kpi-cell:nth-child(1),
+      .kpi-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border-hairline);
+      }
+      .col-check {
+        width: 190px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app-shell {
+        padding: 18px 14px 40px;
+      }
+      .kpi-strip {
+        grid-template-columns: 1fr;
+      }
+      .kpi-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+      .kpi-cell:last-child {
+        border-bottom: none;
+      }
+    }
+
+    /* Print Styling (A4) */
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background-color: #FFFFFF;
+        color: #1C1917;
+        font-size: 12px;
+      }
+
+      .app-shell {
+        max-width: none;
+        padding: 0;
+      }
+
+      .no-print,
+      .header-actions,
+      #inputPanel {
+        display: none !important;
+      }
+
+      .workbench-header {
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+      }
+
+      .panel {
+        border: 1px solid #CFCAC0;
+        border-radius: 0;
+      }
+
+      .kpi-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      }
+
+      .kpi-cell {
+        padding: 10px 12px;
+        border-right: 1px solid #E5E2DC !important;
+        border-bottom: none !important;
+      }
+
+      .kpi-cell:last-child {
+        border-right: none !important;
+      }
+
+      .audit-table th,
+      .audit-table td {
+        padding: 9px 10px;
+        font-size: 11px;
+      }
+
+      .audit-table tr,
+      .finding-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .findings-details summary {
+        display: none;
+      }
+
+      .findings-list {
+        display: flex !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="workbench-header">
+      <div class="header-meta">
+        <span class="header-kicker">AI-REPORT-KIT · OFFLINE PREFLIGHT AUDIT</span>
+        <h1 class="header-title">ai-report-kit AI 산출물 프리플라이트 검수기</h1>
+        <p class="header-subtitle">01 정적 보고서 · 02 시나리오 보고서 · 03 16:9 슬라이드 배포 및 인쇄 전 자동 품질 검증</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-quiet" id="btnSamplePass">샘플 통과 테스트</button>
+        <button type="button" class="btn btn-quiet" id="btnSampleFail">샘플 오류 테스트</button>
+      </div>
+    </header>
+
+    <main class="workbench-grid">
+      <!-- Zone 1: Input -->
+      <section class="panel" id="inputPanel" aria-labelledby="inputZoneTitle">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="panel-step">ZONE 01</span>
+            <h2 class="panel-title" id="inputZoneTitle">산출물 입력</h2>
+          </div>
+          <button type="button" class="btn btn-quiet" id="btnToggleSource" aria-expanded="true" aria-controls="sourceInput">
+            소스 접기
+          </button>
+        </div>
+        <div class="panel-body">
+          <div
+            class="dropzone"
+            id="dropzone"
+            role="button"
+            tabindex="0"
+            aria-label="HTML 파일 드래그 앤 드롭 또는 클릭하여 파일 선택"
+          >
+            <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M12 16V4m0 0-4 4m4-4 4 4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="dropzone-primary">HTML 파일을 여기에 끌어다 놓거나 클릭하여 선택</div>
+            <div class="dropzone-secondary">지원 형식: .html, .htm (로컬 브라우저 메모리 내에서만 분석되며 외부 전송 없음)</div>
+            <div class="dropzone-file-badge" id="fileBadge"></div>
+            <input type="file" id="fileInput" class="sr-only" accept=".html,.htm,text/html">
+          </div>
+
+          <div class="source-block">
+            <div class="source-toolbar">
+              <label for="sourceInput" class="source-label">HTML 소스 직접 붙여넣기</label>
+              <span class="source-stats" id="sourceStats">0줄 · 0자</span>
+            </div>
+            <textarea
+              id="sourceInput"
+              class="source-textarea"
+              placeholder="<!DOCTYPE html> ... AI가 생성한 단일 HTML 소스를 붙여넣고 [검수 실행]을 누르세요."
+              spellcheck="false"
+            ></textarea>
+          </div>
+
+          <div class="input-actions">
+            <div class="input-actions-left">
+              <button type="button" class="btn btn-primary" id="btnRunAudit">검수 실행</button>
+              <button type="button" class="btn" id="btnReset">초기화</button>
+            </div>
+            <div class="input-actions-right">
+              <span class="source-stats">정적 문자열·정규식 분석 (eval 미사용)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Zone 2: Results -->
+      <section class="panel" id="resultsPanel" aria-labelledby="resultsZoneTitle">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="panel-step">ZONE 02</span>
+            <h2 class="panel-title" id="resultsZoneTitle">프리플라이트 검수 결과</h2>
+          </div>
+          <button type="button" class="btn btn-quiet no-print" id="btnPrint">결과 인쇄 (A4)</button>
+        </div>
+
+        <div class="kpi-strip" aria-label="검수 요약 지표">
+          <div class="kpi-cell">
+            <span class="kpi-label">판정 결과</span>
+            <span class="kpi-value mono" id="kpiVerdict">대기</span>
+            <span class="kpi-sub" id="kpiVerdictSub">검수 대상 입력 필요</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">감지된 템플릿</span>
+            <span class="kpi-value" id="kpiTemplate">-</span>
+            <span class="kpi-sub" id="kpiTemplateSub">01 / 02 / 03 자동 판별</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">미기입 슬롯 ([데이터 확인 필요])</span>
+            <span class="kpi-value mono" id="kpiSlots">-</span>
+            <span class="kpi-sub" id="kpiSlotsSub">배포 전 담당자 보완 대상</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">검수 통과 항목</span>
+            <span class="kpi-value mono" id="kpiPassed">0 / 6</span>
+            <span class="kpi-sub" id="kpiPassedSub">자동 검증 6개 기준</span>
+          </div>
+        </div>
+
+        <div class="audit-meta-bar" id="auditMetaBar">
+          <span id="metaTarget">대상: 미선택</span>
+          <span id="metaTimestamp">검수 시각: -</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="audit-table" aria-describedby="resultsZoneTitle">
+            <thead>
+              <tr>
+                <th class="col-num" scope="col">#</th>
+                <th class="col-check" scope="col">검수 항목</th>
+                <th class="col-status" scope="col">판정</th>
+                <th class="col-summary" scope="col">진단 요약 및 상세 근거</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody">
+              <tr>
+                <td colspan="4" class="empty-state">
+                  HTML 파일을 업로드하거나 상단의 <strong>샘플 통과 테스트</strong> / <strong>샘플 오류 테스트</strong> 버튼으로 즉시 검증을 시작하세요.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      <span>오프라인 단일 파일 도구 · 외부 네트워크 요청 0건 · <code>eval</code>/<code>new Function</code> 미사용</span>
+      <span>권장 워크플로: AI 산출물 생성 → 프리플라이트 검수(FAIL 0건, 미기입 슬롯 확인) → 공유 또는 PDF 인쇄</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- Constants ---
+      const XML_NAMESPACE_WHITELIST = new Set([
+        'http://' + 'www.w3.org/2000/svg',
+        'http://' + 'www.w3.org/1999/xlink',
+        'http://' + 'www.w3.org/1999/xhtml'
+      ]);
+
+      const EDITABLE_START = '/* === AI EDITABLE ZONE START === */';
+      const EDITABLE_END = '/* === AI EDITABLE ZONE END === */';
+      const MISSING_DATA_TOKEN = '[데이터 확인 필요]';
+
+      const HYPE_WORDS = [
+        '혁신적',
+        '완벽한',
+        '압도적',
+        'supercharge',
+        'seamless',
+        'game-changing'
+      ];
+
+      // --- DOM Refs ---
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('fileInput');
+      const fileBadge = document.getElementById('fileBadge');
+      const sourceInput = document.getElementById('sourceInput');
+      const sourceStats = document.getElementById('sourceStats');
+      const btnToggleSource = document.getElementById('btnToggleSource');
+      const btnRunAudit = document.getElementById('btnRunAudit');
+      const btnReset = document.getElementById('btnReset');
+      const btnSamplePass = document.getElementById('btnSamplePass');
+      const btnSampleFail = document.getElementById('btnSampleFail');
+      const btnPrint = document.getElementById('btnPrint');
+
+      const kpiVerdict = document.getElementById('kpiVerdict');
+      const kpiVerdictSub = document.getElementById('kpiVerdictSub');
+      const kpiTemplate = document.getElementById('kpiTemplate');
+      const kpiTemplateSub = document.getElementById('kpiTemplateSub');
+      const kpiSlots = document.getElementById('kpiSlots');
+      const kpiSlotsSub = document.getElementById('kpiSlotsSub');
+      const kpiPassed = document.getElementById('kpiPassed');
+      const kpiPassedSub = document.getElementById('kpiPassedSub');
+      const metaTarget = document.getElementById('metaTarget');
+      const metaTimestamp = document.getElementById('metaTimestamp');
+      const auditTableBody = document.getElementById('auditTableBody');
+
+      let currentSourceLabel = '직접 입력';
+
+      // --- Utilities ---
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function trimSnippet(line, maxLen) {
+        const clean = line.trim();
+        if (clean.length <= maxLen) return clean;
+        return clean.slice(0, maxLen - 1) + '…';
+      }
+
+      function getLineNumberFromIndex(text, index) {
+        let line = 1;
+        for (let i = 0; i < index && i < text.length; i++) {
+          if (text.charCodeAt(i) === 10) line++;
+        }
+        return line;
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      function formatTimestamp(date) {
+        const pad = (n) => String(n).padStart(2, '0');
+        return (
+          date.getFullYear() + '-' +
+          pad(date.getMonth() + 1) + '-' +
+          pad(date.getDate()) + ' ' +
+          pad(date.getHours()) + ':' +
+          pad(date.getMinutes()) + ':' +
+          pad(date.getSeconds())
+        );
+      }
+
+      function updateSourceStats() {
+        const val = sourceInput.value;
+        const lines = val ? val.split(/\r?\n/).length : 0;
+        sourceStats.textContent = lines.toLocaleString('ko-KR') + '줄 · ' + val.length.toLocaleString('ko-KR') + '자';
+      }
+
+      // --- Template Detection ---
+      function detectTemplate(html) {
+        if (/\bSLIDES_DATA\b/.test(html) || /\bslide-backdrop\b/.test(html) || /03_slides_deck/i.test(html)) {
+          return { code: '03', label: '03 (16:9 슬라이드)', detail: 'SLIDES_DATA / 슬라이드 덱 구조 감지' };
+        }
+        if (
+          /\bSCENARIO_DATA\b/.test(html) ||
+          /\bSCENARIOS\b/.test(html) ||
+          /data-scenario\s*=/.test(html) ||
+          /02_report_scenario/i.test(html)
+        ) {
+          return { code: '02', label: '02 (시나리오 보고서)', detail: '시나리오 전환 구조 감지' };
+        }
+        if (
+          /01_report_static/i.test(html) ||
+          /\bREPORT_DATA\b/.test(html) ||
+          (html.includes(EDITABLE_START) && /<article\b|report-page|report-header/i.test(html))
+        ) {
+          return { code: '01', label: '01 (정적 보고서)', detail: '단일 정적 보고서 구조 감지' };
+        }
+        return { code: 'UNKNOWN', label: '미확인', detail: '표준 템플릿 식별자(01/02/03) 미감지' };
+      }
+
+      // --- Check 1: Offline Zero-Dependency ---
+      function checkOfflineDependencies(lines) {
+        const findings = [];
+        const urlRegex = /https?:\/\/[^\s"'`<>)\]]+/gi;
+        const protoRelCdnRegex = /(?:src|href|url)\s*[=(]\s*["']?(\/\/[^\s"'`<>)]+)|(\/\/cdn[^\s"'`<>)]+)/gi;
+        const linkStylesheetRegex = /<link\b[^>]*rel\s*=\s*["']?stylesheet["']?[^>]*href\s*=\s*["']?([^"'\s>]+)[^>]*>|<link\b[^>]*href\s*=\s*["']?([^"'\s>]+)[^>]*rel\s*=\s*["']?stylesheet["']?[^>]*>/gi;
+
+        lines.forEach((line, idx) => {
+          const lineNum = idx + 1;
+          const seenInLine = new Set();
+
+          let m;
+          urlRegex.lastIndex = 0;
+          while ((m = urlRegex.exec(line)) !== null) {
+            const rawUrl = m[0].replace(/[.,;]+$/, '');
+            const normalized = rawUrl.replace(/\/+$/, '').toLowerCase();
+            if (XML_NAMESPACE_WHITELIST.has(normalized)) {
+              continue;
+            }
+            if (!seenInLine.has(rawUrl)) {
+              seenInLine.add(rawUrl);
+              findings.push({
+                line: lineNum,
+                tag: '외부 URL',
+                note: rawUrl,
+                snippet: trimSnippet(line, 120)
+              });
+            }
+          }
+
+          protoRelCdnRegex.lastIndex = 0;
+          while ((m = protoRelCdnRegex.exec(line)) !== null) {
+            const matchVal = m[1] || m[2];
+            if (matchVal && !seenInLine.has(matchVal)) {
+              seenInLine.add(matchVal);
+              findings.push({
+                line: lineNum,
+                tag: '프로토콜 생략 URL',
+                note: matchVal,
+                snippet: trimSnippet(line, 120)
+              });
+            }
+          }
+
+          linkStylesheetRegex.lastIndex = 0;
+          while ((m = linkStylesheetRegex.exec(line)) !== null) {
+            const href = m[1] || m[2] || '';
+            const key = 'link-css:' + href;
+            if (!seenInLine.has(key)) {
+              seenInLine.add(key);
+              findings.push({
+                line: lineNum,
+                tag: '외부 스타일시트',
+                note: '<link rel="stylesheet" href="' + href + '">',
+                snippet: trimSnippet(line, 120)
+              });
+            }
+          }
+        });
+
+        if (findings.length > 0) {
+          return {
+            id: 1,
+            name: '오프라인 무의존성 (외부 URL 0건)',
+            desc: 'http(s)://, //cdn, 외부 <link rel="stylesheet"> 차단 (XML 네임스페이스 예외 허용)',
+            status: 'FAIL',
+            summary: '외부 리소스 참조 ' + findings.length + '건이 감지되었습니다. 오프라인 환경에서 깨질 수 있습니다.',
+            findings
+          };
+        }
+
+        return {
+          id: 1,
+          name: '오프라인 무의존성 (외부 URL 0건)',
+          desc: 'http(s)://, //cdn, 외부 <link rel="stylesheet"> 차단 (XML 네임스페이스 예외 허용)',
+          status: 'PASS',
+          summary: '외부 URL 및 외부 스타일시트 참조가 0건입니다.',
+          findings: []
+        };
+      }
+
+      // --- Check 2: AI EDITABLE ZONE Integrity ---
+      function checkEditableZone(html) {
+        const startIdx = html.indexOf(EDITABLE_START);
+        const endIdx = html.indexOf(EDITABLE_END);
+        const findings = [];
+
+        if (startIdx === -1 && endIdx === -1) {
+          findings.push({
+            line: null,
+            tag: '경계 누락',
+            note: 'START 및 END 마커가 모두 존재하지 않습니다.',
+            snippet: EDITABLE_START + ' ... ' + EDITABLE_END
+          });
+          return {
+            id: 2,
+            name: 'AI EDITABLE ZONE 경계 무결성',
+            desc: 'START / END 주석 경계 존재 여부 및 순서 검증',
+            status: 'FAIL',
+            summary: 'AI EDITABLE ZONE 시작 및 종료 경계가 모두 누락되었습니다.',
+            findings
+          };
+        }
+
+        if (startIdx === -1 || endIdx === -1) {
+          const missing = startIdx === -1 ? 'START' : 'END';
+          const presentLine = getLineNumberFromIndex(html, startIdx !== -1 ? startIdx : endIdx);
+          findings.push({
+            line: presentLine,
+            tag: missing + ' 마커 누락',
+            note: missing === 'START' ? EDITABLE_START + ' 누락' : EDITABLE_END + ' 누락',
+            snippet: '존재하는 마커 위치: L' + presentLine
+          });
+          return {
+            id: 2,
+            name: 'AI EDITABLE ZONE 경계 무결성',
+            desc: 'START / END 주석 경계 존재 여부 및 순서 검증',
+            status: 'FAIL',
+            summary: 'AI EDITABLE ZONE ' + missing + ' 마커가 누락되었습니다.',
+            findings
+          };
+        }
+
+        const startLine = getLineNumberFromIndex(html, startIdx);
+        const endLine = getLineNumberFromIndex(html, endIdx);
+
+        if (startIdx >= endIdx) {
+          findings.push({
+            line: endLine,
+            tag: '순서 역전',
+            note: 'END(L' + endLine + ')가 START(L' + startLine + ')보다 먼저 등장합니다.',
+            snippet: 'START: L' + startLine + ' / END: L' + endLine
+          });
+          return {
+            id: 2,
+            name: 'AI EDITABLE ZONE 경계 무결성',
+            desc: 'START / END 주석 경계 존재 여부 및 순서 검증',
+            status: 'FAIL',
+            summary: '경계 마커 순서가 역전되어 있습니다 (END L' + endLine + ' → START L' + startLine + ').',
+            findings
+          };
+        }
+
+        const innerContent = html.slice(startIdx + EDITABLE_START.length, endIdx);
+        const lineSpan = endLine - startLine + 1;
+        const charCount = innerContent.trim().length;
+
+        return {
+          id: 2,
+          name: 'AI EDITABLE ZONE 경계 무결성',
+          desc: 'START / END 주석 경계 존재 여부 및 순서 검증',
+          status: 'PASS',
+          summary: '정상 경계 확인: L' + startLine + ' ~ L' + endLine + ' (' + lineSpan.toLocaleString('ko-KR') + '줄, ' + charCount.toLocaleString('ko-KR') + '자)',
+          findings: []
+        };
+      }
+
+      // --- Check 3: Missing Data Slots ---
+      function checkMissingDataSlots(lines) {
+        const findings = [];
+        let totalCount = 0;
+
+        lines.forEach((line, idx) => {
+          let pos = line.indexOf(MISSING_DATA_TOKEN);
+          let lineHits = 0;
+          while (pos !== -1) {
+            lineHits++;
+            totalCount++;
+            pos = line.indexOf(MISSING_DATA_TOKEN, pos + MISSING_DATA_TOKEN.length);
+          }
+          if (lineHits > 0) {
+            findings.push({
+              line: idx + 1,
+              tag: lineHits > 1 ? '미기입 ' + lineHits + '건' : '미기입 슬롯',
+              note: MISSING_DATA_TOKEN,
+              snippet: trimSnippet(line, 120)
+            });
+          }
+        });
+
+        return {
+          count: totalCount,
+          result: {
+            id: 3,
+            name: '미기입 데이터 ([데이터 확인 필요]) 탐지',
+            desc: 'AI가 임의 추정을 피하고 남겨둔 미확인 데이터 슬롯 점검',
+            status: totalCount > 0 ? 'WARN' : 'PASS',
+            summary: totalCount > 0
+              ? '미기입 슬롯 ' + totalCount + '건 발견 — 배포 전 담당자 수치 확인 및 기입 필요'
+              : '미기입 데이터 슬롯이 0건입니다.',
+            findings
+          }
+        };
+      }
+
+      // --- Check 4: AI Slop & Forbidden Patterns ---
+      function checkAiSlop(lines) {
+        const findings = [];
+        const emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu;
+        const doubleBangRegex = /!!+(?![a-zA-Z_$])/g;
+        const hypeRegex = new RegExp('(' + HYPE_WORDS.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+        const neonRegex = /(#7c3aed|#8b5cf6|drop-shadow\(\s*0\s+0)/gi;
+
+        lines.forEach((line, idx) => {
+          const lineNum = idx + 1;
+
+          const emojis = line.match(emojiRegex);
+          if (emojis && emojis.length > 0) {
+            findings.push({
+              line: lineNum,
+              tag: '이모지',
+              note: '감지됨 (' + emojis.length + '개)',
+              snippet: trimSnippet(line, 120)
+            });
+          }
+
+          const bangs = line.match(doubleBangRegex);
+          if (bangs && bangs.length > 0) {
+            findings.push({
+              line: lineNum,
+              tag: '과장 문장부호',
+              note: bangs.join(', '),
+              snippet: trimSnippet(line, 120)
+            });
+          }
+
+          const hypes = line.match(hypeRegex);
+          if (hypes && hypes.length > 0) {
+            const uniqueHypes = Array.from(new Set(hypes.map((h) => h.toLowerCase())));
+            findings.push({
+              line: lineNum,
+              tag: '과장 표현',
+              note: uniqueHypes.join(', '),
+              snippet: trimSnippet(line, 120)
+            });
+          }
+
+          const neons = line.match(neonRegex);
+          if (neons && neons.length > 0) {
+            findings.push({
+              line: lineNum,
+              tag: '네온/보라 글로우',
+              note: neons.join(', '),
+              snippet: trimSnippet(line, 120)
+            });
+          }
+        });
+
+        if (findings.length > 0) {
+          return {
+            id: 4,
+            name: 'AI 슬롭 · 금지 표현 점검',
+            desc: '이모지, !!, 과장 형용사(혁신적/완벽한/압도적 등), 네온·보라 글로우 패턴 스캔',
+            status: 'WARN',
+            summary: 'AI 슬롭 또는 금지 스타일 패턴 ' + findings.length + '건이 감지되었습니다.',
+            findings
+          };
+        }
+
+        return {
+          id: 4,
+          name: 'AI 슬롭 · 금지 표현 점검',
+          desc: '이모지, !!, 과장 형용사(혁신적/완벽한/압도적 등), 네온·보라 글로우 패턴 스캔',
+          status: 'PASS',
+          summary: '이모지, 과장 표현, 네온 글로우 패턴이 감지되지 않았습니다.',
+          findings: []
+        };
+      }
+
+      // --- Safe Bracket/Brace Scanner (Zero eval / Zero new Function) ---
+      function findMatchingDelimiter(src, openIdx, openChar, closeChar) {
+        let depth = 0;
+        let inSingle = false;
+        let inDouble = false;
+        let inTemplate = false;
+        let inLineComment = false;
+        let inBlockComment = false;
+
+        for (let i = openIdx; i < src.length; i++) {
+          const ch = src[i];
+          const next = src[i + 1];
+
+          if (inLineComment) {
+            if (ch === '\n') inLineComment = false;
+            continue;
+          }
+          if (inBlockComment) {
+            if (ch === '*' && next === '/') {
+              inBlockComment = false;
+              i++;
+            }
+            continue;
+          }
+          if (inSingle) {
+            if (ch === '\\') { i++; continue; }
+            if (ch === "'") inSingle = false;
+            continue;
+          }
+          if (inDouble) {
+            if (ch === '\\') { i++; continue; }
+            if (ch === '"') inDouble = false;
+            continue;
+          }
+          if (inTemplate) {
+            if (ch === '\\') { i++; continue; }
+            if (ch === '`') inTemplate = false;
+            continue;
+          }
+
+          if (ch === '/' && next === '/') {
+            inLineComment = true;
+            i++;
+            continue;
+          }
+          if (ch === '/' && next === '*') {
+            inBlockComment = true;
+            i++;
+            continue;
+          }
+          if (ch === "'") { inSingle = true; continue; }
+          if (ch === '"') { inDouble = true; continue; }
+          if (ch === '`') { inTemplate = true; continue; }
+
+          if (ch === openChar) {
+            depth++;
+          } else if (ch === closeChar) {
+            depth--;
+            if (depth === 0) return i;
+          }
+        }
+        return -1;
+      }
+
+      function extractTopLevelObjects(arrayInner, baseOffset) {
+        const objects = [];
+        let inSingle = false;
+        let inDouble = false;
+        let inTemplate = false;
+        let inLineComment = false;
+        let inBlockComment = false;
+
+        for (let i = 0; i < arrayInner.length; i++) {
+          const ch = arrayInner[i];
+          const next = arrayInner[i + 1];
+
+          if (inLineComment) {
+            if (ch === '\n') inLineComment = false;
+            continue;
+          }
+          if (inBlockComment) {
+            if (ch === '*' && next === '/') { inBlockComment = false; i++; }
+            continue;
+          }
+          if (inSingle) {
+            if (ch === '\\') { i++; continue; }
+            if (ch === "'") inSingle = false;
+            continue;
+          }
+          if (inDouble) {
+            if (ch === '\\') { i++; continue; }
+            if (ch === '"') inDouble = false;
+            continue;
+          }
+          if (inTemplate) {
+            if (ch === '\\') { i++; continue; }
+            if (ch === '`') inTemplate = false;
+            continue;
+          }
+
+          if (ch === '/' && next === '/') { inLineComment = true; i++; continue; }
+          if (ch === '/' && next === '*') { inBlockComment = true; i++; continue; }
+          if (ch === "'") { inSingle = true; continue; }
+          if (ch === '"') { inDouble = true; continue; }
+          if (ch === '`') { inTemplate = true; continue; }
+
+          if (ch === '{') {
+            const end = findMatchingDelimiter(arrayInner, i, '{', '}');
+            if (end === -1) break;
+            objects.push({
+              text: arrayInner.slice(i, end + 1),
+              offset: baseOffset + i
+            });
+            i = end;
+          }
+        }
+        return objects;
+      }
+
+      function countTopLevelArrayItems(arrayInner) {
+        const trimmed = arrayInner.trim();
+        if (!trimmed) return 0;
+
+        let count = 0;
+        let hasToken = false;
+        let depthParen = 0;
+        let depthBracket = 0;
+        let depthBrace = 0;
+        let inSingle = false;
+        let inDouble = false;
+        let inTemplate = false;
+        let inLineComment = false;
+        let inBlockComment = false;
+
+        for (let i = 0; i < arrayInner.length; i++) {
+          const ch = arrayInner[i];
+          const next = arrayInner[i + 1];
+
+          if (inLineComment) {
+            if (ch === '\n') inLineComment = false;
+            continue;
+          }
+          if (inBlockComment) {
+            if (ch === '*' && next === '/') { inBlockComment = false; i++; }
+            continue;
+          }
+          if (inSingle) {
+            if (ch === '\\') { i++; continue; }
+            if (ch === "'") inSingle = false;
+            continue;
+          }
+          if (inDouble) {
+            if (ch === '\\') { i++; continue; }
+            if (ch === '"') inDouble = false;
+            continue;
+          }
+          if (inTemplate) {
+            if (ch === '\\') { i++; continue; }
+            if (ch === '`') inTemplate = false;
+            continue;
+          }
+
+          if (ch === '/' && next === '/') { inLineComment = true; i++; continue; }
+          if (ch === '/' && next === '*') { inBlockComment = true; i++; continue; }
+
+          if (ch === "'") { inSingle = true; hasToken = true; continue; }
+          if (ch === '"') { inDouble = true; hasToken = true; continue; }
+          if (ch === '`') { inTemplate = true; hasToken = true; continue; }
+
+          if (ch === '(') { depthParen++; hasToken = true; continue; }
+          if (ch === ')') { depthParen = Math.max(0, depthParen - 1); continue; }
+          if (ch === '[') { depthBracket++; hasToken = true; continue; }
+          if (ch === ']') { depthBracket = Math.max(0, depthBracket - 1); continue; }
+          if (ch === '{') { depthBrace++; hasToken = true; continue; }
+          if (ch === '}') { depthBrace = Math.max(0, depthBrace - 1); continue; }
+
+          if (ch === ',' && depthParen === 0 && depthBracket === 0 && depthBrace === 0) {
+            if (hasToken) {
+              count++;
+              hasToken = false;
+            }
+          } else if (!/\s/.test(ch)) {
+            hasToken = true;
+          }
+        }
+
+        if (hasToken) count++;
+        return count;
+      }
+
+      function countPropertyArrays(slideText, propNames) {
+        let maxCount = 0;
+        const propPattern = new RegExp('(?:"|\')?\\b(' + propNames.join('|') + ')\\b(?:"|\')?\\s*:\\s*\\[', 'g');
+        let m;
+        while ((m = propPattern.exec(slideText)) !== null) {
+          const openBracketIdx = m.index + m[0].length - 1;
+          const closeBracketIdx = findMatchingDelimiter(slideText, openBracketIdx, '[', ']');
+          if (closeBracketIdx !== -1) {
+            const inner = slideText.slice(openBracketIdx + 1, closeBracketIdx);
+            const itemCount = countTopLevelArrayItems(inner);
+            if (itemCount > maxCount) maxCount = itemCount;
+          }
+        }
+        return maxCount;
+      }
+
+      // --- Check 5: 16:9 Slide Density & Overflow Risk ---
+      function checkSlideOverflow(html, templateInfo) {
+        const baseMeta = {
+          id: 5,
+          name: '16:9 슬라이드 분량·넘침 위험',
+          desc: '03 템플릿 전용: SLIDES_DATA 제목(>38자), 불릿(≥5개), 표 행(≥7행) 정적 스캔'
+        };
+
+        if (templateInfo.code !== '03') {
+          return Object.assign({}, baseMeta, {
+            status: 'PASS',
+            summary: 'N/A (03 슬라이드 템플릿이 아니므로 통과 처리)',
+            findings: []
+          });
+        }
+
+        const declMatch = /\bSLIDES_DATA\b\s*=\s*\[/.exec(html);
+        if (!declMatch) {
+          return Object.assign({}, baseMeta, {
+            status: 'WARN',
+            summary: '03 템플릿으로 감지되었으나 SLIDES_DATA 배열 블록을 찾지 못했습니다.',
+            findings: [{
+              line: null,
+              tag: 'SLIDES_DATA 미감지',
+              note: 'SLIDES_DATA = [ ... ] 형식이 아닙니다.',
+              snippet: '슬라이드 분량 자동 점검 불가'
+            }]
+          });
+        }
+
+        const openIdx = declMatch.index + declMatch[0].length - 1;
+        const closeIdx = findMatchingDelimiter(html, openIdx, '[', ']');
+        if (closeIdx === -1) {
+          return Object.assign({}, baseMeta, {
+            status: 'WARN',
+            summary: 'SLIDES_DATA 배열의 닫는 대괄호(])를 찾지 못했습니다.',
+            findings: [{
+              line: getLineNumberFromIndex(html, openIdx),
+              tag: '구문 불완전',
+              note: '배열 경계가 닫히지 않음',
+              snippet: 'L' + getLineNumberFromIndex(html, openIdx) + ' 이후 확인 필요'
+            }]
+          });
+        }
+
+        const arrayInner = html.slice(openIdx + 1, closeIdx);
+        const slides = extractTopLevelObjects(arrayInner, openIdx + 1);
+        const findings = [];
+        let maxTitleLen = 0;
+        let maxBullets = 0;
+        let maxRows = 0;
+
+        slides.forEach((slide, idx) => {
+          const slideNo = idx + 1;
+          const slideLine = getLineNumberFromIndex(html, slide.offset);
+          const issues = [];
+
+          // Title length
+          const titleMatch = /(?:"|')?\btitle\b(?:"|')?\s*:\s*(['"`])((?:\\.|(?!\1)[\s\S])*?)\1/.exec(slide.text);
+          let titleText = '';
+          if (titleMatch) {
+            titleText = titleMatch[2].replace(/\\(['"`\\])/g, '$1').trim();
+            if (titleText.length > maxTitleLen) maxTitleLen = titleText.length;
+            if (titleText.length > 38) {
+              issues.push('제목 ' + titleText.length + '자 (>38자 초과)');
+            }
+          }
+
+          // Bullet count
+          const bulletCount = countPropertyArrays(slide.text, ['bullets', 'items', 'points', 'list']);
+          if (bulletCount > maxBullets) maxBullets = bulletCount;
+          if (bulletCount >= 5) {
+            issues.push('불릿 ' + bulletCount + '개 (≥5개 · Auto-Compact 트리거)');
+          }
+
+          // Table row count
+          const rowCount = countPropertyArrays(slide.text, ['rows', 'tableRows', 'dataRows']);
+          if (rowCount > maxRows) maxRows = rowCount;
+          if (rowCount >= 7) {
+            issues.push('표 행 ' + rowCount + '행 (≥7행 · Auto-Compact 트리거)');
+          }
+
+          if (issues.length > 0) {
+            findings.push({
+              line: slideLine,
+              tag: '슬라이드 #' + slideNo,
+              note: issues.join(' / '),
+              snippet: titleText ? '제목: "' + trimSnippet(titleText, 70) + '"' : '슬라이드 #' + slideNo + ' 객체'
+            });
+          }
+        });
+
+        if (findings.length > 0) {
+          return Object.assign({}, baseMeta, {
+            status: 'WARN',
+            summary: '총 ' + slides.length + '장 중 ' + findings.length + '장에서 분량 초과 또는 Auto-Compact 위험 감지',
+            findings
+          });
+        }
+
+        return Object.assign({}, baseMeta, {
+          status: 'PASS',
+          summary: '총 ' + slides.length + '장 정상 (최대 제목 ' + maxTitleLen + '자 · 불릿 ' + maxBullets + '개 · 표 ' + maxRows + '행)',
+          findings: []
+        });
+      }
+
+      // --- Check 6: @media print Preservation ---
+      function checkPrintRules(html, templateInfo) {
+        const baseMeta = {
+          id: 6,
+          name: '@media print 인쇄 규칙 보존',
+          desc: '@media print, @page 규칙 및 03 템플릿 .slide-backdrop 인쇄 숨김 확인'
+        };
+
+        const mediaPrintMatch = /@media\s+print\b/i.exec(html);
+        const pageMatch = /@page\b/i.exec(html);
+        const findings = [];
+
+        if (!mediaPrintMatch) {
+          findings.push({
+            line: null,
+            tag: '@media print 누락',
+            note: '인쇄용 미디어 쿼리가 제거되었거나 존재하지 않습니다.',
+            snippet: '@media print { ... } 블록을 복원하세요.'
+          });
+          return Object.assign({}, baseMeta, {
+            status: 'FAIL',
+            summary: '@media print 인쇄 규칙이 누락되었습니다.',
+            findings
+          });
+        }
+
+        const printLine = getLineNumberFromIndex(html, mediaPrintMatch.index);
+
+        if (!pageMatch) {
+          findings.push({
+            line: printLine,
+            tag: '@page 누락',
+            note: '용지 크기·여백(@page) 선언이 없습니다.',
+            snippet: '@page { size: A4; margin: ...; } 추가 권장'
+          });
+        }
+
+        // Extract all @media print blocks to inspect .slide-backdrop hide rule when template is 03
+        const hasSlideBackdrop = templateInfo.code === '03' && /\.slide-backdrop\b/.test(html);
+        if (hasSlideBackdrop) {
+          let printBlocksText = '';
+          const mpRegex = /@media\s+print\b[^{]*\{/gi;
+          let m;
+          while ((m = mpRegex.exec(html)) !== null) {
+            const braceOpen = m.index + m[0].length - 1;
+            const braceClose = findMatchingDelimiter(html, braceOpen, '{', '}');
+            if (braceClose !== -1) {
+              printBlocksText += '\n' + html.slice(braceOpen + 1, braceClose);
+            }
+          }
+
+          const backdropHidden = /\.slide-backdrop[^{]*\{[^}]*(?:display\s*:\s*none|visibility\s*:\s*hidden)/i.test(printBlocksText);
+          if (!backdropHidden) {
+            findings.push({
+              line: printLine,
+              tag: '.slide-backdrop 숨김 누락',
+              note: '03 템플릿 인쇄 시 배경(.slide-backdrop) 숨김 규칙이 없습니다.',
+              snippet: '@media print 내 .slide-backdrop { display: none; } 필요'
+            });
+          }
+        }
+
+        if (findings.length > 0) {
+          return Object.assign({}, baseMeta, {
+            status: 'WARN',
+            summary: '@media print(L' + printLine + ')는 존재하나 보조 인쇄 규칙 ' + findings.length + '건이 누락되었습니다.',
+            findings
+          });
+        }
+
+        const extraNote = hasSlideBackdrop ? ' · .slide-backdrop 숨김 확인' : '';
+        return Object.assign({}, baseMeta, {
+          status: 'PASS',
+          summary: '@media print(L' + printLine + ') 및 @page 인쇄 규칙이 정상 보존되어 있습니다' + extraNote + '.',
+          findings: []
+        });
+      }
+
+      // --- Render Results ---
+      function renderResults(results, templateInfo, slotCount, targetLabel) {
+        const failCount = results.filter((r) => r.status === 'FAIL').length;
+        const warnCount = results.filter((r) => r.status === 'WARN').length;
+        const passCount = results.filter((r) => r.status === 'PASS').length;
+
+        let verdict = 'PASS';
+        let verdictTone = 'tone-pass';
+        let verdictSub = '모든 검수 항목 통과 · 배포 및 인쇄 가능';
+
+        if (failCount > 0) {
+          verdict = 'FAIL';
+          verdictTone = 'tone-fail';
+          verdictSub = '치명 오류 ' + failCount + '건 · 수정 후 재검수 필수';
+        } else if (warnCount > 0) {
+          verdict = 'WARN';
+          verdictTone = 'tone-warn';
+          verdictSub = '주의 항목 ' + warnCount + '건 · 배포 전 담당자 검토 권장';
+        }
+
+        kpiVerdict.textContent = verdict;
+        kpiVerdict.className = 'kpi-value mono ' + verdictTone;
+        kpiVerdictSub.textContent = verdictSub;
+
+        kpiTemplate.textContent = templateInfo.label;
+        kpiTemplateSub.textContent = templateInfo.detail;
+
+        kpiSlots.textContent = slotCount + '건';
+        kpiSlots.className = 'kpi-value mono ' + (slotCount > 0 ? 'tone-warn' : 'tone-pass');
+        kpiSlotsSub.textContent = slotCount > 0 ? '미기입 슬롯 보완 필요' : '미기입 데이터 없음';
+
+        kpiPassed.textContent = passCount + ' / 6';
+        kpiPassed.className = 'kpi-value mono ' + (passCount === 6 ? 'tone-pass' : failCount > 0 ? 'tone-fail' : 'tone-warn');
+        kpiPassedSub.textContent = 'PASS ' + passCount + ' · WARN ' + warnCount + ' · FAIL ' + failCount;
+
+        metaTarget.textContent = '대상: ' + targetLabel;
+        metaTimestamp.textContent = '검수 시각: ' + formatTimestamp(new Date());
+
+        const rowsHtml = results.map((item) => {
+          const statusClass =
+            item.status === 'PASS' ? 'status-pass' :
+            item.status === 'WARN' ? 'status-warn' : 'status-fail';
+
+          let detailsHtml = '';
+          if (item.findings && item.findings.length > 0) {
+            const listItems = item.findings.map((f) => {
+              const lineBadge = f.line !== null
+                ? '<span class="line-tag">L' + f.line + '</span>'
+                : '<span class="line-tag">전체</span>';
+              return (
+                '<li class="finding-item">' +
+                  '<div class="finding-head">' +
+                    lineBadge +
+                    '<span class="finding-tag">' + escapeHtml(f.tag) + '</span>' +
+                    '<span class="finding-note">' + escapeHtml(f.note) + '</span>' +
+                  '</div>' +
+                  '<div class="finding-snippet">' + escapeHtml(f.snippet) + '</div>' +
+                '</li>'
+              );
+            }).join('');
+
+            detailsHtml =
+              '<details class="findings-details" open>' +
+                '<summary>상세 근거 ' + item.findings.length + '건 보기</summary>' +
+                '<ul class="findings-list">' + listItems + '</ul>' +
+              '</details>';
+          }
+
+          return (
+            '<tr>' +
+              '<td class="col-num"><span class="check-index">0' + item.id + '</span></td>' +
+              '<td class="col-check">' +
+                '<div class="check-name">' + escapeHtml(item.name) + '</div>' +
+                '<div class="check-desc">' + escapeHtml(item.desc) + '</div>' +
+              '</td>' +
+              '<td class="col-status"><span class="status-badge ' + statusClass + '">' + item.status + '</span></td>' +
+              '<td class="col-summary">' +
+                '<div class="summary-line">' + escapeHtml(item.summary) + '</div>' +
+                detailsHtml +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        auditTableBody.innerHTML = rowsHtml;
+      }
+
+      // --- Main Audit Runner ---
+      function runAudit() {
+        const html = sourceInput.value;
+        if (!html.trim()) {
+          resetResultsOnly();
+          auditTableBody.innerHTML =
+            '<tr><td colspan="4" class="empty-state">검수할 HTML 소스가 비어 있습니다. 파일을 업로드하거나 소스를 붙여넣으세요.</td></tr>';
+          return;
+        }
+
+        const lines = html.split(/\r?\n/);
+        const templateInfo = detectTemplate(html);
+
+        const c1 = checkOfflineDependencies(lines);
+        const c2 = checkEditableZone(html);
+        const c3Wrap = checkMissingDataSlots(lines);
+        const c4 = checkAiSlop(lines);
+        const c5 = checkSlideOverflow(html, templateInfo);
+        const c6 = checkPrintRules(html, templateInfo);
+
+        renderResults([c1, c2, c3Wrap.result, c4, c5, c6], templateInfo, c3Wrap.count, currentSourceLabel);
+      }
+
+      function resetResultsOnly() {
+        kpiVerdict.textContent = '대기';
+        kpiVerdict.className = 'kpi-value mono';
+        kpiVerdictSub.textContent = '검수 대상 입력 필요';
+
+        kpiTemplate.textContent = '-';
+        kpiTemplateSub.textContent = '01 / 02 / 03 자동 판별';
+
+        kpiSlots.textContent = '-';
+        kpiSlots.className = 'kpi-value mono';
+        kpiSlotsSub.textContent = '배포 전 담당자 보완 대상';
+
+        kpiPassed.textContent = '0 / 6';
+        kpiPassed.className = 'kpi-value mono';
+        kpiPassedSub.textContent = '자동 검증 6개 기준';
+
+        metaTarget.textContent = '대상: 미선택';
+        metaTimestamp.textContent = '검수 시각: -';
+      }
+
+      function resetAll() {
+        sourceInput.value = '';
+        fileInput.value = '';
+        fileBadge.textContent = '';
+        fileBadge.classList.remove('is-visible');
+        currentSourceLabel = '직접 입력';
+        updateSourceStats();
+        resetResultsOnly();
+        auditTableBody.innerHTML =
+          '<tr><td colspan="4" class="empty-state">HTML 파일을 업로드하거나 상단의 <strong>샘플 통과 테스트</strong> / <strong>샘플 오류 테스트</strong> 버튼으로 즉시 검증을 시작하세요.</td></tr>';
+      }
+
+      // --- Built-in Mock Samples ---
+      function buildPassSample() {
+        const svgNs = 'http://' + 'www.w3.org/2000/svg';
+        return [
+          '<!DOCTYPE html>',
+          '<html lang="ko">',
+          '<head>',
+          '  <meta charset="UTF-8">',
+          '  <title>2026 Q2 인프라 운영 리뷰 (03_slides_deck)</title>',
+          '  <style>',
+          '    body { font-family: Pretendard, sans-serif; color: #1C1917; background: #F4F3F0; }',
+          '    .slide-backdrop { position: fixed; inset: 0; background: #E5E2DC; }',
+          '    @page { size: 297mm 167mm; margin: 0; }',
+          '    @media print {',
+          '      .slide-backdrop { display: none; }',
+          '      .slide-frame { break-after: page; }',
+          '    }',
+          '  </style>',
+          '</head>',
+          '<body>',
+          '  <div class="slide-backdrop"></div>',
+          '  <svg xmlns="' + svgNs + '" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#1E3A5F"/></svg>',
+          '  <script>',
+          '    /* === AI EDITABLE ZONE START === */',
+          '    const SLIDES_DATA = [',
+          '      {',
+          '        title: "2026 Q2 클라우드 비용 및 가용성 요약",',
+          '        bullets: [',
+          '          "월간 인프라 지출 전분기 대비 8.4% 절감",',
+          '          "핵심 결제 API 가용성 99.97% 달성",',
+          '          "예약 인스턴스 커버리지 74%로 상향"',
+          '        ]',
+          '      },',
+          '      {',
+          '        title: "주요 서비스별 응답 지연(P95) 추이",',
+          '        rows: [',
+          '          ["인증 게이트웨이", "42ms", "38ms", "-9.5%"],',
+          '          ["주문 처리 엔진", "118ms", "96ms", "-18.6%"],',
+          '          ["정산 배치 API", "240ms", "210ms", "-12.5%"],',
+          '          ["검색 인덱서", "64ms", "59ms", "-7.8%"]',
+          '        ]',
+          '      },',
+          '      {',
+          '        title: "Q3 실행 과제 및 담당 조직",',
+          '        bullets: [',
+          '          "읽기 전용 복제본 오토스케일링 임계치 조정",',
+          '          "로그 보존 정책 90일에서 60일로 최적화",',
+          '          "장애 복구 모의훈련 7월 3주차 실시"',
+          '        ]',
+          '      }',
+          '    ];',
+          '    /* === AI EDITABLE ZONE END === */',
+          '  <' + '/script>',
+          '</body>',
+          '</html>'
+        ].join('\n');
+      }
+
+      function buildFailSample() {
+        const svgNs = 'http://' + 'www.w3.org/2000/svg';
+        const extCss = 'https://' + 'cdn.example.invalid/tailwind.min.css';
+        const extJs = 'https://' + 'cdn.example.invalid/chart.umd.min.js';
+        const rocketEmoji = String.fromCodePoint(0x1F680);
+        return [
+          '<!DOCTYPE html>',
+          '<html lang="ko">',
+          '<head>',
+          '  <meta charset="UTF-8">',
+          '  <title>2026 Q2 성장 전략 초안 (03_slides_deck)</title>',
+          '  <link rel="stylesheet" href="' + extCss + '">',
+          '  <script src="' + extJs + '"><' + '/script>',
+          '  <style>',
+          '    .hero-card { border-color: #7c3aed; filter: drop-shadow(0 0 14px #8b5cf6); }',
+          '    .slide-backdrop { position: fixed; inset: 0; background: #111827; }',
+          '  </style>',
+          '</head>',
+          '<body>',
+          '  <div class="slide-backdrop"></div>',
+          '  <svg xmlns="' + svgNs + '" width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16"/></svg>',
+          '  <script>',
+          '    /* === AI EDITABLE ZONE START === */',
+          '    const SLIDES_DATA = [',
+          '      {',
+          '        title: "' + rocketEmoji + ' 압도적이고 혁신적인 차세대 플랫폼 전환 로드맵 및 전사 통합 실행 전략 상세 계획안",',
+          '        bullets: [',
+          '          "완벽한 seamless 아키텍처로 전면 개편!!",',
+          '          "신규 고객 전환율 목표: [데이터 확인 필요]",',
+          '          "월간 활성 사용자(MAU) 2분기 실적: [데이터 확인 필요]",',
+          '          "마이크로서비스 분할 및 이벤트 버스 도입",',
+          '          "데이터 파이프라인 실시간 스트리밍 전환",',
+          '          "전사 대시보드 통합 및 알림 자동화 구축"',
+          '        ],',
+          '        rows: [',
+          '          ["1월", "120", "115", "-4.2%"],',
+          '          ["2월", "134", "138", "+3.0%"],',
+          '          ["3월", "141", "145", "+2.8%"],',
+          '          ["4월", "150", "149", "-0.7%"],',
+          '          ["5월", "162", "170", "+4.9%"],',
+          '          ["6월", "175", "181", "+3.4%"],',
+          '          ["7월(예상)", "190", "195", "+2.6%"],',
+          '          ["8월(예상)", "205", "212", "+3.4%"]',
+          '        ]',
+          '      }',
+          '    ];',
+          '  <' + '/script>',
+          '</body>',
+          '</html>'
+        ].join('\n');
+      }
+
+      // --- File Loading ---
+      function loadFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          sourceInput.value = String(ev.target.result || '');
+          currentSourceLabel = file.name + ' (' + formatBytes(file.size) + ')';
+          fileBadge.textContent = currentSourceLabel;
+          fileBadge.classList.add('is-visible');
+          updateSourceStats();
+          runAudit();
+        };
+        reader.readAsText(file, 'UTF-8');
+      }
+
+      // --- Event Bindings ---
+      dropzone.addEventListener('click', function () {
+        fileInput.click();
+      });
+
+      dropzone.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      dropzone.addEventListener('dragover', function (ev) {
+        ev.preventDefault();
+        dropzone.classList.add('is-dragover');
+      });
+
+      dropzone.addEventListener('dragleave', function () {
+        dropzone.classList.remove('is-dragover');
+      });
+
+      dropzone.addEventListener('drop', function (ev) {
+        ev.preventDefault();
+        dropzone.classList.remove('is-dragover');
+        const files = ev.dataTransfer && ev.dataTransfer.files;
+        if (files && files.length > 0) {
+          loadFile(files[0]);
+        }
+      });
+
+      fileInput.addEventListener('change', function () {
+        if (fileInput.files && fileInput.files.length > 0) {
+          loadFile(fileInput.files[0]);
+        }
+      });
+
+      sourceInput.addEventListener('input', function () {
+        currentSourceLabel = '직접 붙여넣기';
+        fileBadge.classList.remove('is-visible');
+        updateSourceStats();
+      });
+
+      btnToggleSource.addEventListener('click', function () {
+        const collapsed = sourceInput.classList.toggle('is-collapsed');
+        btnToggleSource.textContent = collapsed ? '소스 펼치기' : '소스 접기';
+        btnToggleSource.setAttribute('aria-expanded', String(!collapsed));
+      });
+
+      btnRunAudit.addEventListener('click', runAudit);
+      btnReset.addEventListener('click', resetAll);
+
+      btnSamplePass.addEventListener('click', function () {
+        sourceInput.value = buildPassSample();
+        currentSourceLabel = '내장 샘플 · 통과 케이스 (03_slides_deck.html)';
+        fileBadge.textContent = currentSourceLabel;
+        fileBadge.classList.add('is-visible');
+        updateSourceStats();
+        runAudit();
+      });
+
+      btnSampleFail.addEventListener('click', function () {
+        sourceInput.value = buildFailSample();
+        currentSourceLabel = '내장 샘플 · 오류 케이스 (03_slides_deck.html)';
+        fileBadge.textContent = currentSourceLabel;
+        fileBadge.classList.add('is-visible');
+        updateSourceStats();
+        runAudit();
+      });
+
+      btnPrint.addEventListener('click', function () {
+        window.print();
+      });
+
+      updateSourceStats();
+    })();
+  </script>
+</body>
+</html>

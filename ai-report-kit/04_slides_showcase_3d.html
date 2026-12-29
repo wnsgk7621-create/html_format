@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EUV 포토레지스트 3D 인터랙티브 쇼케이스</title>
+  <meta name="description" content="100% 오프라인 360° 인터랙티브 3D 뷰어와 3단계 공정 카드가 연동되는 EUV 포토레지스트 소재 16:9 다크 갤러리 프레젠테이션입니다.">
+  <style>
+    /* Hallmark · v2.0.0 · theme: custom · idea: "Dark museum-gallery 16:9 interactive 3D showcase for 13.5nm EUV photoresist materials" · vibe: "architectural, exact, gallery-lit, tactile" · paper: dark · display: grotesk-clean · accent: steel-blue · hero: 16x9-3d-exhibition-stage · signature: procedural-3d-orbit-stage-with-3-step-schematic-cards */
+    /* critique: Self-contained offline 16:9 exhibition deck with 4 procedural 3D EUV photoresist models (PAG-Bound Polymer, MOR Sn-Oxo Cluster, 13.5nm Pattern Fin, RLS 3D Space), smooth 360-degree drag orbit, zoom, explode/wireframe controls, and 3-step interactive camera transitions. */
+    /* waive: 44b,58 (16:9 presentation viewport, not a scrollable landing page) */
+
+    :root,
+    :root[data-theme="dark"] {
+      --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+      --stage-outer: #050608;
+      --slide-bg: #0B0D10;
+      --surface-panel: #111419;
+      --surface-card: #14181F;
+      --surface-card-hover: #1A1F28;
+      --surface-card-active: #182232;
+      --ink-primary: #F4F4F5;
+      --ink-secondary: #A1A1AA;
+      --ink-muted: #71717A;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #60A5FA;
+      --accent-warm: #D4B483;
+      --accent-dim: rgba(96, 165, 250, 0.16);
+      --spotlight: radial-gradient(ellipse 68% 58% at 72% 18%, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(11, 13, 16, 0) 78%);
+      --niche-bg: radial-gradient(ellipse 85% 78% at 50% 24%, #1B2028 0%, #101318 58%, #090B0E 100%);
+      --plinth-top: #1E232C;
+      --plinth-side: #0D1015;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --transition-fast: 150ms ease;
+      --transition-med: 240ms ease;
+    }
+
+    :root[data-theme="light"] {
+      --stage-outer: #E5E7EB;
+      --slide-bg: #F6F5F2;
+      --surface-panel: #FFFFFF;
+      --surface-card: #FFFFFF;
+      --surface-card-hover: #F2F1ED;
+      --surface-card-active: #EEF3F9;
+      --ink-primary: #18181B;
+      --ink-secondary: #52525B;
+      --ink-muted: #71717A;
+      --border-subtle: rgba(24, 24, 27, 0.09);
+      --border-strong: rgba(24, 24, 27, 0.18);
+      --accent: #1E3A5F;
+      --accent-warm: #9A6B2F;
+      --accent-dim: rgba(30, 58, 95, 0.10);
+      --spotlight: radial-gradient(ellipse 68% 58% at 72% 18%, rgba(255, 255, 255, 0.9) 0%, rgba(246, 245, 242, 0) 75%);
+      --niche-bg: radial-gradient(ellipse 85% 78% at 50% 24%, #FFFFFF 0%, #ECEAE4 62%, #E2DFD7 100%);
+      --plinth-top: #DDD9CF;
+      --plinth-side: #C7C2B6;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--stage-outer);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .deck-viewport {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-5) var(--space-6);
+      gap: var(--space-4);
+    }
+
+    .stage-frame {
+      width: min(100%, 1200px, calc((100vh - 96px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      position: relative;
+      background-color: var(--slide-bg);
+      background-image: var(--spotlight);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: var(--space-6) var(--space-8) var(--space-6);
+    }
+
+    .progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--border-subtle);
+      z-index: 10;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 100%;
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0.25);
+      transition: transform var(--transition-med);
+    }
+
+    /* Top Gallery Bar */
+    .gallery-topbar {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+      z-index: 2;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .topbar-code {
+      font-family: var(--font-mono);
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topbar-sep {
+      width: 1px;
+      height: 12px;
+      background: var(--border-strong);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Asymmetric 40 : 60 Exhibition Layout */
+    .showcase-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
+      gap: var(--space-8);
+      align-items: stretch;
+      padding-top: var(--space-5);
+      position: relative;
+      z-index: 2;
+    }
+
+    .copy-column {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      padding: var(--space-2) 0;
+    }
+
+    .copy-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .slide-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent-warm);
+      letter-spacing: 0.04em;
+    }
+
+    .slide-title {
+      margin: 0;
+      font-size: clamp(26px, 2.9vw, 40px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      white-space: pre-line;
+      text-wrap: balance;
+    }
+
+    .slide-desc {
+      margin: 0;
+      font-size: clamp(13px, 1.1vw, 14.5px);
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 42ch;
+    }
+
+    .spec-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-5);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border-subtle);
+      margin-top: var(--space-1);
+    }
+
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .spec-label {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .spec-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Active Step Narrative + 3 Horizontal Schematic Cards */
+    .steps-zone {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .step-detail {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      padding-left: var(--space-3);
+      border-left: 2px solid var(--accent);
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+    }
+
+    .step-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .step-card {
+      appearance: none;
+      text-align: left;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: var(--space-3) var(--space-3);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .step-card:hover {
+      background: var(--surface-card-hover);
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    .step-card.is-active {
+      background: var(--surface-card-active);
+      border-color: var(--accent);
+      color: var(--ink-primary);
+    }
+
+    .step-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .step-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-card.is-active .step-num {
+      color: var(--accent);
+    }
+
+    .step-icon {
+      width: 24px;
+      height: 24px;
+      display: block;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .step-title {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: inherit;
+    }
+
+    /* Right 60%: Framed 3D Exhibition Niche */
+    .viewport-niche {
+      position: relative;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--niche-bg);
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+      min-height: 0;
+    }
+
+    .viewer-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .viewer-canvas:active {
+      cursor: grabbing;
+    }
+
+    .viewer-badge {
+      position: absolute;
+      top: var(--space-3);
+      left: var(--space-4);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .viewer-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.85;
+    }
+
+    .viewer-toolbar {
+      position: absolute;
+      right: var(--space-3);
+      bottom: var(--space-3);
+      display: flex;
+      gap: 6px;
+      z-index: 3;
+    }
+
+    .tool-btn {
+      appearance: none;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(11, 13, 16, 0.72);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    :root[data-theme="light"] .tool-btn {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .tool-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    .tool-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .tool-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .drag-hint {
+      position: absolute;
+      left: var(--space-4);
+      bottom: var(--space-3);
+      font-size: 11px;
+      color: var(--ink-muted);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Live Process Parameter Dock */
+    .sim-dock {
+      position: absolute;
+      left: var(--space-3);
+      bottom: 34px;
+      z-index: 4;
+      width: 226px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(11, 13, 16, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    :root[data-theme="light"] .sim-dock {
+      background: rgba(255, 255, 255, 0.84);
+    }
+
+    .sim-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sim-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 10.5px;
+      line-height: 1.2;
+    }
+
+    .sim-label {
+      color: var(--ink-secondary);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .sim-readout {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .sim-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      outline: none;
+      cursor: pointer;
+      margin: 2px 0;
+    }
+
+    .sim-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 1.5px solid var(--slide-bg);
+      cursor: pointer;
+      transition: transform var(--transition-fast);
+    }
+
+    .sim-slider::-moz-range-thumb {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 1.5px solid var(--slide-bg);
+      cursor: pointer;
+    }
+
+    .sim-slider:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* 3D Tracking Hotspot Overlay & Technical Popover */
+    .hotspot-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    .hotspot-layer.is-hidden {
+      display: none;
+    }
+
+    .hotspot-pin {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: auto;
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px 3px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(11, 13, 16, 0.78);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      will-change: transform, opacity;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    :root[data-theme="light"] .hotspot-pin {
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .hotspot-pin:hover,
+    .hotspot-pin.is-active {
+      border-color: var(--accent);
+      background: var(--surface-card-active);
+      color: var(--ink-primary);
+      z-index: 2;
+    }
+
+    .hotspot-pin:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .hotspot-pin-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-warm);
+      flex: 0 0 auto;
+    }
+
+    .hotspot-pin.is-active .hotspot-pin-dot {
+      background: var(--accent);
+    }
+
+    .hotspot-card {
+      position: absolute;
+      top: var(--space-3);
+      right: var(--space-3);
+      z-index: 5;
+      width: min(248px, calc(100% - 24px));
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: rgba(14, 17, 23, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hotspot-card[hidden] {
+      display: none;
+    }
+
+    :root[data-theme="light"] .hotspot-card {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .hotspot-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hotspot-card-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hotspot-card-close {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hotspot-card-close:hover {
+      border-color: var(--border-subtle);
+      color: var(--ink-primary);
+    }
+
+    .hotspot-card-desc {
+      margin: 0;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    /* Bottom Deck Navigation Bar */
+    .deck-controls {
+      width: min(100%, 1200px, calc((100vh - 96px) * 16 / 9));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .nav-btn {
+      appearance: none;
+      height: 32px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-panel);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--surface-card-hover);
+      border-color: var(--ink-muted);
+    }
+
+    .nav-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nav-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .nav-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .progress-bar,
+      .step-card,
+      .tool-btn,
+      .nav-btn,
+      .hotspot-pin,
+      .sim-slider::-webkit-slider-thumb {
+        transition: none;
+      }
+    }
+
+    @page {
+      size: 16in 9in;
+      margin: 0;
+    }
+
+    @media print {
+      .deck-controls,
+      .viewer-toolbar,
+      .drag-hint,
+      .sim-dock,
+      .hotspot-layer,
+      .hotspot-card,
+      .progress-track {
+        display: none !important;
+      }
+
+      .deck-viewport {
+        padding: 0;
+        min-height: 0;
+      }
+
+      .stage-frame {
+        width: 16in;
+        height: 9in;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <main class="stage-frame" id="stage-frame" aria-live="polite">
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <header class="gallery-topbar">
+        <div class="topbar-left">
+          <span class="topbar-code" id="topbar-series">EUV PHOTORESIST ARCHIVE</span>
+          <span class="topbar-sep" aria-hidden="true"></span>
+          <span id="topbar-sub">13.5nm 극자외선 감광재 3D 소재 아카이브</span>
+        </div>
+        <div class="topbar-right">
+          <span id="topbar-index">01 / 04</span>
+        </div>
+      </header>
+
+      <section class="showcase-grid">
+        <div class="copy-column">
+          <div class="copy-head">
+            <span class="slide-kicker" id="slide-kicker">01 · ORGANIC CAR ARCHITECTURE</span>
+            <h1 class="slide-title" id="slide-title">PAG-Bound&#10;Polymer</h1>
+            <p class="slide-desc" id="slide-desc"></p>
+            <div class="spec-strip" id="spec-strip"></div>
+          </div>
+
+          <div class="steps-zone">
+            <div class="step-detail" id="step-detail"></div>
+            <div class="step-cards" id="step-cards" role="tablist" aria-label="소재 공정 단계 선택"></div>
+          </div>
+        </div>
+
+        <div class="viewport-niche" id="viewport-niche">
+          <canvas class="viewer-canvas" id="viewer-canvas" aria-label="360도 회전 가능한 EUV 포토레지스트 3D 모델 뷰어"></canvas>
+          <div class="viewer-badge">
+            <span class="viewer-dot" aria-hidden="true"></span>
+            <span id="viewer-model-label">MODEL // PAG-BOUND POLYMER</span>
+          </div>
+          <div class="hotspot-layer" id="hotspot-layer" aria-label="3D 모델 주석 핀"></div>
+          <aside class="hotspot-card" id="hotspot-card" hidden aria-live="polite">
+            <div class="hotspot-card-head">
+              <span class="hotspot-card-title"><span class="hotspot-pin-dot" aria-hidden="true"></span><span id="hotspot-card-title"></span></span>
+              <button type="button" class="hotspot-card-close" id="hotspot-card-close" aria-label="주석 닫기">×</button>
+            </div>
+            <p class="hotspot-card-desc" id="hotspot-card-desc"></p>
+          </aside>
+          <div class="sim-dock" id="sim-dock" aria-label="실시간 EUV 공정 파라미터">
+            <label class="sim-row" for="sim-dose">
+              <span class="sim-meta">
+                <span class="sim-label">Dose</span>
+                <span class="sim-readout" id="sim-dose-val">32 mJ</span>
+              </span>
+              <input type="range" class="sim-slider" id="sim-dose" min="15" max="60" step="1" value="32">
+            </label>
+            <label class="sim-row" for="sim-param2">
+              <span class="sim-meta">
+                <span class="sim-label" id="sim-param2-label">단면 슬라이스 (Z)</span>
+                <span class="sim-readout" id="sim-param2-val">0%</span>
+              </span>
+              <input type="range" class="sim-slider" id="sim-param2" min="0" max="85" step="1" value="0">
+            </label>
+          </div>
+          <div class="drag-hint">드래그 360° 회전 · 스크롤 확대/축소</div>
+          <div class="viewer-toolbar">
+            <button type="button" class="tool-btn" id="btn-hotspots" aria-pressed="true">주석(H)</button>
+            <button type="button" class="tool-btn" id="btn-autorotate" aria-pressed="true">회전</button>
+            <button type="button" class="tool-btn" id="btn-explode" aria-pressed="false">분해</button>
+            <button type="button" class="tool-btn" id="btn-wire" aria-pressed="false">선화</button>
+            <button type="button" class="tool-btn" id="btn-reset">초기화</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="deck-controls" aria-label="쇼케이스 슬라이드 탐색">
+      <div class="nav-group">
+        <button type="button" class="nav-btn" id="btn-prev">이전</button>
+        <span class="slide-counter" id="slide-counter">01 / 04</span>
+        <button type="button" class="nav-btn" id="btn-next">다음</button>
+      </div>
+      <span class="nav-hint">←/→ 슬라이드 이동 · 1~3 공정 단계 · H 주석 · T 라이트/다크 · R 시점 초기화</span>
+      <div class="nav-group">
+        <button type="button" class="nav-btn" id="btn-theme" aria-pressed="false">라이트 (T)</button>
+        <button type="button" class="nav-btn" id="btn-print">PDF 인쇄</button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    /* === AI EDITABLE ZONE START === */
+    const SHOWCASE_CONFIG = {
+      series: "EUV PHOTORESIST // 13.5nm",
+      subtitle: "극자외선 리소그래피 차세대 감광재 3D 인터랙티브 브리핑",
+      theme: "dark" // "dark" (갤러리 기본) | "light"
+    };
+
+    const SHOWCASE_SLIDES = [
+      {
+        model: "euv-exposure-mech",
+        modelLabel: "MODEL 01 // SPIN-COAT TO 13.5nm EXPOSURE MECHANISM",
+        kicker: "01 · EUV LITHOGRAPHY MECHANISM",
+        title: "코팅 · 노광 · 현상\n작용 메커니즘",
+        desc: "웨이퍼 위 25nm 초박막 레지스트를 스핀 코팅한 뒤 13.5nm EUV 노광 시 2차 전자 연쇄와 광산 반응으로 패턴이 형성되는 전 과정을 3D 단면으로 보여줍니다.",
+        specs: [
+          { label: "박막 두께", value: "20~30 nm" },
+          { label: "노광 파장", value: "13.5 nm EUV" },
+          { label: "핵심 반응", value: "e⁻ → H⁺ → 현상" }
+        ],
+        steps: [
+          {
+            title: "스핀 코팅 박막",
+            icon: "pillars",
+            detail: "Si 웨이퍼·하부막(SiARC/SOC) 위에 고분자·PAG·Quencher가 분산된 25nm 초박막 레지스트를 균일 코팅합니다.",
+            cam: { yaw: -0.52, pitch: 0.34, zoom: 1.04 }
+          },
+          {
+            title: "13.5nm 노광 · e⁻",
+            icon: "photon",
+            detail: "마스크 개구부를 통과한 13.5nm 광자가 박막 내 2차 전자(e⁻)를 연쇄 생성해 노광 구역의 PAG를 활성화합니다.",
+            cam: { yaw: 0.22, pitch: 0.24, zoom: 1.15 }
+          },
+          {
+            title: "PEB · 현상 개방",
+            icon: "cleave",
+            detail: "열처리(PEB)로 탈보호된 노광 구역이 현상액에 용해되며 하부막까지 수직 초미세 트렌치가 개방됩니다.",
+            cam: { yaw: 0.68, pitch: 0.38, zoom: 1.12 }
+          }
+        ]
+      },
+      {
+        model: "euv-pag-compare",
+        modelLabel: "MODEL 02 // BLENDED CAR vs PAG-BOUND POLYMER",
+        kicker: "02 · SIDE-BY-SIDE 3D COMPARISON",
+        title: "일반 Polymer vs\nPAG-Bound 비교",
+        desc: "자유 부유형 PAG를 혼합한 일반 Polymer(좌)와 주쇄에 PAG를 공유결합한 PAG-Bound Polymer(우)를 동일 시점에서 360° 회전 비교합니다.",
+        specs: [
+          { label: "PAG 편석", value: "발생 vs 억제" },
+          { label: "산 확산 반경", value: "~7nm vs <3nm" },
+          { label: "경계 거칠기", value: "LWR -18%↓" }
+        ],
+        steps: [
+          {
+            title: "코팅 PAG 분포",
+            icon: "chain",
+            detail: "좌측 일반 Polymer는 자유 PAG가 국부 응집·편석되지만, 우측 PAG-Bound는 주쇄를 따라 일정 간격으로 균일 고정됩니다.",
+            cam: { yaw: -0.22, pitch: 0.28, zoom: 1.04 }
+          },
+          {
+            title: "PEB 산 확산 비교",
+            icon: "photon",
+            detail: "좌측 자유 H⁺는 패턴 경계 밖까지 넓게 확산(Blur)되나, 우측 결합형 H⁺는 주쇄 인접 3nm 이내로 국소 제한됩니다.",
+            cam: { yaw: 0.14, pitch: 0.22, zoom: 1.14 }
+          },
+          {
+            title: "현상 경계 · LWR",
+            icon: "wave",
+            detail: "산 확산 차이로 좌측은 거친 경계와 브리지 위험이 커지는 반면, 우측은 날카롭고 균일한 초미세 경계를 형성합니다.",
+            cam: { yaw: 0.48, pitch: 0.36, zoom: 1.12 }
+          }
+        ]
+      },
+      {
+        model: "euv-pag-polymer",
+        modelLabel: "MODEL 03 // PAG-BOUND POLYMER CHAIN",
+        kicker: "03 · ORGANIC CAR ARCHITECTURE",
+        title: "PAG-Bound\nPolymer",
+        desc: "광산발생제(PAG)를 고분자 주쇄에 공유결합으로 고정해 노광 후 산 확산 블러와 스토캐스틱 불균일을 구조적으로 억제합니다.",
+        specs: [
+          { label: "확산 반경", value: "< 3.0 nm" },
+          { label: "타깃 노드", value: "High-NA CAR" },
+          { label: "핵심 개선", value: "LWR -18%" }
+        ],
+        steps: [
+          {
+            title: "주쇄 공유결합",
+            icon: "chain",
+            detail: "PAG 작용기를 고분자 주쇄에 직접 고정해 박막 내 PAG 편석·응집을 차단합니다.",
+            cam: { yaw: -0.45, pitch: 0.28, zoom: 1.05 }
+          },
+          {
+            title: "국소 산 발생",
+            icon: "photon",
+            detail: "13.5nm EUV 노광 시 생성된 광산(H⁺)의 이동 반경을 주쇄 인접 영역으로 제한합니다.",
+            cam: { yaw: 0.35, pitch: 0.18, zoom: 1.2 }
+          },
+          {
+            title: "균일 탈보호",
+            icon: "cleave",
+            detail: "인접 보호기만 정밀하게 탈보호되어 현상 경계의 선폭 거칠기(LWR)를 낮춥니다.",
+            cam: { yaw: 0.95, pitch: 0.36, zoom: 1.12 }
+          }
+        ]
+      },
+      {
+        model: "euv-mor-cluster",
+        modelLabel: "MODEL 04 // MOR Sn-OXO NANOCLUSTER",
+        kicker: "04 · INORGANIC METAL OXIDE RESIST",
+        title: "MOR Sn-Oxo\n나노클러스터",
+        desc: "주석-산소(Sn-Oxo) 다면체 코어와 유기 리간드로 구성된 2nm급 무기 나노입자로, 높은 13.5nm 광자 흡수율과 에치 내성을 확보합니다.",
+        specs: [
+          { label: "입자 크기", value: "~2.0 nm" },
+          { label: "EUV 흡수율", value: "4.5x vs CAR" },
+          { label: "해상도 한계", value: "< 10 nm HP" }
+        ],
+        steps: [
+          {
+            title: "13.5nm 흡수",
+            icon: "photon",
+            detail: "고원자번호 주석(Sn) 코어가 13.5nm 극자외선 광자를 고효율로 포착해 2차 전자를 생성합니다.",
+            cam: { yaw: 0.5, pitch: 0.32, zoom: 1.08 }
+          },
+          {
+            title: "리간드 절단",
+            icon: "cleave",
+            detail: "노광 에너지를 받은 외곽 유기 리간드가 절단·이탈하며 반응성 라디칼 코어가 노출됩니다.",
+            cam: { yaw: -0.65, pitch: 0.22, zoom: 1.18 }
+          },
+          {
+            title: "Sn-O-Sn 가교",
+            icon: "lattice",
+            detail: "인접 클러스터 간 Sn-O-Sn 축합 가교가 진행되어 고밀도 무기 패턴으로 응축됩니다.",
+            cam: { yaw: 1.15, pitch: 0.42, zoom: 1.1 }
+          }
+        ]
+      },
+      {
+        model: "euv-pattern-fin",
+        modelLabel: "MODEL 05 // 13.5nm LINE-SPACE PROFILE",
+        kicker: "05 · PROCESS DEFECT & COLLAPSE",
+        title: "초미세 Fin 패턴\n붕괴 제어",
+        desc: "고종횡비(High Aspect Ratio) 초미세 라인 패턴에서 발생하는 샷 노이즈 거칠기와 린스 단계 모세관 붕괴를 360° 단면으로 검증합니다.",
+        specs: [
+          { label: "패턴 피치", value: "24 nm P" },
+          { label: "종횡비 (AR)", value: "3.2 : 1" },
+          { label: "붕괴 마진", value: "+35% 개선" }
+        ],
+        steps: [
+          {
+            title: "샷 노이즈 LWR",
+            icon: "wave",
+            detail: "저도즈 노광 구간에서 광자 통계 편차로 인해 핀 측벽에 미세한 선폭 거칠기(LWR)가 나타납니다.",
+            cam: { yaw: -0.58, pitch: 0.34, zoom: 1.05 }
+          },
+          {
+            title: "모세관 붕괴",
+            icon: "collapse",
+            detail: "현상 후 린스 건조 시 인접 핀 사이의 모세관 응력이 레지스트 강성을 초과하면 패턴이 기울어집니다.",
+            cam: { yaw: 0.25, pitch: 0.22, zoom: 1.24 }
+          },
+          {
+            title: "고강성 복원",
+            icon: "pillars",
+            detail: "고강성 박막 및 초박막화 설계를 적용해 수직 프로파일과 CD 균일도를 안정적으로 복원합니다.",
+            cam: { yaw: 0.72, pitch: 0.38, zoom: 1.08 }
+          }
+        ]
+      },
+      {
+        model: "euv-rls-space",
+        modelLabel: "MODEL 06 // RLS 3D TRADE-OFF SPACE",
+        kicker: "06 · STRATEGIC MATERIAL POSITIONING",
+        title: "EUV RLS\n3D 스펙 공간",
+        desc: "해상도(Resolution)·거칠기(LER)·감도(Sensitivity) 3대 트레이드오프 공간에서 기존 CAR·MOR 및 차세대 High-NA 목표 윈도우를 비교합니다.",
+        specs: [
+          { label: "평가 축", value: "R · L · S" },
+          { label: "타깃 장비", value: "0.55 High-NA" },
+          { label: "감도 목표", value: "< 35 mJ/cm²" }
+        ],
+        steps: [
+          {
+            title: "기존 CAR 영역",
+            icon: "cube",
+            detail: "우수한 감도를 확보하지만 산 확산 블러로 인해 12nm 이하 고해상도·저LER 동시 달성에 제약이 있습니다.",
+            cam: { yaw: -0.78, pitch: 0.36, zoom: 1.02 }
+          },
+          {
+            title: "차세대 MOR 영역",
+            icon: "lattice",
+            detail: "무기 코어 기반의 초고해상도와 낮은 LER을 달성하며 High-NA 박막 공정으로 빠르게 이동 중입니다.",
+            cam: { yaw: 0.52, pitch: 0.3, zoom: 1.14 }
+          },
+          {
+            title: "High-NA 타깃",
+            icon: "target",
+            detail: "PAG-Bound 고도화 및 하이브리드 MOR을 통해 고감도·저결함 목표 윈도우 진입을 추진합니다.",
+            cam: { yaw: 0.12, pitch: 0.46, zoom: 1.18 }
+          }
+        ]
+      }
+    ];
+    /* === AI EDITABLE ZONE END === */
+
+    (function initShowcase3D() {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const progressBar = document.getElementById("progress-bar");
+      const topbarSeries = document.getElementById("topbar-series");
+      const topbarSub = document.getElementById("topbar-sub");
+      const topbarIndex = document.getElementById("topbar-index");
+      const slideKicker = document.getElementById("slide-kicker");
+      const slideTitle = document.getElementById("slide-title");
+      const slideDesc = document.getElementById("slide-desc");
+      const specStrip = document.getElementById("spec-strip");
+      const stepDetail = document.getElementById("step-detail");
+      const stepCardsEl = document.getElementById("step-cards");
+      const viewerModelLabel = document.getElementById("viewer-model-label");
+      const slideCounter = document.getElementById("slide-counter");
+
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnTheme = document.getElementById("btn-theme");
+      const btnPrint = document.getElementById("btn-print");
+      const btnAuto = document.getElementById("btn-autorotate");
+      const btnExplode = document.getElementById("btn-explode");
+      const btnWire = document.getElementById("btn-wire");
+      const btnReset = document.getElementById("btn-reset");
+      const btnHotspots = document.getElementById("btn-hotspots");
+
+      const hotspotLayer = document.getElementById("hotspot-layer");
+      const hotspotCard = document.getElementById("hotspot-card");
+      const hotspotCardTitle = document.getElementById("hotspot-card-title");
+      const hotspotCardDesc = document.getElementById("hotspot-card-desc");
+      const hotspotCardClose = document.getElementById("hotspot-card-close");
+
+      const simDoseEl = document.getElementById("sim-dose");
+      const simDoseValEl = document.getElementById("sim-dose-val");
+      const simParam2El = document.getElementById("sim-param2");
+      const simParam2LabelEl = document.getElementById("sim-param2-label");
+      const simParam2ValEl = document.getElementById("sim-param2-val");
+
+      const canvas = document.getElementById("viewer-canvas");
+      const niche = document.getElementById("viewport-niche");
+      const ctx = canvas.getContext("2d");
+
+      const slides = Array.isArray(SHOWCASE_SLIDES) && SHOWCASE_SLIDES.length ? SHOWCASE_SLIDES : [];
+      const pad2 = (n) => String(n).padStart(2, "0");
+
+      if (SHOWCASE_CONFIG.series) topbarSeries.textContent = SHOWCASE_CONFIG.series;
+      if (SHOWCASE_CONFIG.subtitle) topbarSub.textContent = SHOWCASE_CONFIG.subtitle;
+
+      let theme = SHOWCASE_CONFIG.theme === "light" ? "light" : "dark";
+      function applyTheme(next) {
+        theme = next === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+        btnTheme.textContent = theme === "dark" ? "라이트 (T)" : "다크 (T)";
+        btnTheme.setAttribute("aria-pressed", String(theme === "light"));
+        renderFrame(performance.now());
+      }
+
+      // Minimalist 1px Schematic Step Icons
+      const ICON_PATHS = {
+        chain: [
+          ["circle", { cx: 6, cy: 12, r: 2.2 }],
+          ["circle", { cx: 12, cy: 12, r: 2.2 }],
+          ["circle", { cx: 18, cy: 12, r: 2.2 }],
+          ["line", { x1: 8.2, y1: 12, x2: 9.8, y2: 12 }],
+          ["line", { x1: 14.2, y1: 12, x2: 15.8, y2: 12 }],
+          ["line", { x1: 12, y1: 9.8, x2: 12, y2: 5.5 }],
+          ["circle", { cx: 12, cy: 4.5, r: 1.4 }]
+        ],
+        photon: [
+          ["path", { d: "M4 6 Q6.5 3.5 9 6 T14 6" }],
+          ["polyline", { points: "12,4.5 14.5,6 12.2,7.8" }],
+          ["circle", { cx: 16.5, cy: 14.5, r: 4.2 }],
+          ["circle", { cx: 16.5, cy: 14.5, r: 1.4 }]
+        ],
+        cleave: [
+          ["circle", { cx: 12, cy: 12, r: 3.5 }],
+          ["line", { x1: 12, y1: 3, x2: 12, y2: 6.2 }],
+          ["line", { x1: 12, y1: 17.8, x2: 12, y2: 21 }],
+          ["line", { x1: 3, y1: 12, x2: 6.2, y2: 12 }],
+          ["line", { x1: 17.8, y1: 12, x2: 21, y2: 12 }]
+        ],
+        lattice: [
+          ["polygon", { points: "12,4 19,8 19,16 12,20 5,16 5,8" }],
+          ["line", { x1: 12, y1: 4, x2: 12, y2: 20 }],
+          ["line", { x1: 5, y1: 8, x2: 19, y2: 16 }]
+        ],
+        wave: [
+          ["path", { d: "M6 4 C7.5 7 4.5 10 6 13 C7.5 16 4.5 18 6 20" }],
+          ["path", { d: "M12 4 C13.5 7 10.5 10 12 13 C13.5 16 10.5 18 12 20" }],
+          ["path", { d: "M18 4 C19.5 7 16.5 10 18 13 C19.5 16 16.5 18 18 20" }]
+        ],
+        collapse: [
+          ["line", { x1: 4, y1: 19, x2: 20, y2: 19 }],
+          ["line", { x1: 7, y1: 19, x2: 10, y2: 6 }],
+          ["line", { x1: 17, y1: 19, x2: 14, y2: 6 }],
+          ["path", { d: "M9.2 10 Q12 12 14.8 10" }]
+        ],
+        pillars: [
+          ["line", { x1: 4, y1: 19, x2: 20, y2: 19 }],
+          ["rect", { x: 6, y: 6, width: 2.8, height: 13 }],
+          ["rect", { x: 10.6, y: 6, width: 2.8, height: 13 }],
+          ["rect", { x: 15.2, y: 6, width: 2.8, height: 13 }]
+        ],
+        cube: [
+          ["polygon", { points: "12,4 19,8 12,12 5,8" }],
+          ["polyline", { points: "5,8 5,16 12,20 19,16 19,8" }],
+          ["line", { x1: 12, y1: 12, x2: 12, y2: 20 }]
+        ],
+        target: [
+          ["circle", { cx: 12, cy: 12, r: 7.5 }],
+          ["circle", { cx: 12, cy: 12, r: 3.8 }],
+          ["circle", { cx: 12, cy: 12, r: 1.2 }]
+        ]
+      };
+
+      function buildIcon(name) {
+        const svg = document.createElementNS(SVG_NS, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("class", "step-icon");
+        svg.setAttribute("aria-hidden", "true");
+        const defs = ICON_PATHS[name] || ICON_PATHS.cube;
+        defs.forEach(([tag, attrs]) => {
+          const el = document.createElementNS(SVG_NS, tag);
+          Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+          svg.appendChild(el);
+        });
+        return svg;
+      }
+
+      // =======================================================================
+      // 100% Offline Procedural 3D Projection & Gallery Shading Engine
+      // =======================================================================
+      let slideIdx = 0;
+      let stepIdx = 0;
+      let autoRotate = !reducedMotion;
+      let explodeMode = false;
+      let wireMode = false;
+      let showHotspots = true;
+      let activeHotspotId = null;
+      let hotspotPins = [];
+
+      // Live process parameter state
+      let simDose = 32; // 15..60 mJ
+      let simParam2 = 0;
+      const PARAM2_CONFIG = {
+        "euv-exposure-mech": { label: "단면 슬라이스 (Z)", min: 0, max: 85, def: 0, unit: "%" },
+        "euv-pag-compare":   { label: "PEB 온도", min: 80, max: 130, def: 105, unit: " °C" },
+        "euv-pag-polymer":   { label: "PEB 온도", min: 80, max: 130, def: 105, unit: " °C" },
+        "euv-pattern-fin":   { label: "모세관 응력", min: 0, max: 100, def: 60, unit: "%" },
+        "euv-mor-cluster":   { label: "가교 / 강성", min: 0, max: 100, def: 50, unit: "%" },
+        "euv-rls-space":     { label: "가교 / 강성", min: 0, max: 100, def: 50, unit: "%" }
+      };
+
+      const MODEL_HOTSPOTS = {
+        "euv-exposure-mech": [
+          { id: "em-slit", label: "13.5nm 슬릿 빔", pos: [0, -56, 0], desc: "마스크 개구부를 통과한 13.5nm 극자외선 광자 다발이 25nm 초박막 레지스트 내부로 입사해 광이온화를 유도합니다." },
+          { id: "em-e2", label: "2차 전자 연쇄 구역", pos: [0, 22, 18], desc: "흡수된 92eV EUV 광자가 다수의 2차 전자(e⁻)를 방출해 노광 영역 내 PAG를 연쇄 활성화합니다." },
+          { id: "em-siarc", label: "SiARC 하부막 계면", pos: [54, 62, 34], desc: "레지스트와 실리콘 웨이퍼 사이의 반사방지·접착 하부막(SiARC/SOC)으로 초미세 패턴 붕괴를 억제합니다." }
+        ],
+        "euv-pag-compare": [
+          { id: "pc-free", label: "자유 PAG 편석·블러", pos: [-82, -24, 22], desc: "물리 혼합형 일반 CAR에서는 자유 PAG가 국부 응집되며 PEB 시 H⁺ 산이 패턴 경계 밖으로 넓게 확산합니다." },
+          { id: "pc-linker", label: "공유결합 PAG 링커", pos: [84, -12, 14], desc: "고분자 주쇄에 공유결합으로 고정된 PAG는 박막 전체에 균일 분포하며 편석을 구조적으로 차단합니다." },
+          { id: "pc-lwr", label: "저LWR 수직 경계", pos: [64, 34, 26], desc: "3nm 이하로 제한된 국소 산 확산 덕분에 현상 후 브리지 결함이 적고 날카로운 수직 측벽이 유지됩니다." }
+        ],
+        "euv-pag-polymer": [
+          { id: "pp-backbone", label: "고분자 주쇄 (Backbone)", pos: [-44, -16, 28], desc: "화학증폭형 레지스트의 기계적 골격을 이루며 에치 내성과 유리전이온도(Tg)를 결정합니다." },
+          { id: "pp-pag", label: "공유결합 PAG 작용기", pos: [12, 18, 42], desc: "주쇄에 직접 테더링된 광산발생제로 노광 직후 생성된 광산의 장거리 이동을 억제합니다." },
+          { id: "pp-limit", label: "국소 H⁺ 확산 한계", pos: [62, -28, -16], desc: "PEB 열처리 중 탈보호 반응 반경을 3nm 이내로 제한해 인접 보호기만 선택적으로 절단합니다." }
+        ],
+        "euv-mor-cluster": [
+          { id: "mc-core", label: "Sn₁₂-Oxo 고흡수 코어", pos: [0, -8, 12], desc: "고원자번호 주석(Sn) 12개로 이루어진 약 2nm 무기 다면체 코어가 13.5nm EUV 광자를 CAR 대비 4.5배 흡수합니다." },
+          { id: "mc-ligand", label: "유기 리간드 암", pos: [68, -28, 36], desc: "코어 외곽을 감싸는 유기 리간드가 노광 에너지에 의해 절단·이탈하며 용해도 전환을 일으킵니다." },
+          { id: "mc-bridge", label: "Sn-O-Sn 가교 결합", pos: [-58, 34, 34], desc: "리간드가 이탈한 인접 코어 간 무기 축합 가교가 형성되어 초고해상도·고에치내성 패턴으로 응축됩니다." }
+        ],
+        "euv-pattern-fin": [
+          { id: "pf-lwr", label: "LWR 측벽 거칠기", pos: [-68, 14, 32], desc: "저도즈 EUV 노광 시 광자 샷 노이즈 통계 편차로 인해 핀 측벽에 미세한 선폭 거칠기(LWR)가 발생합니다." },
+          { id: "pf-meniscus", label: "모세관 메니스커스", pos: [-16, 18, 22], desc: "현상 후 린스액 건조 과정에서 인접 고종횡비 핀 사이에 강한 모세관 인력이 작용해 패턴 붕괴를 유발합니다." },
+          { id: "pf-profile", label: "고강성 수직 프로파일", pos: [68, 22, -18], desc: "초박막화 및 고탄성률 레지스트 설계로 종횡비 3.2:1에서도 기울어짐 없는 수직 프로파일을 유지합니다." }
+        ],
+        "euv-rls-space": [
+          { id: "rls-car", label: "CAR 확산 한계", pos: [-38, 16, 34], desc: "기존 유기 CAR은 감도가 우수하지만 산 확산 블러로 인해 12nm 이하 고해상도·저LER 동시 달성에 제약이 큽니다." },
+          { id: "rls-mor", label: "MOR 고해상도 영역", pos: [26, -18, -16], desc: "무기 Sn-Oxo 나노클러스터 기반 MOR은 초고해상도와 낮은 LER을 구현하며 High-NA 박막 공정을 선도합니다." },
+          { id: "rls-highna", label: "High-NA 0.55 타깃", pos: [46, -48, -44], desc: "0.55 NA 차세대 EUV 노광기에서 35 mJ/cm² 이하 감도와 서브-10nm 해상도를 동시에 달성하는 목표 윈도우입니다." }
+        ]
+      };
+
+      function closeHotspotCard() {
+        activeHotspotId = null;
+        hotspotCard.hidden = true;
+        hotspotPins.forEach((p) => p.el.classList.remove("is-active"));
+      }
+
+      function openHotspotCard(hs) {
+        activeHotspotId = hs.id;
+        hotspotCardTitle.textContent = hs.label;
+        hotspotCardDesc.textContent = hs.desc;
+        hotspotCard.hidden = false;
+        hotspotPins.forEach((p) => p.el.classList.toggle("is-active", p.data.id === hs.id));
+      }
+
+      function rebuildHotspots(model) {
+        closeHotspotCard();
+        hotspotLayer.textContent = "";
+        hotspotPins = [];
+        const items = MODEL_HOTSPOTS[model] || [];
+        items.forEach((hs) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hotspot-pin";
+          btn.setAttribute("aria-label", `${hs.label} 상세 보기`);
+          const dot = document.createElement("span");
+          dot.className = "hotspot-pin-dot";
+          dot.setAttribute("aria-hidden", "true");
+          const lbl = document.createElement("span");
+          lbl.textContent = hs.label;
+          btn.appendChild(dot);
+          btn.appendChild(lbl);
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (activeHotspotId === hs.id) closeHotspotCard();
+            else openHotspotCard(hs);
+          });
+          hotspotLayer.appendChild(btn);
+          hotspotPins.push({ data: hs, el: btn });
+        });
+      }
+
+      function updateHotspotPositions(cy, sy, cp, sp, scale) {
+        hotspotLayer.classList.toggle("is-hidden", !showHotspots);
+        if (!showHotspots || !hotspotPins.length) return;
+        for (let i = 0; i < hotspotPins.length; i++) {
+          const item = hotspotPins[i];
+          const [hx, hy, hz] = item.data.pos;
+          const r = rotPt(hx, hy, hz, cy, sy, cp, sp);
+          const p = project(r[0], r[1], r[2], scale);
+          const isBack = r[2] > 35;
+          const isActive = activeHotspotId === item.data.id;
+          item.el.style.transform = `translate3d(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px, 0) translate(-50%, -50%)`;
+          item.el.style.opacity = isActive ? "1" : (isBack ? "0.34" : "0.94");
+        }
+      }
+
+      function syncParam2ForModel(model) {
+        const cfg = PARAM2_CONFIG[model] || PARAM2_CONFIG["euv-exposure-mech"];
+        simParam2 = cfg.def;
+        simParam2El.min = String(cfg.min);
+        simParam2El.max = String(cfg.max);
+        simParam2El.value = String(cfg.def);
+        simParam2LabelEl.textContent = cfg.label;
+        simParam2ValEl.textContent = `${cfg.def}${cfg.unit}`;
+      }
+
+      const cam = {
+        yaw: -0.45,
+        pitch: 0.28,
+        zoom: 1.05,
+        tYaw: -0.45,
+        tPitch: 0.28,
+        tZoom: 1.05,
+        explode: 0,
+        stepBlend: 0
+      };
+
+      let W = 600, H = 420, DPR = 1;
+      function resizeCanvas() {
+        const r = niche.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) return;
+        W = r.width;
+        H = r.height;
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+      }
+
+      // Pointer drag orbit + wheel zoom
+      let dragging = false;
+      let lastX = 0, lastY = 0;
+      canvas.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        cam.tYaw += dx * 0.0085;
+        cam.tPitch = Math.max(-0.65, Math.min(0.95, cam.tPitch + dy * 0.0075));
+      });
+      const endDrag = () => { dragging = false; };
+      canvas.addEventListener("pointerup", endDrag);
+      canvas.addEventListener("pointercancel", endDrag);
+      canvas.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        cam.tZoom = Math.max(0.68, Math.min(1.85, cam.tZoom - e.deltaY * 0.0009));
+      }, { passive: false });
+
+      // 3D Vector Math
+      function rotPt(x, y, z, cy, sy, cp, sp) {
+        const x1 = x * cy - z * sy;
+        const z1 = x * sy + z * cy;
+        const y2 = y * cp - z1 * sp;
+        const z2 = y * sp + z1 * cp;
+        return [x1, y2, z2];
+      }
+
+      function project(x, y, z, scale) {
+        const fov = 560;
+        const dist = 420;
+        const k = (fov / (dist + z)) * scale;
+        return [W * 0.5 + x * k, H * 0.51 + y * k, k, z];
+      }
+
+      function shadeColor(hex, intensity) {
+        const c = parseInt(hex.slice(1), 16);
+        const r = Math.min(255, Math.max(0, Math.round(((c >> 16) & 255) * intensity)));
+        const g = Math.min(255, Math.max(0, Math.round(((c >> 8) & 255) * intensity)));
+        const b = Math.min(255, Math.max(0, Math.round((c & 255) * intensity)));
+        return `rgb(${r},${g},${b})`;
+      }
+
+      // Draw shaded sphere with gallery top-left specular highlight
+      function drawSphere(sx, sy, r, baseHex, alpha = 1, metallic = false) {
+        if (r < 0.8) return;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        if (wireMode) {
+          ctx.beginPath();
+          ctx.arc(sx, sy, r, 0, Math.PI * 2);
+          ctx.strokeStyle = baseHex;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.restore();
+          return;
+        }
+        const grad = ctx.createRadialGradient(
+          sx - r * 0.34, sy - r * 0.36, r * 0.08,
+          sx, sy, r
+        );
+        if (metallic) {
+          grad.addColorStop(0, "#FFFFFF");
+          grad.addColorStop(0.28, shadeColor(baseHex, 1.25));
+          grad.addColorStop(0.72, shadeColor(baseHex, 0.72));
+          grad.addColorStop(1, shadeColor(baseHex, 0.32));
+        } else {
+          grad.addColorStop(0, shadeColor(baseHex, 1.38));
+          grad.addColorStop(0.55, baseHex);
+          grad.addColorStop(1, shadeColor(baseHex, 0.42));
+        }
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Draw subtle museum plinth shadow under object
+      function drawPlinth(cy, sy, cp, sp, scale) {
+        const isDark = theme === "dark";
+        const yFloor = 104;
+        const hw = 108, hd = 108, th = 16;
+        const topPts = [
+          [-hw, yFloor, -hd], [hw, yFloor, -hd], [hw, yFloor, hd], [-hw, yFloor, hd]
+        ].map(([x, y, z]) => {
+          const [rx, ry, rz] = rotPt(x, y, z, cy, sy, cp, sp);
+          return project(rx, ry, rz, scale);
+        });
+        const botPts = [
+          [-hw, yFloor + th, -hd], [hw, yFloor + th, -hd], [hw, yFloor + th, hd], [-hw, yFloor + th, hd]
+        ].map(([x, y, z]) => {
+          const [rx, ry, rz] = rotPt(x, y, z, cy, sy, cp, sp);
+          return project(rx, ry, rz, scale);
+        });
+
+        // Soft cast shadow under plinth
+        const [cx, cy0, ck] = project(...rotPt(0, yFloor + th + 4, 0, cy, sy, cp, sp), scale);
+        const sg = ctx.createRadialGradient(cx, cy0, 10, cx, cy0, 130 * ck);
+        sg.addColorStop(0, isDark ? "rgba(0,0,0,0.55)" : "rgba(24,24,27,0.14)");
+        sg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy0, 145 * ck, 46 * ck, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Visible side faces of plinth
+        const sides = [[0, 1], [1, 2], [2, 3], [3, 0]];
+        sides.forEach(([a, b]) => {
+          const avgZ = (topPts[a][3] + topPts[b][3]) * 0.5;
+          if (avgZ > -20) {
+            ctx.beginPath();
+            ctx.moveTo(topPts[a][0], topPts[a][1]);
+            ctx.lineTo(topPts[b][0], topPts[b][1]);
+            ctx.lineTo(botPts[b][0], botPts[b][1]);
+            ctx.lineTo(botPts[a][0], botPts[a][1]);
+            ctx.closePath();
+            ctx.fillStyle = isDark ? "#0E1117" : "#CCC7BC";
+            ctx.fill();
+            ctx.strokeStyle = isDark ? "rgba(255,255,255,0.06)" : "rgba(24,24,27,0.1)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        });
+
+        // Plinth top face
+        ctx.beginPath();
+        topPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])));
+        ctx.closePath();
+        ctx.fillStyle = isDark ? "#171B23" : "#E5E2DA";
+        ctx.fill();
+        ctx.strokeStyle = isDark ? "rgba(255,255,255,0.09)" : "rgba(24,24,27,0.12)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // Helper to add a shaded 3D box (6 faces) to painter draw list
+      function pushBox(list, cx, cy0, cz, wx, hy, dz, colorHex, cy, sy, cp, sp, scale, tiltX = 0, edgeAlpha = 0.16) {
+        const hx = wx * 0.5, hh = hy * 0.5, hd = dz * 0.5;
+        const raw = [
+          [-hx + tiltX, -hh, -hd], [hx + tiltX, -hh, -hd], [hx + tiltX, -hh, hd], [-hx + tiltX, -hh, hd],
+          [-hx, hh, -hd], [hx, hh, -hd], [hx, hh, hd], [-hx, hh, hd]
+        ];
+        const pts = raw.map(([x, y, z]) => {
+          const [rx, ry, rz] = rotPt(cx + x, cy0 + y, cz + z, cy, sy, cp, sp);
+          return { p: project(rx, ry, rz, scale), v: [rx, ry, rz] };
+        });
+        const faces = [
+          { idx: [0, 1, 2, 3], shade: 1.18 }, // top
+          { idx: [4, 7, 6, 5], shade: 0.45 }, // bottom
+          { idx: [0, 4, 5, 1], shade: 0.72 }, // back
+          { idx: [2, 6, 7, 3], shade: 0.92 }, // front
+          { idx: [0, 3, 7, 4], shade: 0.62 }, // left
+          { idx: [1, 5, 6, 2], shade: 0.85 }  // right
+        ];
+        faces.forEach((f) => {
+          const a = pts[f.idx[0]].p, b = pts[f.idx[1]].p, c = pts[f.idx[2]].p;
+          const cross = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+          if (cross < 0 && !wireMode) return; // backface cull
+          const avgZ = f.idx.reduce((s, i) => s + pts[i].v[2], 0) / 4;
+          list.push({
+            z: avgZ,
+            draw() {
+              ctx.beginPath();
+              f.idx.forEach((vi, k) => {
+                const pt = pts[vi].p;
+                if (k === 0) ctx.moveTo(pt[0], pt[1]);
+                else ctx.lineTo(pt[0], pt[1]);
+              });
+              ctx.closePath();
+              if (!wireMode) {
+                ctx.fillStyle = shadeColor(colorHex, f.shade);
+                ctx.fill();
+              }
+              ctx.strokeStyle = theme === "dark" ? `rgba(255,255,255,${wireMode ? 0.35 : edgeAlpha})` : `rgba(24,24,27,${wireMode ? 0.45 : edgeAlpha})`;
+              ctx.lineWidth = 0.9;
+              ctx.stroke();
+            }
+          });
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // MODEL A: EUV Spin-Coat -> 13.5nm Exposure -> PEB & Development Mechanism
+      // -----------------------------------------------------------------------
+      function buildExposureMech(list, cy, sy, cp, sp, scale, t) {
+        const isDark = theme === "dark";
+        const exp = cam.explode * 22;
+        const doseNorm = (simDose - 15) / 45; // 0..1
+        const sliceRatio = simParam2 / 100; // 0..0.85 Z-clip plane
+        const clipZ = 68 - sliceRatio * 136; // front clipping plane Z
+        const slicedDz = Math.max(14, clipZ - (-68));
+        const slicedCz = (-68 + clipZ) * 0.5;
+
+        const siHex = isDark ? "#232B38" : "#64748B";
+        const ulHex = isDark ? "#334155" : "#94A3B8";
+        const prHex = isDark ? "#4B607F" : "#475569";
+        const exposedHex = isDark ? "#60A5FA" : "#1E3A5F";
+        const maskHex = isDark ? "#1E242E" : "#334155";
+        const photonHex = isDark ? "#D4B483" : "#B45309";
+
+        // 1. Silicon wafer base + Underlayer (SiARC/SOC)
+        pushBox(list, 0, 82 + exp * 0.7, 0, 196, 16, 136, siHex, cy, sy, cp, sp, scale, 0, 0.14);
+        pushBox(list, 0, 62 + exp * 0.35, 0, 196, 14, 136, ulHex, cy, sy, cp, sp, scale, 0, 0.16);
+
+        // 2. Spin-coated EUV Photoresist Film (Dose controls developed trench width; Z-slice clips front)
+        const prY = 26 - exp * 0.2;
+        const trenchHalf = stepIdx === 2 ? (20 + doseNorm * 24) : 30;
+        const sideW = Math.max(24, 98 - trenchHalf);
+        const leftCx = -98 + sideW * 0.5;
+        const rightCx = 98 - sideW * 0.5;
+        pushBox(list, leftCx, prY, slicedCz, sideW, 52, slicedDz, prHex, cy, sy, cp, sp, scale, 0, 0.18);
+        pushBox(list, rightCx, prY, slicedCz, sideW, 52, slicedDz, prHex, cy, sy, cp, sp, scale, 0, 0.18);
+
+        if (stepIdx === 0) {
+          // Uniform spin-coated continuous film
+          pushBox(list, 0, prY, slicedCz, trenchHalf * 2, 52, slicedDz, prHex, cy, sy, cp, sp, scale, 0, 0.12);
+        } else if (stepIdx === 1) {
+          // Center zone illuminated: activated photoacid region
+          pushBox(list, 0, prY, slicedCz, trenchHalf * 2, 52, slicedDz, exposedHex, cy, sy, cp, sp, scale, 0, 0.25);
+        } else {
+          // Step 2: Dissolved/developed open trench with tiny residual rinse vapor spheres rising
+          const vaporCount = 6 + Math.round(doseNorm * 6);
+          for (let i = 0; i < vaporCount; i++) {
+            const rx = ((i % 4) - 1.5) * (trenchHalf * 0.45);
+            const rz = (Math.floor(i / 4) - 0.5) * 44;
+            if (rz > clipZ) continue;
+            const lift = ((t * 28 + i * 19) % 54);
+            const ry = 44 - lift;
+            const rot = rotPt(rx, ry, rz, cy, sy, cp, sp);
+            const p = project(rot[0], rot[1], rot[2], scale);
+            list.push({
+              z: rot[2],
+              draw() {
+                drawSphere(p[0], p[1], 3.8 * p[2], exposedHex, Math.max(0.12, 0.65 - lift / 75), false);
+              }
+            });
+          }
+        }
+
+        // Subtle Z-clipping cross-section frame when sliceRatio > 0
+        if (sliceRatio > 0.01) {
+          const spPts = [
+            [-98, prY - 26, clipZ], [98, prY - 26, clipZ], [98, prY + 26, clipZ], [-98, prY + 26, clipZ]
+          ].map(([x, y, z]) => {
+            const r = rotPt(x, y, z, cy, sy, cp, sp);
+            return { r, p: project(r[0], r[1], r[2], scale) };
+          });
+          const avgSliceZ = spPts.reduce((s, d) => s + d.r[2], 0) / 4;
+          list.push({
+            z: avgSliceZ - 14,
+            draw() {
+              ctx.save();
+              ctx.beginPath();
+              spPts.forEach((d, k) => (k === 0 ? ctx.moveTo(d.p[0], d.p[1]) : ctx.lineTo(d.p[0], d.p[1])));
+              ctx.closePath();
+              ctx.strokeStyle = isDark ? "rgba(96,165,250,0.68)" : "rgba(30,58,95,0.65)";
+              ctx.setLineDash([4, 3]);
+              ctx.lineWidth = 1.25;
+              ctx.stroke();
+              ctx.restore();
+            }
+          });
+        }
+
+        // 3. Embedded PAG & Secondary Electron cascade nodes inside the film (filtered by Z-clip)
+        const totalNodes = 15 + Math.round(doseNorm * 9);
+        const activeZoneX = 24 + doseNorm * 24;
+        for (let i = 0; i < totalNodes; i++) {
+          const ix = ((i % 5) - 2) * 34 + Math.sin(i * 2.3) * 7;
+          const iz = ((Math.floor(i / 5) % 3) - 1) * 38 + Math.cos(i * 1.7) * 8;
+          if (iz > clipZ) continue;
+          const iy = prY + Math.cos(i * 1.9) * 14;
+          const inCenter = Math.abs(ix) < (stepIdx === 2 ? trenchHalf : activeZoneX);
+          if (stepIdx === 2 && inCenter) continue;
+          const r = rotPt(ix, iy, iz, cy, sy, cp, sp);
+          const p = project(r[0], r[1], r[2], scale);
+          list.push({
+            z: r[2] - 28,
+            draw() {
+              const active = stepIdx === 1 && inCenter;
+              if (active) {
+                const rad = (8 + doseNorm * 7 + 3 * Math.sin(t * 4 + i)) * p[2];
+                ctx.beginPath();
+                ctx.arc(p[0], p[1], rad, 0, Math.PI * 2);
+                ctx.strokeStyle = isDark ? `rgba(212,180,131,${(0.38 + doseNorm * 0.45).toFixed(2)})` : `rgba(180,83,9,${(0.38 + doseNorm * 0.45).toFixed(2)})`;
+                ctx.lineWidth = 1 + doseNorm * 0.7;
+                ctx.stroke();
+              }
+              drawSphere(p[0], p[1], (active ? 4.4 + doseNorm * 2.0 : 3.8) * p[2], active ? photonHex : (isDark ? "#CBD5E1" : "#1E3A5F"), active ? 0.96 : 0.72, active);
+            }
+          });
+        }
+
+        // 4. Overhead EUV Reticle Mask (Step 1) + 13.5nm Incident Photon Rays
+        if (stepIdx === 1) {
+          const maskY = -66 - exp * 0.5;
+          pushBox(list, -66, maskY, 0, 68, 10, 128, maskHex, cy, sy, cp, sp, scale, 0, 0.25);
+          pushBox(list, 66, maskY, 0, 68, 10, 128, maskHex, cy, sy, cp, sp, scale, 0, 0.25);
+
+          // 13.5nm wavy beams passing through the open reticle slit (intensity scales with Dose)
+          const rays = doseNorm > 0.55 ? [-20, -10, 0, 10, 20] : [-16, 0, 16];
+          rays.forEach((bx, bi) => {
+            const topR = rotPt(bx, maskY - 26, 0, cy, sy, cp, sp);
+            const botR = rotPt(bx, prY + 18, 0, cy, sy, cp, sp);
+            const ptA = project(topR[0], topR[1], topR[2], scale);
+            const ptB = project(botR[0], botR[1], botR[2], scale);
+            list.push({
+              z: (topR[2] + botR[2]) * 0.5 - 40,
+              draw() {
+                ctx.save();
+                ctx.beginPath();
+                const segs = 18;
+                const amp = 2.2 + doseNorm * 2.4;
+                for (let s = 0; s <= segs; s++) {
+                  const u = s / segs;
+                  const px = ptA[0] + (ptB[0] - ptA[0]) * u + Math.sin(u * 16 - t * 6 + bi) * amp;
+                  const py = ptA[1] + (ptB[1] - ptA[1]) * u;
+                  if (s === 0) ctx.moveTo(px, py);
+                  else ctx.lineTo(px, py);
+                }
+                const alpha = (0.42 + doseNorm * 0.52).toFixed(2);
+                ctx.strokeStyle = isDark ? `rgba(212,180,131,${alpha})` : `rgba(180,83,9,${alpha})`;
+                ctx.lineWidth = 1.0 + doseNorm * 1.3;
+                ctx.stroke();
+                ctx.restore();
+              }
+            });
+          });
+        }
+
+        // Subtle 3D layer labels on right edge
+        const layerTags = [
+          { lbl: "EUV Resist (25nm)", pt: [118, prY, 0] },
+          { lbl: "Underlayer", pt: [118, 62 + exp * 0.35, 0] },
+          { lbl: "Si Wafer", pt: [118, 82 + exp * 0.7, 0] }
+        ];
+        layerTags.forEach((tg) => {
+          const r = rotPt(tg.pt[0], tg.pt[1], tg.pt[2], cy, sy, cp, sp);
+          const p = project(r[0], r[1], r[2], scale);
+          list.push({
+            z: r[2] - 35,
+            draw() {
+              ctx.font = '500 10.5px "SFMono-Regular", Consolas, monospace';
+              ctx.fillStyle = isDark ? "#A1A1AA" : "#52525B";
+              ctx.textAlign = "left";
+              ctx.fillText(tg.lbl, p[0], p[1] + 3);
+            }
+          });
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // MODEL B: Side-by-Side 3D Comparison (Blended CAR vs PAG-Bound Polymer)
+      // -----------------------------------------------------------------------
+      function buildPagCompare(list, cy, sy, cp, sp, scale, t) {
+        const isDark = theme === "dark";
+        const exp = cam.explode * 20;
+        const doseNorm = (simDose - 15) / 45;
+        const pebNorm = (simParam2 - 80) / 50; // 0..1 (80..130 C)
+        const leftChainCol = isDark ? "#71717A" : "#64748B";
+        const rightChainCol = isDark ? "#CBD5E1" : "#334155";
+        const freePagCol = isDark ? "#D4B483" : "#B45309";
+        const boundPagCol = isDark ? "#60A5FA" : "#1E3A5F";
+        const warnCol = isDark ? "#FCA5A5" : "#B91C1C";
+
+        // Center divider hairline plane separating Left (Blended) vs Right (PAG-Bound)
+        const divPts = [
+          [0, -68, -72], [0, -68, 72], [0, 88, 72], [0, 88, -72]
+        ].map(([x, y, z]) => {
+          const r = rotPt(x, y, z, cy, sy, cp, sp);
+          return { r, p: project(r[0], r[1], r[2], scale) };
+        });
+        list.push({
+          z: 0,
+          draw() {
+            ctx.save();
+            ctx.beginPath();
+            divPts.forEach((d, i) => (i === 0 ? ctx.moveTo(d.p[0], d.p[1]) : ctx.lineTo(d.p[0], d.p[1])));
+            ctx.closePath();
+            ctx.fillStyle = isDark ? "rgba(255,255,255,0.025)" : "rgba(24,24,27,0.03)";
+            ctx.fill();
+            ctx.strokeStyle = isDark ? "rgba(255,255,255,0.16)" : "rgba(24,24,27,0.18)";
+            ctx.setLineDash([3, 3]);
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.restore();
+          }
+        });
+
+        // Headers floating cleanly above Left & Right halves
+        [
+          { text: "BLENDED CAR (일반)", x: -64, col: isDark ? "#A1A1AA" : "#52525B" },
+          { text: "PAG-BOUND POLYMER", x: 64, col: boundPagCol }
+        ].forEach((hd) => {
+          const r = rotPt(hd.x, -82, 0, cy, sy, cp, sp);
+          const p = project(r[0], r[1], r[2], scale);
+          list.push({
+            z: r[2] - 50,
+            draw() {
+              ctx.font = '600 11px "SFMono-Regular", Consolas, monospace';
+              ctx.fillStyle = hd.col;
+              ctx.textAlign = "center";
+              ctx.fillText(hd.text, p[0], p[1]);
+            }
+          });
+        });
+
+        if (stepIdx === 2) {
+          // Step 2: Resulting Developed Pattern Boundary Comparison (Rough LWR vs Crisp)
+          pushBox(list, -64, 74, 0, 86, 12, 118, isDark ? "#232B38" : "#94A3B8", cy, sy, cp, sp, scale, 0, 0.14);
+          pushBox(list, 64, 74, 0, 86, 12, 118, isDark ? "#232B38" : "#94A3B8", cy, sy, cp, sp, scale, 0, 0.14);
+
+          const segs = 5;
+          const segLen = 21;
+          const blurScale = 0.55 + pebNorm * 1.15 - doseNorm * 0.25;
+          for (let s = 0; s < segs; s++) {
+            const fz = (s - 2) * segLen;
+            // Left (Blended): Severe jagged LWR roughness worsened by PEB thermal diffusion
+            const jitterL = Math.sin(s * 2.7 + 0.5) * 6.5 * blurScale;
+            const wL = 16 + Math.cos(s * 3.1) * 4.5 * blurScale;
+            pushBox(list, -84 + jitterL, 30, fz, wL, 74, segLen - 0.6, freePagCol, cy, sy, cp, sp, scale, 4 * blurScale, 0.18);
+            pushBox(list, -44 - jitterL * 0.8, 30, fz, wL, 74, segLen - 0.6, freePagCol, cy, sy, cp, sp, scale, -3 * blurScale, 0.18);
+
+            // Right (PAG-Bound): Razor-sharp uniform vertical CD
+            const wR = 14 + (1 - doseNorm) * 2.2;
+            pushBox(list, 44, 30, fz, wR, 74, segLen - 0.6, boundPagCol, cy, sy, cp, sp, scale, 0, 0.18);
+            pushBox(list, 84, 30, fz, wR, 74, segLen - 0.6, boundPagCol, cy, sy, cp, sp, scale, 0, 0.18);
+          }
+          return;
+        }
+
+        // Steps 0 & 1: 3D Molecular Backbone Comparison (Left: Blended free PAG vs Right: Tethered PAG)
+        const ptsPerSide = 8;
+        const leftChain = [], rightChain = [];
+        for (let i = 0; i < ptsPerSide; i++) {
+          const u = (i / (ptsPerSide - 1)) * 2 - 1;
+          const y = u * 54 + 6;
+          const z = Math.sin(u * Math.PI * 1.4) * 32;
+          leftChain.push([-66 + Math.cos(u * Math.PI) * 14, y, z]);
+          rightChain.push([66 - Math.cos(u * Math.PI) * 14, y, z]);
+        }
+
+        const drawBackbone = (arr, strokeHex, nodeHex) => {
+          for (let i = 0; i < arr.length - 1; i++) {
+            const a = rotPt(arr[i][0], arr[i][1], arr[i][2], cy, sy, cp, sp);
+            const b = rotPt(arr[i + 1][0], arr[i + 1][1], arr[i + 1][2], cy, sy, cp, sp);
+            const pa = project(a[0], a[1], a[2], scale);
+            const pb = project(b[0], b[1], b[2], scale);
+            list.push({
+              z: (a[2] + b[2]) * 0.5,
+              draw() {
+                ctx.beginPath();
+                ctx.moveTo(pa[0], pa[1]);
+                ctx.lineTo(pb[0], pb[1]);
+                ctx.strokeStyle = strokeHex;
+                ctx.lineWidth = Math.max(1.4, 3.2 * pa[2]);
+                ctx.lineCap = "round";
+                ctx.stroke();
+              }
+            });
+          }
+          arr.forEach(([x, y, z]) => {
+            const r = rotPt(x, y, z, cy, sy, cp, sp);
+            const p = project(r[0], r[1], r[2], scale);
+            list.push({ z: r[2], draw() { drawSphere(p[0], p[1], 6.2 * p[2], nodeHex, 0.95, true); } });
+          });
+        };
+
+        drawBackbone(leftChain, leftChainCol, leftChainCol);
+        drawBackbone(rightChain, rightChainCol, rightChainCol);
+
+        // LEFT: Free-floating PAGs (clumped in upper-left & lower-right pockets, drifting widely with PEB temp)
+        const freePags = [
+          [-92, -32, 18], [-82, -24, 28], [-96, -18, 6], [-78, -36, 12],
+          [-44, 36, -18], [-38, 44, -6]
+        ];
+        freePags.forEach(([bx, by, bz], i) => {
+          const driftAmp = (8 + pebNorm * 14) * (0.7 + doseNorm * 0.5);
+          const drift = stepIdx === 1 ? Math.sin(t * 2.2 + i * 1.7) * driftAmp : 0;
+          const x = bx + drift + (stepIdx === 1 ? (i % 2 === 0 ? 6 + pebNorm * 10 : -5 - pebNorm * 8) : 0);
+          const y = by + (stepIdx === 1 ? Math.cos(t * 1.9 + i) * (driftAmp * 0.85) : 0);
+          const z = bz + exp * 0.3;
+          const r = rotPt(x, y, z, cy, sy, cp, sp);
+          const p = project(r[0], r[1], r[2], scale);
+          list.push({
+            z: r[2],
+            draw() {
+              if (stepIdx === 1) {
+                const blurR = (16 + pebNorm * 32 + doseNorm * 6 + 4 * Math.sin(t * 2.5 + i)) * p[2];
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(p[0], p[1], blurR, 0, Math.PI * 2);
+                ctx.fillStyle = isDark ? `rgba(252,165,165,${(0.06 + doseNorm * 0.08).toFixed(2)})` : `rgba(185,28,28,${(0.06 + doseNorm * 0.07).toFixed(2)})`;
+                ctx.fill();
+                ctx.strokeStyle = warnCol;
+                ctx.setLineDash([2, 3]);
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                ctx.restore();
+              }
+              drawSphere(p[0], p[1], (6.8 + doseNorm * 1.6) * p[2], stepIdx === 1 ? warnCol : freePagCol, 0.96, true);
+            }
+          });
+        });
+
+        // RIGHT: Covalently tethered PAGs uniformly spaced along rightChain (tight confinement even at high PEB)
+        [1, 3, 5, 6].forEach((ci, idx) => {
+          const [bx, by, bz] = rightChain[ci];
+          const side = idx % 2 === 0 ? 1 : -1;
+          const tx = bx + side * (22 + exp * 0.4);
+          const ty = by;
+          const tz = bz + side * 12;
+          const rb = rotPt(bx, by, bz, cy, sy, cp, sp);
+          const rt = rotPt(tx, ty, tz, cy, sy, cp, sp);
+          const pb = project(rb[0], rb[1], rb[2], scale);
+          const pt = project(rt[0], rt[1], rt[2], scale);
+
+          // Covalent tether bond
+          list.push({
+            z: (rb[2] + rt[2]) * 0.5,
+            draw() {
+              ctx.beginPath();
+              ctx.moveTo(pb[0], pb[1]);
+              ctx.lineTo(pt[0], pt[1]);
+              ctx.strokeStyle = boundPagCol;
+              ctx.lineWidth = Math.max(1.2, 2.2 * pt[2]);
+              ctx.stroke();
+            }
+          });
+
+          list.push({
+            z: rt[2],
+            draw() {
+              if (stepIdx === 1) {
+                const tightR = (12.5 + pebNorm * 4 + doseNorm * 2.5 + 1.5 * Math.sin(t * 2.5 + idx)) * pt[2];
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(pt[0], pt[1], tightR, 0, Math.PI * 2);
+                ctx.fillStyle = isDark ? `rgba(96,165,250,${(0.10 + doseNorm * 0.12).toFixed(2)})` : `rgba(30,58,95,${(0.08 + doseNorm * 0.09).toFixed(2)})`;
+                ctx.fill();
+                ctx.strokeStyle = boundPagCol;
+                ctx.setLineDash([3, 2]);
+                ctx.lineWidth = 1.1;
+                ctx.stroke();
+                ctx.restore();
+              }
+              drawSphere(pt[0], pt[1], (7.2 + doseNorm * 1.6) * pt[2], boundPagCol, 1, true);
+            }
+          });
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // MODEL 1: PAG-Bound Polymer (3D Helical Backbone + Tethered PAG + Acid Cloud)
+      // -----------------------------------------------------------------------
+      function buildPagPolymer(list, cy, sy, cp, sp, scale, t) {
+        const exp = cam.explode * 26;
+        const doseNorm = (simDose - 15) / 45;
+        const pebNorm = (simParam2 - 80) / 50;
+        const isDark = theme === "dark";
+        const backboneColor = isDark ? "#94A3B8" : "#475569";
+        const pagColor = isDark ? "#60A5FA" : "#1E3A5F";
+        const acidColor = isDark ? "#D4B483" : "#B45309";
+        const protColor = isDark ? "#64748B" : "#94A3B8";
+
+        const N = 18;
+        const chain = [];
+        for (let i = 0; i < N; i++) {
+          const u = (i / (N - 1)) * 2 - 1;
+          const x = u * 116;
+          const ang = u * Math.PI * 2.15;
+          const y = Math.sin(ang) * 32 - 8;
+          const z = Math.cos(ang) * 38;
+          chain.push([x, y, z, ang]);
+        }
+
+        // Backbone covalent bonds
+        for (let i = 0; i < N - 1; i++) {
+          const a = rotPt(chain[i][0], chain[i][1], chain[i][2], cy, sy, cp, sp);
+          const b = rotPt(chain[i + 1][0], chain[i + 1][1], chain[i + 1][2], cy, sy, cp, sp);
+          const pa = project(a[0], a[1], a[2], scale);
+          const pb = project(b[0], b[1], b[2], scale);
+          list.push({
+            z: (a[2] + b[2]) * 0.5,
+            draw() {
+              ctx.beginPath();
+              ctx.moveTo(pa[0], pa[1]);
+              ctx.lineTo(pb[0], pb[1]);
+              ctx.strokeStyle = isDark ? "#CBD5E1" : "#334155";
+              ctx.lineWidth = Math.max(1.5, 4.2 * pa[2]);
+              ctx.lineCap = "round";
+              ctx.stroke();
+            }
+          });
+        }
+
+        // Backbone nodes + Tethered PAG groups + Protecting ester groups
+        chain.forEach(([x, y, z, ang], i) => {
+          const r = rotPt(x, y, z, cy, sy, cp, sp);
+          const p = project(r[0], r[1], r[2], scale);
+          list.push({
+            z: r[2],
+            draw() { drawSphere(p[0], p[1], 7.5 * p[2], backboneColor, 1, true); }
+          });
+
+          // Every 3rd monomer carries a covalently bound PAG pendant
+          if (i % 3 === 1) {
+            const dirY = Math.sin(ang + 1.2);
+            const dirZ = Math.cos(ang + 1.2);
+            const tetherLen = 30 + exp * 0.5;
+            const px = x;
+            const py = y + dirY * tetherLen;
+            const pz = z + dirZ * tetherLen;
+            const rp = rotPt(px, py, pz, cy, sy, cp, sp);
+            const pp = project(rp[0], rp[1], rp[2], scale);
+
+            // Tether bond
+            list.push({
+              z: (r[2] + rp[2]) * 0.5,
+              draw() {
+                ctx.beginPath();
+                ctx.moveTo(p[0], p[1]);
+                ctx.lineTo(pp[0], pp[1]);
+                ctx.strokeStyle = pagColor;
+                ctx.lineWidth = Math.max(1.2, 2.4 * pp[2]);
+                ctx.stroke();
+              }
+            });
+
+            // PAG head sphere
+            list.push({
+              z: rp[2],
+              draw() {
+                // Step 1: Localized H+ acid diffusion confinement shell (scales mildly with PEB & Dose)
+                if (stepIdx === 1) {
+                  const pulse = 1 + 0.08 * Math.sin(t * 2.6 + i);
+                  const rad = (18 + pebNorm * 9 + doseNorm * 5) * pp[2] * pulse;
+                  ctx.save();
+                  ctx.beginPath();
+                  ctx.arc(pp[0], pp[1], rad, 0, Math.PI * 2);
+                  ctx.fillStyle = isDark ? `rgba(96,165,250,${(0.08 + doseNorm * 0.14).toFixed(2)})` : `rgba(30,58,95,${(0.07 + doseNorm * 0.10).toFixed(2)})`;
+                  ctx.fill();
+                  ctx.strokeStyle = isDark ? `rgba(96,165,250,${(0.40 + doseNorm * 0.35).toFixed(2)})` : `rgba(30,58,95,${(0.35 + doseNorm * 0.35).toFixed(2)})`;
+                  ctx.setLineDash([3, 3]);
+                  ctx.lineWidth = 1;
+                  ctx.stroke();
+                  ctx.restore();
+                }
+                drawSphere(pp[0], pp[1], (9.4 + doseNorm * 2.4) * pp[2], stepIdx === 1 ? acidColor : pagColor, 1, true);
+              }
+            });
+          } else if (i % 2 === 0) {
+            // Protecting ester group (cleaves cleanly in step 2; distance scales with Dose & PEB)
+            const detach = stepIdx === 2 ? (14 + doseNorm * 26 + pebNorm * 10) + 6 * Math.sin(t * 1.8 + i) : 0;
+            const len = 22 + exp * 0.4 + detach;
+            const qx = x;
+            const qy = y - Math.sin(ang) * len;
+            const qz = z - Math.cos(ang) * len;
+            const rq = rotPt(qx, qy, qz, cy, sy, cp, sp);
+            const pq = project(rq[0], rq[1], rq[2], scale);
+            if (stepIdx !== 2) {
+              list.push({
+                z: (r[2] + rq[2]) * 0.5,
+                draw() {
+                  ctx.beginPath();
+                  ctx.moveTo(p[0], p[1]);
+                  ctx.lineTo(pq[0], pq[1]);
+                  ctx.strokeStyle = isDark ? "rgba(148,163,184,0.45)" : "rgba(100,116,139,0.5)";
+                  ctx.lineWidth = 1.2;
+                  ctx.stroke();
+                }
+              });
+            }
+            list.push({
+              z: rq[2],
+              draw() {
+                drawSphere(pq[0], pq[1], 5.2 * pq[2], protColor, stepIdx === 2 ? 0.45 : 0.9, false);
+              }
+            });
+          }
+        });
+
+        // Subtle 13.5nm photon wave indicator in step 1
+        if (stepIdx === 1) {
+          list.push({
+            z: -260,
+            draw() {
+              ctx.save();
+              ctx.strokeStyle = isDark ? "rgba(212,180,131,0.5)" : "rgba(154,107,47,0.55)";
+              ctx.lineWidth = 1.2;
+              for (let k = -1; k <= 1; k++) {
+                const bx = W * 0.5 + k * 56;
+                ctx.beginPath();
+                for (let y = 26; y <= 96; y += 4) {
+                  const wx = bx + Math.sin(y * 0.25 - t * 4 + k) * 4;
+                  if (y === 26) ctx.moveTo(wx, y);
+                  else ctx.lineTo(wx, y);
+                }
+                ctx.stroke();
+              }
+              ctx.restore();
+            }
+          });
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // MODEL 2: MOR Sn-Oxo Nanocluster (Icosahedral Sn12 Cage + Radial Ligands)
+      // -----------------------------------------------------------------------
+      const PHI = (1 + Math.sqrt(5)) / 2;
+      const ICO_VERTS = [
+        [-1, PHI, 0], [1, PHI, 0], [-1, -PHI, 0], [1, -PHI, 0],
+        [0, -1, PHI], [0, 1, PHI], [0, -1, -PHI], [0, 1, -PHI],
+        [PHI, 0, -1], [PHI, 0, 1], [-PHI, 0, -1], [-PHI, 0, 1]
+      ].map(([x, y, z]) => {
+        const l = Math.hypot(x, y, z);
+        return [x / l, y / l, z / l];
+      });
+      const ICO_EDGES = [];
+      for (let i = 0; i < ICO_VERTS.length; i++) {
+        for (let j = i + 1; j < ICO_VERTS.length; j++) {
+          const d = Math.hypot(
+            ICO_VERTS[i][0] - ICO_VERTS[j][0],
+            ICO_VERTS[i][1] - ICO_VERTS[j][1],
+            ICO_VERTS[i][2] - ICO_VERTS[j][2]
+          );
+          if (d < 1.15) ICO_EDGES.push([i, j]);
+        }
+      }
+
+      function buildMorCluster(list, cy, sy, cp, sp, scale, t) {
+        const isDark = theme === "dark";
+        const doseNorm = (simDose - 15) / 45;
+        const stiffNorm = simParam2 / 100; // 0..1 crosslink / stiffness
+        const coreR = stepIdx === 2 ? (46 - stiffNorm * 10 - doseNorm * 4) : (50 - stiffNorm * 4);
+        const exp = cam.explode * 30;
+        const snHex = isDark ? "#CBD5E1" : "#334155";
+        const hiHex = isDark ? "#60A5FA" : "#1E3A5F";
+        const ligHex = isDark ? "#D4B483" : "#9A6B2F";
+
+        const rotCore = ICO_VERTS.map(([nx, ny, nz]) => {
+          const r = rotPt(nx * coreR, ny * coreR - 8, nz * coreR, cy, sy, cp, sp);
+          return { r, p: project(r[0], r[1], r[2], scale), n: [nx, ny, nz] };
+        });
+
+        // Geodesic Sn-O-Sn cage edges
+        ICO_EDGES.forEach(([i, j]) => {
+          const a = rotCore[i], b = rotCore[j];
+          list.push({
+            z: (a.r[2] + b.r[2]) * 0.5,
+            draw() {
+              ctx.beginPath();
+              ctx.moveTo(a.p[0], a.p[1]);
+              ctx.lineTo(b.p[0], b.p[1]);
+              ctx.strokeStyle = stepIdx === 2 ? hiHex : (isDark ? "rgba(203,213,225,0.45)" : "rgba(51,65,85,0.45)");
+              ctx.lineWidth = stepIdx === 2 ? (1.6 + stiffNorm * 1.5) : (1.2 + stiffNorm * 0.6);
+              ctx.stroke();
+            }
+          });
+        });
+
+        // Center inner oxo-core sphere
+        const cRot = rotPt(0, -8, 0, cy, sy, cp, sp);
+        const cProj = project(cRot[0], cRot[1], cRot[2], scale);
+        list.push({
+          z: cRot[2],
+          draw() { drawSphere(cProj[0], cProj[1], (20 + doseNorm * 5) * cProj[2], stepIdx === 0 ? hiHex : "#64748B", 0.72, true); }
+        });
+
+        // 12 Sn metallic vertices + radial organic ligand arms
+        const bridgeStride = (doseNorm + stiffNorm) > 1.25 ? 1 : ((doseNorm + stiffNorm) > 0.55 ? 2 : 3);
+        rotCore.forEach((node, idx) => {
+          list.push({
+            z: node.r[2],
+            draw() { drawSphere(node.p[0], node.p[1], (9.8 + doseNorm * 1.8) * node.p[2], stepIdx === 0 ? hiHex : snHex, 1, true); }
+          });
+
+          const cleave = stepIdx === 1 ? (16 + doseNorm * 38) + 6 * Math.sin(t * 2.2 + idx) : 0;
+          const ligDist = coreR + 36 + exp + cleave;
+          const [nx, ny, nz] = node.n;
+          const lRot = rotPt(nx * ligDist, ny * ligDist - 8, nz * ligDist, cy, sy, cp, sp);
+          const lProj = project(lRot[0], lRot[1], lRot[2], scale);
+
+          if (stepIdx !== 2) {
+            if (stepIdx === 0) {
+              list.push({
+                z: (node.r[2] + lRot[2]) * 0.5,
+                draw() {
+                  ctx.beginPath();
+                  ctx.moveTo(node.p[0], node.p[1]);
+                  ctx.lineTo(lProj[0], lProj[1]);
+                  ctx.strokeStyle = isDark ? "rgba(212,180,131,0.42)" : "rgba(154,107,47,0.45)";
+                  ctx.lineWidth = 1.25;
+                  ctx.stroke();
+                }
+              });
+            }
+            list.push({
+              z: lRot[2],
+              draw() { drawSphere(lProj[0], lProj[1], 5.8 * lProj[2], ligHex, stepIdx === 1 ? Math.max(0.28, 0.78 - doseNorm * 0.42) : 0.95, false); }
+            });
+          } else if (idx % bridgeStride === 0) {
+            // Step 2: Cross-linked Sn-O-Sn satellite bridges (density & tightness modulated by Dose & Crosslink)
+            const brDist = coreR + (56 - stiffNorm * 16);
+            const bRot = rotPt(nx * brDist, ny * brDist - 8, nz * brDist, cy, sy, cp, sp);
+            const bProj = project(bRot[0], bRot[1], bRot[2], scale);
+            list.push({
+              z: (node.r[2] + bRot[2]) * 0.5,
+              draw() {
+                ctx.beginPath();
+                ctx.moveTo(node.p[0], node.p[1]);
+                ctx.lineTo(bProj[0], bProj[1]);
+                ctx.strokeStyle = hiHex;
+                ctx.lineWidth = 1.4 + stiffNorm * 1.2;
+                ctx.stroke();
+              }
+            });
+            list.push({
+              z: bRot[2],
+              draw() { drawSphere(bProj[0], bProj[1], (6.8 + doseNorm * 1.6) * bProj[2], snHex, 0.92, true); }
+            });
+          }
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // MODEL 3: 13.5nm Line/Space Pattern Fin Array & Collapse
+      // -----------------------------------------------------------------------
+      function buildPatternFin(list, cy, sy, cp, sp, scale, t) {
+        const isDark = theme === "dark";
+        const exp = cam.explode * 22;
+        const doseNorm = (simDose - 15) / 45;
+        const stressNorm = simParam2 / 100; // 0..1 capillary stress
+        const lwrScale = 1.65 - doseNorm * 1.25; // lower dose = rougher sidewall, higher dose = smoother
+        // Underlayer SOC/SiARC slab
+        pushBox(list, 0, 74 + exp * 0.5, 0, 178, 16, 148, isDark ? "#273142" : "#94A3B8", cy, sy, cp, sp, scale, 0, 0.14);
+
+        const finCount = 5;
+        const pitch = 34;
+        for (let i = 0; i < finCount; i++) {
+          const fx = (i - 2) * pitch;
+          let tilt = 0;
+          if (stepIdx === 1) {
+            // Capillary collapse: smoothly controlled by capillary stress slider
+            const sway = Math.sin(t * 2.1) * (1.8 * stressNorm);
+            if (i === 1) tilt = (20 * stressNorm) + sway;
+            if (i === 2) tilt = (-19 * stressNorm) - sway;
+            if (i === 3) tilt = -8 * stressNorm;
+          }
+          const finColor = stepIdx === 2
+            ? (isDark ? "#60A5FA" : "#1E3A5F")
+            : (stepIdx === 1 && stressNorm > 0.25 && (i === 1 || i === 2) ? (isDark ? "#D4B483" : "#B45309") : (isDark ? "#94A3B8" : "#475569"));
+
+          // Segment along Z so Step 0 shows stochastic LWR sidewall roughness
+          const segs = 4;
+          const segLen = 30;
+          for (let s = 0; s < segs; s++) {
+            const fz = (s - 1.5) * segLen;
+            const lwrJitter = stepIdx === 0 ? Math.sin(i * 3.1 + s * 2.4) * 2.6 * lwrScale : 0;
+            const wJitter = stepIdx === 0 ? 12.5 + Math.cos(i * 2.2 + s * 3.7) * 2.4 * lwrScale : 13;
+            pushBox(
+              list,
+              fx + lwrJitter,
+              22 - exp * 0.4,
+              fz,
+              wJitter,
+              86,
+              segLen - 0.8,
+              finColor,
+              cy, sy, cp, sp, scale,
+              tilt,
+              0.18
+            );
+          }
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // MODEL 4: EUV RLS 3D Trade-off Spec Space
+      // -----------------------------------------------------------------------
+      function buildRlsSpace(list, cy, sy, cp, sp, scale, t) {
+        const isDark = theme === "dark";
+        const doseNorm = (simDose - 15) / 45;
+        const stiffNorm = simParam2 / 100;
+        const S = 74;
+        const corners = [
+          [-S, -S, -S], [S, -S, -S], [S, -S, S], [-S, -S, S],
+          [-S, S, -S], [S, S, -S], [S, S, S], [-S, S, S]
+        ].map(([x, y, z]) => {
+          const r = rotPt(x, y - 6, z, cy, sy, cp, sp);
+          return { r, p: project(r[0], r[1], r[2], scale) };
+        });
+
+        const cubeEdges = [
+          [0, 1], [1, 2], [2, 3], [3, 0],
+          [4, 5], [5, 6], [6, 7], [7, 4],
+          [0, 4], [1, 5], [2, 6], [3, 7]
+        ];
+
+        cubeEdges.forEach(([a, b]) => {
+          list.push({
+            z: (corners[a].r[2] + corners[b].r[2]) * 0.5 + 120,
+            draw() {
+              ctx.beginPath();
+              ctx.moveTo(corners[a].p[0], corners[a].p[1]);
+              ctx.lineTo(corners[b].p[0], corners[b].p[1]);
+              ctx.strokeStyle = isDark ? "rgba(255,255,255,0.16)" : "rgba(24,24,27,0.20)";
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          });
+        });
+
+        // 3 Material Positioning Clusters: CAR, MOR, High-NA Target
+        // Dose shifts active evaluation marker along Resolution/Sensitivity; Stiffness converges High-NA target
+        const doseShiftX = (doseNorm - 0.38) * 30;
+        const doseShiftZ = (doseNorm - 0.38) * 34;
+        const conv = (stiffNorm - 0.5) * 20;
+        const clusters = [
+          {
+            name: "CAR",
+            pos: [-38 + (stepIdx === 0 ? doseShiftX : 0), 22, 34 + (stepIdx === 0 ? doseShiftZ : 0)],
+            r: 22,
+            hex: isDark ? "#94A3B8" : "#64748B",
+            active: stepIdx === 0
+          },
+          {
+            name: "MOR",
+            pos: [26 + (stepIdx === 1 ? doseShiftX : 0), -12 - conv * 0.4, -16 + (stepIdx === 1 ? doseShiftZ : 0)],
+            r: 24,
+            hex: isDark ? "#60A5FA" : "#1E3A5F",
+            active: stepIdx === 1
+          },
+          {
+            name: "High-NA",
+            pos: [Math.min(62, 46 + conv * 0.6 + (stepIdx === 2 ? doseShiftX * 0.7 : 0)), Math.max(-58, -42 - conv * 0.6), Math.max(-58, -44 - conv * 0.4 + (stepIdx === 2 ? doseShiftZ * 0.7 : 0))],
+            r: 20 - (stiffNorm - 0.5) * 4,
+            hex: isDark ? "#D4B483" : "#B45309",
+            active: stepIdx === 2
+          }
+        ];
+
+        // Progression trajectory line CAR -> MOR -> High-NA
+        for (let i = 0; i < clusters.length - 1; i++) {
+          const a = rotPt(clusters[i].pos[0], clusters[i].pos[1] - 6, clusters[i].pos[2], cy, sy, cp, sp);
+          const b = rotPt(clusters[i + 1].pos[0], clusters[i + 1].pos[1] - 6, clusters[i + 1].pos[2], cy, sy, cp, sp);
+          const pa = project(a[0], a[1], a[2], scale);
+          const pb = project(b[0], b[1], b[2], scale);
+          list.push({
+            z: (a[2] + b[2]) * 0.5,
+            draw() {
+              ctx.save();
+              ctx.beginPath();
+              ctx.moveTo(pa[0], pa[1]);
+              ctx.lineTo(pb[0], pb[1]);
+              ctx.strokeStyle = isDark ? "rgba(96,165,250,0.65)" : "rgba(30,58,95,0.65)";
+              ctx.setLineDash([4, 3]);
+              ctx.lineWidth = 1.4;
+              ctx.stroke();
+              ctx.restore();
+            }
+          });
+        }
+
+        clusters.forEach((c) => {
+          const cr = rotPt(c.pos[0], c.pos[1] - 6, c.pos[2], cy, sy, cp, sp);
+          const cpj = project(cr[0], cr[1], cr[2], scale);
+          const fr = rotPt(c.pos[0], S - 6, c.pos[2], cy, sy, cp, sp);
+          const fpj = project(fr[0], fr[1], fr[2], scale);
+
+          // Drop line to floor
+          list.push({
+            z: cr[2] + 5,
+            draw() {
+              ctx.save();
+              ctx.beginPath();
+              ctx.moveTo(cpj[0], cpj[1]);
+              ctx.lineTo(fpj[0], fpj[1]);
+              ctx.strokeStyle = isDark ? "rgba(255,255,255,0.14)" : "rgba(24,24,27,0.15)";
+              ctx.setLineDash([2, 3]);
+              ctx.lineWidth = 1;
+              ctx.stroke();
+              ctx.restore();
+            }
+          });
+
+          list.push({
+            z: cr[2],
+            draw() {
+              const pulse = c.active ? 1 + 0.06 * Math.sin(t * 3) : 1;
+              if (c.active) {
+                ctx.beginPath();
+                ctx.arc(cpj[0], cpj[1], (c.r + 9) * cpj[2] * pulse, 0, Math.PI * 2);
+                ctx.strokeStyle = c.hex;
+                ctx.lineWidth = 1.25;
+                ctx.stroke();
+              }
+              drawSphere(cpj[0], cpj[1], c.r * cpj[2], c.hex, c.active ? 0.96 : 0.65, true);
+              ctx.font = `600 ${Math.max(10, Math.round(11.5 * cpj[2]))}px "SFMono-Regular", Consolas, monospace`;
+              ctx.fillStyle = isDark ? "#F4F4F5" : "#18181B";
+              ctx.textAlign = "center";
+              ctx.fillText(c.name, cpj[0], cpj[1] - (c.r + 12) * cpj[2]);
+            }
+          });
+        });
+
+        // Axis labels (Resolution, LER, Sensitivity)
+        const axes = [
+          { lbl: "Resolution", pt: [S + 18, S - 6, -S] },
+          { lbl: "LER / LWR", pt: [-S, -S - 18, -S] },
+          { lbl: "Sensitivity", pt: [-S, S - 6, S + 20] }
+        ];
+        axes.forEach((ax) => {
+          const r = rotPt(ax.pt[0], ax.pt[1], ax.pt[2], cy, sy, cp, sp);
+          const p = project(r[0], r[1], r[2], scale);
+          list.push({
+            z: r[2] - 20,
+            draw() {
+              ctx.font = '500 11px "SFMono-Regular", Consolas, monospace';
+              ctx.fillStyle = isDark ? "#A1A1AA" : "#52525B";
+              ctx.textAlign = "center";
+              ctx.fillText(ax.lbl, p[0], p[1]);
+            }
+          });
+        });
+      }
+
+      // Main Render Frame
+      let lastNow = performance.now();
+      let rafId = 0;
+
+      function renderFrame(now) {
+        const dt = Math.min(0.05, (now - lastNow) * 0.001);
+        lastNow = now;
+        const t = now * 0.001;
+
+        if (autoRotate && !dragging && !reducedMotion) {
+          cam.tYaw += dt * 0.28;
+        }
+        const damp = reducedMotion ? 1 : 1 - Math.exp(-8 * dt);
+        cam.yaw += (cam.tYaw - cam.yaw) * damp;
+        cam.pitch += (cam.tPitch - cam.pitch) * damp;
+        cam.zoom += (cam.tZoom - cam.zoom) * damp;
+        cam.explode += ((explodeMode ? 1 : 0) - cam.explode) * damp;
+
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+
+        const scale = (Math.min(W, H) / 360) * cam.zoom;
+        const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+        const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+
+        drawPlinth(cy, sy, cp, sp, scale);
+
+        const drawList = [];
+        const model = slides[slideIdx] ? slides[slideIdx].model : "euv-exposure-mech";
+        if (model === "euv-exposure-mech") buildExposureMech(drawList, cy, sy, cp, sp, scale, t);
+        else if (model === "euv-pag-compare") buildPagCompare(drawList, cy, sy, cp, sp, scale, t);
+        else if (model === "euv-mor-cluster") buildMorCluster(drawList, cy, sy, cp, sp, scale, t);
+        else if (model === "euv-pattern-fin") buildPatternFin(drawList, cy, sy, cp, sp, scale, t);
+        else if (model === "euv-rls-space") buildRlsSpace(drawList, cy, sy, cp, sp, scale, t);
+        else buildPagPolymer(drawList, cy, sy, cp, sp, scale, t);
+
+        // Painter's algorithm: farthest Z first
+        drawList.sort((a, b) => b.z - a.z);
+        for (let i = 0; i < drawList.length; i++) drawList[i].draw();
+
+        updateHotspotPositions(cy, sy, cp, sp, scale);
+      }
+
+      function loop(now) {
+        if (document.hidden || reducedMotion) {
+          rafId = 0;
+          return;
+        }
+        renderFrame(now);
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function syncLoop() {
+        if (document.hidden || reducedMotion) {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          renderFrame(performance.now());
+          return;
+        }
+        if (!rafId) rafId = requestAnimationFrame(loop);
+      }
+
+      // Slide & Step UI Binding
+      function selectStep(nextStep) {
+        const s = slides[slideIdx];
+        if (!s || !Array.isArray(s.steps) || !s.steps.length) return;
+        stepIdx = Math.max(0, Math.min(s.steps.length - 1, nextStep));
+        const st = s.steps[stepIdx];
+        stepDetail.textContent = st.detail || "";
+        Array.from(stepCardsEl.children).forEach((btn, i) => {
+          const active = i === stepIdx;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        if (st.cam) {
+          cam.tYaw = st.cam.yaw;
+          cam.tPitch = st.cam.pitch;
+          cam.tZoom = st.cam.zoom;
+        }
+        if (reducedMotion) renderFrame(performance.now());
+      }
+
+      function goToSlide(nextIdx) {
+        if (!slides.length) return;
+        slideIdx = Math.max(0, Math.min(slides.length - 1, nextIdx));
+        const s = slides[slideIdx];
+        const total = slides.length;
+        const counterStr = `${pad2(slideIdx + 1)} / ${pad2(total)}`;
+        topbarIndex.textContent = counterStr;
+        slideCounter.textContent = counterStr;
+        progressBar.style.transform = `scaleX(${(slideIdx + 1) / total})`;
+        btnPrev.disabled = slideIdx === 0;
+        btnNext.disabled = slideIdx === total - 1;
+
+        slideKicker.textContent = s.kicker || "";
+        slideTitle.textContent = s.title || "";
+        slideDesc.textContent = s.desc || "";
+        viewerModelLabel.textContent = s.modelLabel || "";
+
+        specStrip.textContent = "";
+        (s.specs || []).forEach((sp) => {
+          const item = document.createElement("div");
+          item.className = "spec-item";
+          const l = document.createElement("span");
+          l.className = "spec-label";
+          l.textContent = sp.label;
+          const v = document.createElement("span");
+          v.className = "spec-val";
+          v.textContent = sp.value;
+          item.appendChild(l);
+          item.appendChild(v);
+          specStrip.appendChild(item);
+        });
+
+        stepCardsEl.textContent = "";
+        (s.steps || []).forEach((st, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "step-card";
+          btn.setAttribute("role", "tab");
+          const top = document.createElement("div");
+          top.className = "step-card-top";
+          const num = document.createElement("span");
+          num.className = "step-num";
+          num.textContent = pad2(i + 1);
+          top.appendChild(num);
+          top.appendChild(buildIcon(st.icon));
+          const ttl = document.createElement("span");
+          ttl.className = "step-title";
+          ttl.textContent = st.title;
+          btn.appendChild(top);
+          btn.appendChild(ttl);
+          btn.addEventListener("click", () => selectStep(i));
+          stepCardsEl.appendChild(btn);
+        });
+
+        syncParam2ForModel(s.model);
+        rebuildHotspots(s.model);
+        selectStep(0);
+      }
+
+      // Controls & Keyboard Shortcuts
+      btnPrev.addEventListener("click", () => goToSlide(slideIdx - 1));
+      btnNext.addEventListener("click", () => goToSlide(slideIdx + 1));
+      btnTheme.addEventListener("click", () => applyTheme(theme === "dark" ? "light" : "dark"));
+      btnPrint.addEventListener("click", () => window.print());
+
+      btnHotspots.addEventListener("click", () => {
+        showHotspots = !showHotspots;
+        btnHotspots.setAttribute("aria-pressed", String(showHotspots));
+        if (!showHotspots) closeHotspotCard();
+        renderFrame(performance.now());
+      });
+      hotspotCardClose.addEventListener("click", closeHotspotCard);
+
+      simDoseEl.addEventListener("input", () => {
+        simDose = Number(simDoseEl.value);
+        simDoseValEl.textContent = `${simDose} mJ`;
+        if (reducedMotion) renderFrame(performance.now());
+      });
+      simParam2El.addEventListener("input", () => {
+        const model = slides[slideIdx] ? slides[slideIdx].model : "euv-exposure-mech";
+        const cfg = PARAM2_CONFIG[model] || PARAM2_CONFIG["euv-exposure-mech"];
+        simParam2 = Number(simParam2El.value);
+        simParam2ValEl.textContent = `${simParam2}${cfg.unit}`;
+        if (reducedMotion) renderFrame(performance.now());
+      });
+
+      btnAuto.addEventListener("click", () => {
+        autoRotate = !autoRotate;
+        btnAuto.setAttribute("aria-pressed", String(autoRotate));
+      });
+      btnExplode.addEventListener("click", () => {
+        explodeMode = !explodeMode;
+        btnExplode.setAttribute("aria-pressed", String(explodeMode));
+        if (reducedMotion) renderFrame(performance.now());
+      });
+      btnWire.addEventListener("click", () => {
+        wireMode = !wireMode;
+        btnWire.setAttribute("aria-pressed", String(wireMode));
+        if (reducedMotion) renderFrame(performance.now());
+      });
+      btnReset.addEventListener("click", () => selectStep(stepIdx));
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+        if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); goToSlide(slideIdx + 1); }
+        else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); goToSlide(slideIdx - 1); }
+        else if (e.key === "1" || e.key === "2" || e.key === "3") { selectStep(Number(e.key) - 1); }
+        else if (e.key === "h" || e.key === "H") { btnHotspots.click(); }
+        else if (e.key === "t" || e.key === "T") { applyTheme(theme === "dark" ? "light" : "dark"); }
+        else if (e.key === "r" || e.key === "R") { selectStep(stepIdx); }
+        else if (e.key === "e" || e.key === "E") { btnExplode.click(); }
+        else if (e.key === "w" || e.key === "W") { btnWire.click(); }
+      });
+
+      window.addEventListener("resize", () => { resizeCanvas(); renderFrame(performance.now()); });
+      document.addEventListener("visibilitychange", syncLoop);
+
+      resizeCanvas();
+      applyTheme(theme);
+      goToSlide(0);
+      syncLoop();
+    })();
+  </script>
+</body>
+</html>

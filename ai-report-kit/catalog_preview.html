@@ -1078,7 +1078,7 @@
     <h2 class="section-heading">3. Hairline 아이소메트릭 피규어 10종 (<code>figures/hairline_pack.js</code>)</h2>
     <div class="charts-grid" id="hairline-catalog-grid"></div>
 
-    <h2 class="section-heading">4. 반도체 · AI 도메인 특화 비주얼 4종 (<code>charts/</code> 확장 · <code>diagrams/arch_2d.js</code>)</h2>
+    <h2 class="section-heading">4. 반도체 · AI 도메인 특화 비주얼 6종 (<code>charts/</code> 확장 · <code>diagrams/arch_2d.js</code>)</h2>
     <div class="charts-grid">
       <article class="specimen-card">
         <div class="specimen-head">
@@ -1107,6 +1107,24 @@
         <div class="chart-mount" id="chart-shap-flow"></div>
       </article>
 
+      <article class="specimen-card">
+        <div class="specimen-head">
+          <h3 class="specimen-name">수율 손실 분해 워터폴 (<code>yield_waterfall</code>)</h3>
+          <span class="specimen-fn">AIReportCharts.yield_waterfall</span>
+        </div>
+        <p class="specimen-desc">목표 수율에서 공정별 불량 손실·APC 보정 요인을 분해해 최종 수율로 연결</p>
+        <div class="chart-mount" id="chart-yield-waterfall"></div>
+      </article>
+
+      <article class="specimen-card">
+        <div class="specimen-head">
+          <h3 class="specimen-name">불량 유형 파레토 80/20 (<code>defect_pareto</code>)</h3>
+          <span class="specimen-fn">AIReportCharts.defect_pareto</span>
+        </div>
+        <p class="specimen-desc">불량 빈도 내림차순 막대와 누적 비중 꺾은선 및 80% 핵심 기준선</p>
+        <div class="chart-mount" id="chart-defect-pareto"></div>
+      </article>
+
       <article class="specimen-card full-span">
         <div class="specimen-head">
           <h3 class="specimen-name">JSON 선언형 2D 아키텍처 엔진 (<code>diagrams/arch_2d.js</code>)</h3>
@@ -1119,7 +1137,7 @@
 
     <section id="backdrop-catalog-section" data-backdrop-theme="light">
       <div class="section-heading-row">
-        <h2 class="section-heading">5. 표지·간지용 오프라인 배경 3종 (<code>circuit-pulse</code> · <code>chip-fanout</code> · <code>matrix-ripple</code>)</h2>
+        <h2 class="section-heading">5. 표지·간지용 오프라인 배경 5종 (<code>circuit-pulse</code> · <code>chip-fanout</code> · <code>matrix-ripple</code> · <code>dot-scan</code> · <code>contour-wave</code>)</h2>
         <button type="button" class="btn-action" id="btn-backdrop-theme" aria-pressed="false">다크 테마 미리보기</button>
       </div>
       <div class="charts-grid">
@@ -1357,6 +1375,44 @@
             </div>
           </div>
         </article>
+
+        <article class="specimen-card">
+          <div class="specimen-head">
+            <h3 class="specimen-name">대각 스캔 도트 그리드 (<code>dot-scan</code>)</h3>
+            <span class="specimen-fn">Canvas 2D</span>
+          </div>
+          <p class="specimen-desc">18px 정밀 도트 격자(r=1.1) 위 45° 코사인 스캔 밴드(주기 8.5s)와 초미세 대각 광택</p>
+          <div class="bd-stage" id="bd-stage-dotscan" data-backdrop-kind="dot-scan">
+            <div class="slide-backdrop" aria-hidden="true">
+              <canvas class="bd-matrix-canvas" id="backdrop-dotscan-canvas"></canvas>
+            </div>
+            <div class="bd-copy">
+              <span class="bd-kicker">SECTION DIVIDER</span>
+              <h4 class="bd-title"><span class="bd-idx">04.</span>dot-scan</h4>
+              <p class="bd-subtitle">정밀 도트 격자와 대각 스캔라인</p>
+              <span class="bd-meta">Canvas 2D · 18px Dot Grid · 45° Cosine Scan</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="specimen-card">
+          <div class="specimen-head">
+            <h3 class="specimen-name">광학 간섭 등고선 파동 (<code>contour-wave</code>)</h3>
+            <span class="specimen-fn">Canvas 2D</span>
+          </div>
+          <p class="specimen-desc">우측 영역(0.48w~1.05w) 14개 평행 헤어라인 등고선과 3개 강조 리드 커브의 완만한 위상 이동</p>
+          <div class="bd-stage" id="bd-stage-contour" data-backdrop-kind="contour-wave">
+            <div class="slide-backdrop" aria-hidden="true">
+              <canvas class="bd-matrix-canvas" id="backdrop-contour-canvas"></canvas>
+            </div>
+            <div class="bd-copy">
+              <span class="bd-kicker">SECTION DIVIDER</span>
+              <h4 class="bd-title"><span class="bd-idx">05.</span>contour-wave</h4>
+              <p class="bd-subtitle">평행 등고선 파동과 완만한 위상 이동</p>
+              <span class="bd-meta">Canvas 2D · 14 Hairline Contours · 3 Lead Curves</span>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   </div>
@@ -1368,6 +1424,8 @@
   <script src="./charts/wafer_bin_map.js"></script>
   <script src="./charts/spc_control.js"></script>
   <script src="./charts/shap_flow.js"></script>
+  <script src="./charts/yield_waterfall.js"></script>
+  <script src="./charts/defect_pareto.js"></script>
   <script src="./diagrams/arch_2d.js"></script>
   <script src="./figures/hairline_pack.js"></script>
   <script>
@@ -1589,7 +1647,7 @@
         });
       })();
 
-      // Section 4: Mount 4 Semiconductor & AI Domain Visual Modules
+      // Section 4: Mount 6 Semiconductor & AI Domain Visual Modules
       if (window.AIReportCharts && window.AIReportCharts.wafer_bin_map) {
         window.AIReportCharts.wafer_bin_map(
           document.getElementById("chart-wafer-bin"),
@@ -1624,6 +1682,36 @@
               { name: "척 온도", share: 11, tone: "neutral" }
             ]
           }
+        );
+      }
+
+      if (window.AIReportCharts && window.AIReportCharts.yield_waterfall) {
+        window.AIReportCharts.yield_waterfall(
+          document.getElementById("chart-yield-waterfall"),
+          [
+            { label: "목표 수율", value: 98.0, type: "total" },
+            { label: "Edge-Ring", value: -3.2, type: "delta" },
+            { label: "Particle", value: -1.8, type: "delta" },
+            { label: "Scratch", value: -1.1, type: "delta" },
+            { label: "APC 보정", value: 0.9, type: "delta" },
+            { label: "최종 수율", value: 92.8, type: "total" }
+          ],
+          { unit: "%", height: 240 }
+        );
+      }
+
+      if (window.AIReportCharts && window.AIReportCharts.defect_pareto) {
+        window.AIReportCharts.defect_pareto(
+          document.getElementById("chart-defect-pareto"),
+          [
+            { label: "Edge-Ring", count: 142 },
+            { label: "Particle", count: 88 },
+            { label: "Scratch", count: 51 },
+            { label: "Bridge", count: 29 },
+            { label: "Void", count: 18 },
+            { label: "기타", count: 12 }
+          ],
+          { unit: "건", threshold: 80, height: 240 }
         );
       }
 
@@ -1676,16 +1764,20 @@
         });
       }
 
-      // Section 5: Offline Animated Backdrops (Light/Dark toggle + 60fps Canvas 2D Pulses & Matrix Ripple)
+      // Section 5: Offline Animated Backdrops (Light/Dark toggle + 60fps Canvas 2D Pulses, Matrix Ripple, Dot Scan & Contour Wave)
       (function initBackdropCatalog() {
         const section = document.getElementById("backdrop-catalog-section");
         const themeBtn = document.getElementById("btn-backdrop-theme");
         const circuitStage = document.getElementById("bd-stage-circuit");
         const chipStage = document.getElementById("bd-stage-chip");
         const matrixStage = document.getElementById("bd-stage-matrix");
+        const dotscanStage = document.getElementById("bd-stage-dotscan");
+        const contourStage = document.getElementById("bd-stage-contour");
         const circuitCanvas = document.getElementById("bd-pulse-circuit");
         const chipCanvas = document.getElementById("bd-pulse-chip");
         const matrixCanvas = document.getElementById("backdrop-matrix-canvas");
+        const dotscanCanvas = document.getElementById("backdrop-dotscan-canvas");
+        const contourCanvas = document.getElementById("backdrop-contour-canvas");
         if (!section || !themeBtn || !matrixStage || !matrixCanvas) return;
 
         const reducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -1990,16 +2082,164 @@
           }
         };
 
+        // Card 4: Diagonal Scan Dot Grid (dot-scan)
+        const dsCtx = dotscanCanvas ? dotscanCanvas.getContext("2d") : null;
+        let dsWidth = 0;
+        let dsHeight = 0;
+        let dsDpr = 1;
+
+        const resizeDotScan = () => {
+          if (!dotscanStage || !dotscanCanvas) return;
+          const rect = dotscanStage.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          dsWidth = rect.width;
+          dsHeight = rect.height;
+          dsDpr = Math.min(window.devicePixelRatio || 1, 2);
+          dotscanCanvas.width = Math.max(1, Math.round(dsWidth * dsDpr));
+          dotscanCanvas.height = Math.max(1, Math.round(dsHeight * dsDpr));
+          if (dsCtx) dsCtx.setTransform(dsDpr, 0, 0, dsDpr, 0, 0);
+        };
+
+        const drawDotScan = (timeSec) => {
+          if (!dsCtx || dsWidth <= 0 || dsHeight <= 0) return;
+          dsCtx.clearRect(0, 0, dsWidth, dsHeight);
+
+          const spacing = 18;
+          const baseR = 1.1;
+          const period = 8.5;
+          const [lr, lg, lb] = palette.line;
+          const [ar, ag, ab] = palette.accent;
+
+          const invSqrt2 = Math.SQRT1_2;
+          const maxProj = (dsWidth + dsHeight) * invSqrt2;
+          const halfBand = Math.max(52, maxProj * 0.14);
+          const u = (((timeSec / period) % 1) + 1) % 1;
+          const scanPos = -halfBand + u * (maxProj + halfBand * 2);
+
+          // Ultra-faint 45deg diagonal sheen (alpha <= 0.065)
+          const gx0 = (scanPos - halfBand) * invSqrt2;
+          const gx1 = (scanPos + halfBand) * invSqrt2;
+          const sheen = dsCtx.createLinearGradient(gx0, gx0, gx1, gx1);
+          sheen.addColorStop(0, `rgba(${ar},${ag},${ab},0)`);
+          sheen.addColorStop(0.5, `rgba(${ar},${ag},${ab},0.055)`);
+          sheen.addColorStop(1, `rgba(${ar},${ag},${ab},0)`);
+          dsCtx.fillStyle = sheen;
+          dsCtx.fillRect(0, 0, dsWidth, dsHeight);
+
+          const cols = Math.ceil(dsWidth / spacing) + 1;
+          const rows = Math.ceil(dsHeight / spacing) + 1;
+          const offsetX = (dsWidth - (cols - 1) * spacing) * 0.5;
+          const offsetY = (dsHeight - (rows - 1) * spacing) * 0.5;
+
+          const activeDots = [];
+          dsCtx.fillStyle = `rgba(${lr},${lg},${lb},0.55)`;
+          dsCtx.beginPath();
+          for (let r = 0; r < rows; r++) {
+            const y = offsetY + r * spacing;
+            for (let c = 0; c < cols; c++) {
+              const x = offsetX + c * spacing;
+              const proj = (x + y) * invSqrt2;
+              const delta = Math.abs(proj - scanPos);
+              if (delta < halfBand) {
+                const band = 0.5 * (1 + Math.cos((delta / halfBand) * Math.PI));
+                activeDots.push(x, y, band);
+              } else {
+                dsCtx.moveTo(x + baseR, y);
+                dsCtx.arc(x, y, baseR, 0, Math.PI * 2);
+              }
+            }
+          }
+          dsCtx.fill();
+
+          for (let i = 0; i < activeDots.length; i += 3) {
+            const x = activeDots[i];
+            const y = activeDots[i + 1];
+            const band = activeDots[i + 2];
+            const mix = band * 0.82;
+            const cr = Math.round(lr + (ar - lr) * mix);
+            const cg = Math.round(lg + (ag - lg) * mix);
+            const cb = Math.round(lb + (ab - lb) * mix);
+            const alpha = 0.55 + (0.94 - 0.55) * band;
+            const rad = baseR + 0.55 * band;
+            dsCtx.fillStyle = `rgba(${cr},${cg},${cb},${alpha.toFixed(3)})`;
+            dsCtx.beginPath();
+            dsCtx.arc(x, y, rad, 0, Math.PI * 2);
+            dsCtx.fill();
+          }
+        };
+
+        // Card 5: Optical Interference Contour Wave (contour-wave)
+        const cwCtx = contourCanvas ? contourCanvas.getContext("2d") : null;
+        let cwWidth = 0;
+        let cwHeight = 0;
+        let cwDpr = 1;
+
+        const resizeContour = () => {
+          if (!contourStage || !contourCanvas) return;
+          const rect = contourStage.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          cwWidth = rect.width;
+          cwHeight = rect.height;
+          cwDpr = Math.min(window.devicePixelRatio || 1, 2);
+          contourCanvas.width = Math.max(1, Math.round(cwWidth * cwDpr));
+          contourCanvas.height = Math.max(1, Math.round(cwHeight * cwDpr));
+          if (cwCtx) cwCtx.setTransform(cwDpr, 0, 0, cwDpr, 0, 0);
+        };
+
+        const drawContour = (timeSec) => {
+          if (!cwCtx || cwWidth <= 0 || cwHeight <= 0) return;
+          cwCtx.clearRect(0, 0, cwWidth, cwHeight);
+
+          const [lr, lg, lb] = palette.line;
+          const [ar, ag, ab] = palette.accent;
+          const count = 14;
+          const leadSet = { 2: true, 6: true, 10: true };
+          const drift = timeSec * 0.34;
+          const yStep = Math.max(5, Math.round(cwHeight / 48));
+
+          cwCtx.lineCap = "round";
+          cwCtx.lineJoin = "round";
+
+          for (let i = 0; i < count; i++) {
+            const frac = i / (count - 1);
+            const baseX = cwWidth * (0.48 + 0.57 * frac);
+            const phase = i * 0.24;
+            const isLead = !!leadSet[i];
+
+            cwCtx.strokeStyle = isLead
+              ? `rgba(${ar},${ag},${ab},0.62)`
+              : `rgba(${lr},${lg},${lb},0.72)`;
+            cwCtx.lineWidth = isLead ? 1.25 : 1;
+
+            cwCtx.beginPath();
+            for (let y = -12, first = true; y <= cwHeight + 12; y += yStep, first = false) {
+              const ny = y / cwHeight;
+              const dx =
+                Math.sin(ny * Math.PI * 2.1 + drift + phase) * (cwWidth * 0.042) +
+                Math.sin(ny * Math.PI * 4.2 - drift * 0.65 + phase * 0.72) * (cwWidth * 0.016) +
+                Math.cos(ny * Math.PI * 1.15 + drift * 0.42 + i * 0.12) * (cwWidth * 0.014);
+              const x = baseX + dx;
+              if (first) cwCtx.moveTo(x, y);
+              else cwCtx.lineTo(x, y);
+            }
+            cwCtx.stroke();
+          }
+        };
+
         const resizeAll = () => {
           if (circuitLayer) circuitLayer.resize();
           if (chipLayer) chipLayer.resize();
           resizeMatrix();
+          resizeDotScan();
+          resizeContour();
         };
 
         const drawAll = (timeSec) => {
           if (circuitLayer) circuitLayer.draw(timeSec);
           if (chipLayer) chipLayer.draw(timeSec);
           drawMatrix(timeSec);
+          drawDotScan(timeSec);
+          drawContour(timeSec);
         };
 
         let rafId = null;
@@ -2067,6 +2307,8 @@
           if (circuitStage) ro.observe(circuitStage);
           if (chipStage) ro.observe(chipStage);
           ro.observe(matrixStage);
+          if (dotscanStage) ro.observe(dotscanStage);
+          if (contourStage) ro.observe(contourStage);
         } else {
           window.addEventListener("resize", () => {
             resizeAll();

@@ -269,6 +269,14 @@
       --backdrop-scrim: linear-gradient(to right, rgba(14, 22, 40, 0.68) 0%, rgba(14, 22, 40, 0.48) 32%, rgba(14, 22, 40, 0) 60%);
     }
 
+    .slide-backdrop[data-backdrop-kind="dot-scan"] {
+      --backdrop-scrim: linear-gradient(to right, rgba(250, 250, 250, 0.68) 0%, rgba(250, 250, 250, 0.45) 32%, rgba(250, 250, 250, 0) 60%);
+    }
+
+    :root[data-theme="dark"] .slide-backdrop[data-backdrop-kind="dot-scan"] {
+      --backdrop-scrim: linear-gradient(to right, rgba(14, 22, 40, 0.68) 0%, rgba(14, 22, 40, 0.45) 32%, rgba(14, 22, 40, 0) 60%);
+    }
+
     .slide-backdrop.has-figure {
       opacity: 0.78;
     }
@@ -780,7 +788,40 @@
     }
 
     .notes-overlay.is-open { display: block; }
-    .notes-title { font-size: 11.5px; font-weight: 700; color: var(--color-border-strong); margin-bottom: var(--space-1); display: block; }
+    .notes-header { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); }
+    .notes-title { font-size: 11.5px; font-weight: 700; color: var(--color-border-strong); margin-bottom: 0; display: block; }
+    .notes-timer-group { display: flex; align-items: center; gap: var(--space-2); }
+    .notes-timer { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--color-slide-bg); font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
+    .notes-timer-btn { appearance: none; background: transparent; color: var(--color-slide-bg); border: 1px solid var(--color-border-strong); border-radius: 4px; padding: 2px 8px; font-family: var(--font-sans); font-size: 11px; font-weight: 600; cursor: pointer; opacity: 0.85; transition: opacity var(--transition-fast); }
+    .notes-timer-btn:hover { opacity: 1; }
+    .notes-timer-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+
+    /* Overview Grid Overlay (G Key) */
+    .overview-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      background-color: var(--color-slide-bg);
+      color: var(--color-ink);
+      padding: var(--space-6) var(--space-8);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-4);
+      overflow: hidden;
+    }
+
+    .overview-overlay.is-open { display: flex; }
+    .overview-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border); flex: 0 0 auto; }
+    .overview-title { font-size: 13.5px; font-weight: 700; color: var(--color-ink); }
+    .overview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); overflow-y: auto; padding: var(--space-1) var(--space-1) var(--space-2); align-content: start; flex: 1 1 auto; }
+    .overview-card { appearance: none; text-align: left; font-family: var(--font-sans); background-color: var(--color-surface-card); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); cursor: pointer; transition: border-color var(--transition-fast), background-color var(--transition-fast); min-height: 112px; }
+    .overview-card:hover { border-color: var(--color-ink-muted); background-color: var(--color-surface-subtle); }
+    .overview-card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+    .overview-card.is-current { border: 2px solid var(--color-accent); background-color: var(--color-accent-tint); }
+    .overview-card-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+    .overview-num { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--color-accent); font-variant-numeric: tabular-nums; }
+    .overview-eyebrow { font-size: 11px; font-weight: 500; color: var(--color-ink-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .overview-card-title { font-size: 13.5px; font-weight: 600; line-height: 1.4; color: var(--color-ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
     .deck-controls {
       width: min(100%, 1180px, calc((100vh - 96px) * 16 / 9));
@@ -893,6 +934,7 @@
 
       .deck-viewport { display: block; min-height: 0; padding: 0; }
       .deck-controls, .deck-progress-track, .notes-overlay { display: none; }
+      .overview-overlay { display: none !important; }
       .slide-backdrop { display: none !important; }
       .slides-stage { width: 16in; aspect-ratio: auto; border: none; overflow: visible; }
 
@@ -951,8 +993,22 @@
         <div class="deck-progress-bar" id="progress-bar"></div>
       </div>
       <div class="notes-overlay" id="notes-overlay" role="region" aria-label="발표자 노트">
-        <span class="notes-title">발표자 노트 (N 키로 닫기)</span>
+        <div class="notes-header">
+          <span class="notes-title">발표자 노트 (N 키로 닫기)</span>
+          <div class="notes-timer-group">
+            <span class="notes-timer" id="notes-timer">00:00</span>
+            <button type="button" class="notes-timer-btn" id="btn-timer-toggle">시작</button>
+            <button type="button" class="notes-timer-btn" id="btn-timer-reset">초기화</button>
+          </div>
+        </div>
         <div id="notes-body"></div>
+      </div>
+      <div class="overview-overlay" id="overview-overlay" role="dialog" aria-modal="true" aria-label="전체 슬라이드 개요">
+        <div class="overview-header">
+          <span class="overview-title">전체 슬라이드 개요 (G 또는 Esc로 닫기)</span>
+          <button type="button" class="nav-btn" id="btn-overview-close" aria-label="개요 닫기">닫기</button>
+        </div>
+        <div class="overview-grid" id="overview-grid"></div>
       </div>
     </main>
 
@@ -962,8 +1018,9 @@
         <span class="slide-counter" id="slide-counter">01 / 01</span>
         <button type="button" class="nav-btn" id="btn-next" aria-label="다음 단계 또는 슬라이드">다음</button>
       </div>
-      <span class="nav-hint">←/→ 단계 이동, Shift+→ 다음 슬라이드, T 테마, N 노트</span>
+      <span class="nav-hint">←/→ 단계 이동, Shift+→ 다음 슬라이드, G 개요, T 테마, N 노트</span>
       <div class="nav-group">
+        <button type="button" class="nav-btn" id="btn-overview" aria-pressed="false">개요 (G)</button>
         <button type="button" class="nav-btn" id="btn-theme" aria-pressed="false">테마 (T)</button>
         <button type="button" class="nav-btn" id="btn-notes" aria-pressed="false">노트 (N)</button>
         <button type="button" class="nav-btn" id="btn-print" aria-label="16:9 가로 PDF 인쇄">PDF 인쇄</button>
@@ -975,7 +1032,7 @@
     /* === AI EDITABLE ZONE START === */
     const DECK_CONFIG = {
       theme: "light", // "light" (#FAFAFA) | "dark" (#0F172A, 발표 중 T 키 토글 가능)
-      backdrop: "none" // "none" | "circuit-pulse" | "chip-fanout" | "matrix-ripple" (title·divider 전용)
+      backdrop: "none" // "none" | "circuit-pulse" | "chip-fanout" | "matrix-ripple" | "dot-scan" | "contour-wave" (title·divider 전용)
     };
 
     const SLIDES_DATA = [
@@ -1116,6 +1173,87 @@
             { x: "W7", baseline: 94.0, current: 96.4 }
           ],
           options: { unit: "%", yMin: 88, yMax: 100, targetLine: 95.0, calloutIdx: 4, height: 240 }
+        }
+      },
+      {
+        type: "split",
+        eyebrow: "반도체 공정 · AI 아키텍처",
+        title: "설비 센서에서 APC 자동 제어까지 40ms 미만 폐루프 구축",
+        splitRatio: "40:60",
+        reveal: true,
+        notes: "좌측 4단계 불릿과 우측 2D 아키텍처 다이어그램이 양방향으로 연동됩니다. 불릿 이동이나 노드 클릭으로 각 폐루프 구간을 강조할 수 있습니다.",
+        left: {
+          block: "bullets",
+          items: [
+            "1단계 설비·센서: Etch/CVD 챔버 12대에서 초당 1,000샘플 스트림 수집",
+            "2단계 FDC 수집: 결측 필터링과 윈도우 정규화로 실시간 특징 추출",
+            "3단계 AI 추론: 드리프트·OOC 이상 패턴을 40ms 이내 실시간 탐지",
+            "4단계 자동 제어: 엔지니어 TOP-3 원인 요약 및 APC 자동 레시피 보정"
+          ]
+        },
+        right: {
+          block: "arch_2d",
+          caption: "Fab-to-APC 실시간 폐루프 아키텍처",
+          data: {
+            groups: [
+              { col: 0, title: "FAB / FDC" },
+              { col: 1, title: "AI INFERENCE" },
+              { col: 2, title: "CONTROL / APC" }
+            ],
+            nodes: [
+              { id: "fab", col: 0, row: 0, title: "설비·센서", sub: "Etch/CVD 12대 · 1kHz", step: 0 },
+              { id: "fdc", col: 0, row: 1, title: "FDC 수집·정규화", sub: "결측 필터 · 윈도우 특징", step: 1 },
+              { id: "ai", col: 1, title: "AI 이상 탐지", sub: "드리프트·OOC (<40ms)", step: 2 },
+              { id: "apc", col: 2, row: 0, title: "APC 자동 보정", sub: "레시피 파라미터 피드백", step: 3 },
+              { id: "eng", col: 2, row: 1, title: "엔지니어 대시보드", sub: "TOP-3 원인 요약", step: 3 }
+            ],
+            edges: [
+              { from: "fab", to: "fdc", label: "1,000Hz", step: 0 },
+              { from: "fdc", to: "ai", label: "Feature", step: 1 },
+              { from: "ai", to: "apc", label: "<40ms", step: 2 },
+              { from: "ai", to: "eng", label: "Alert", step: 2 }
+            ],
+            feedback: { from: "apc", to: "fab", label: "APC 폐루프 보정", step: 3 }
+          }
+        }
+      },
+      {
+        type: "split",
+        eyebrow: "공정 수율 · FDC 진단",
+        title: "Edge-Ring 불량 패턴과 챔버 압력 OOC 구간 동시 포착",
+        splitRatio: "40:60",
+        notes: "좌측 웨이퍼 빈 맵의 Edge-Ring 불량 클러스터와 우측 W08~W09 구간의 챔버 압력 UCL(104mT) 초과 이벤트를 함께 점검합니다.",
+        left: {
+          block: "chart",
+          caption: "웨이퍼 빈 맵 (Edge-Ring)",
+          chartType: "wafer_bin_map",
+          data: {
+            yieldPct: 91.4,
+            pattern: "edge-ring",
+            defectSummary: "Edge-Ring 불량 클러스터 탐지"
+          }
+        },
+        right: {
+          block: "chart",
+          caption: "FDC 챔버 압력 관리도 (SPC)",
+          chartType: "spc_control",
+          data: [
+            { x: "W01", value: 94.6 },
+            { x: "W02", value: 95.4 },
+            { x: "W03", value: 93.8 },
+            { x: "W04", value: 96.1 },
+            { x: "W05", value: 95.0 },
+            { x: "W06", value: 97.4 },
+            { x: "W07", value: 99.8 },
+            { x: "W08", value: 105.6 },
+            { x: "W09", value: 104.8 },
+            { x: "W10", value: 98.2 },
+            { x: "W11", value: 95.6 },
+            { x: "W12", value: 94.9 },
+            { x: "W13", value: 95.3 },
+            { x: "W14", value: 94.8 }
+          ],
+          options: { ucl: 104, cl: 95, lcl: 86, unit: "mT", height: 240 }
         }
       },
       {
@@ -1370,6 +1508,1046 @@
         bullet_kpi, bulletKpi: bullet_kpi,
         stacked_bar, stackedBar: stacked_bar
       });
+    })();
+
+    /* =========================================================================
+       Embedded Domain Modules (charts: wafer_bin_map, spc_control, shap_flow,
+       yield_waterfall, defect_pareto; diagrams: arch_2d with bidirectional node click)
+       ========================================================================= */
+    (function registerDomainChartsAndDiagrams() {
+      "use strict";
+      var FONT = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic",-apple-system,sans-serif';
+      var NS = "http://www.w3.org/2000/svg";
+      var archSeq = 0;
+
+      function el(tag, attrs, text) {
+        var n = document.createElementNS(NS, tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            if (attrs[k] !== undefined && attrs[k] !== null) n.setAttribute(k, String(attrs[k]));
+          });
+        }
+        if (text !== undefined && text !== null) n.textContent = String(text);
+        return n;
+      }
+
+      /* 1. Wafer Bin Map */
+      function hash2d(x, y) {
+        var h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+        return h - Math.floor(h);
+      }
+
+      function buildGridDies(pattern) {
+        var dies = [];
+        var p = pattern || "edge-ring";
+        for (var gy = -8; gy <= 8; gy++) {
+          for (var gx = -8; gx <= 8; gx++) {
+            var r = Math.sqrt(gx * gx + gy * gy);
+            if (r > 8.15 || (gy === 8 && gx === 0)) continue;
+            var normR = r / 8.15;
+            var h = hash2d(gx, gy);
+            var status = "pass";
+            if (p === "edge-ring") {
+              if (normR > 0.87 && h < 0.72) status = "fail";
+              else if (normR > 0.80 && h < 0.42) status = "warn";
+              else if (h < 0.025) status = "fail";
+            } else if (p === "scratch") {
+              var curve = 0.62 * gx - 1.1 + 0.06 * gx * gx;
+              var d = Math.abs(gy - curve);
+              if (gx >= -6 && gx <= 6 && d < 0.68) status = "fail";
+              else if (gx >= -6 && gx <= 6 && d < 1.18 && h < 0.65) status = "warn";
+              else if (h < 0.02) status = "fail";
+            } else if (p === "cluster") {
+              var dc = Math.sqrt(Math.pow(gx - 3.1, 2) + Math.pow(gy + 2.3, 2));
+              if (dc < 2.1 && h < 0.88) status = "fail";
+              else if (dc < 3.0 && h < 0.55) status = "warn";
+              else if (h < 0.025) status = "fail";
+            } else if (p === "center") {
+              if (normR < 0.28 && h < 0.88) status = "fail";
+              else if (normR < 0.41 && h < 0.58) status = "warn";
+              else if (h < 0.02) status = "fail";
+            } else {
+              if (h < 0.06) status = "fail";
+              else if (h < 0.11) status = "warn";
+            }
+            dies.push({ x: gx, y: gy, status: status });
+          }
+        }
+        return dies;
+      }
+
+      function normalizeCustomDies(raw) {
+        var xs = raw.map(function (d) { return Number(d.x); }).filter(isFinite);
+        var ys = raw.map(function (d) { return Number(d.y); }).filter(isFinite);
+        if (!xs.length || !ys.length) return [];
+        var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
+        var minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+        var inGrid = minX >= -8.5 && maxX <= 8.5 && minY >= -8.5 && maxY <= 8.5;
+        var spanX = maxX - minX || 1, spanY = maxY - minY || 1;
+        var out = [];
+        for (var i = 0; i < raw.length; i++) {
+          var rx = Number(raw[i].x), ry = Number(raw[i].y);
+          if (!isFinite(rx) || !isFinite(ry)) continue;
+          var gx = inGrid ? rx : ((rx - minX) / spanX) * 14 - 7;
+          var gy = inGrid ? ry : ((ry - minY) / spanY) * 14 - 7;
+          if (Math.sqrt(gx * gx + gy * gy) > 8.2) continue;
+          var st = raw[i].status === "fail" || raw[i].status === "warn" ? raw[i].status : "pass";
+          out.push({ x: gx, y: gy, status: st });
+        }
+        return out;
+      }
+
+      function renderWaferBinMap(containerEl, data, options) {
+        if (!containerEl) return;
+        options = options || {};
+        containerEl.innerHTML = "";
+        var valid = data && typeof data === "object" && (
+          isFinite(Number(data.yieldPct)) ||
+          (Array.isArray(data.dies) && data.dies.length > 0) ||
+          typeof data.pattern === "string"
+        );
+        if (!valid) { containerEl.textContent = "—"; return; }
+
+        var dies = Array.isArray(data.dies) && data.dies.length ? normalizeCustomDies(data.dies) : buildGridDies(data.pattern);
+        if (!dies.length) { containerEl.textContent = "—"; return; }
+
+        var counts = { pass: 0, fail: 0, warn: 0 };
+        dies.forEach(function (d) { counts[d.status] = (counts[d.status] || 0) + 1; });
+        var yieldVal = isFinite(Number(data.yieldPct)) ? Number(data.yieldPct) : (counts.pass / dies.length) * 100;
+
+        var cx = 136, cy = 152, R = 114, pitch = 12.6, cell = 10.6;
+        var svg = el("svg", {
+          viewBox: "0 0 360 300", width: "100%", role: "img", "aria-label": "Wafer Bin Map",
+          style: "display:block;font-family:" + FONT + ";font-variant-numeric:tabular-nums;"
+        });
+
+        var notchDx = 6, notchDy = Math.sqrt(R * R - notchDx * notchDx);
+        var waferPath = "M " + (cx + notchDx).toFixed(2) + " " + (cy + notchDy).toFixed(2) +
+          " A " + R + " " + R + " 0 1 0 " + (cx - notchDx).toFixed(2) + " " + (cy + notchDy).toFixed(2) +
+          " L " + cx + " " + (cy + R - 7.5).toFixed(2) + " Z";
+
+        svg.appendChild(el("path", {
+          d: waferPath, fill: "var(--chart-surface, #FFFFFF)",
+          stroke: "var(--chart-ink, #1F2937)", "stroke-width": "1.6"
+        }));
+
+        var colors = {
+          pass: { fill: "var(--chart-accent, #1E3A5F)", opacity: "0.22", stroke: "var(--chart-accent, #1E3A5F)", sOp: "0.35" },
+          fail: { fill: "var(--color-negative, #B91C1C)", opacity: "0.88", stroke: "var(--color-negative, #B91C1C)", sOp: "1" },
+          warn: { fill: "var(--heat-warn-ink, #B45309)", opacity: "0.78", stroke: "var(--heat-warn-ink, #B45309)", sOp: "0.95" }
+        };
+
+        var dieGroup = el("g");
+        dies.forEach(function (d) {
+          var st = colors[d.status] || colors.pass;
+          dieGroup.appendChild(el("rect", {
+            x: (cx + d.x * pitch - cell / 2).toFixed(1),
+            y: (cy + d.y * pitch - cell / 2).toFixed(1),
+            width: cell, height: cell, rx: "1.6",
+            fill: st.fill, "fill-opacity": st.opacity,
+            stroke: st.stroke, "stroke-opacity": st.sOp, "stroke-width": "0.6"
+          }));
+        });
+        svg.appendChild(dieGroup);
+
+        var rx = 266;
+        svg.appendChild(el("text", { x: rx, y: 46, fill: "var(--chart-muted, #6B7280)", "font-size": "10.5", "font-weight": "600" }, options.title || "WAFER YIELD"));
+        svg.appendChild(el("text", { x: rx, y: 76, fill: "var(--chart-ink, #1F2937)", "font-size": "24", "font-weight": "700" }, yieldVal.toFixed(1) + "%"));
+        svg.appendChild(el("text", { x: rx, y: 94, fill: "var(--chart-muted, #6B7280)", "font-size": "10" }, "총 " + dies.length + " dies"));
+
+        if (data.defectSummary || data.pattern) {
+          var summary = String(data.defectSummary || data.pattern);
+          svg.appendChild(el("rect", { x: rx, y: 108, width: 84, height: 22, rx: "4", fill: "var(--chart-grid, #E5E7EB)", "fill-opacity": "0.55" }));
+          svg.appendChild(el("text", { x: rx + 6, y: 122.5, fill: "var(--chart-ink, #1F2937)", "font-size": "9.5", "font-weight": "600" }, summary.length > 12 ? summary.slice(0, 12) + "…" : summary));
+        }
+
+        var legend = [
+          { key: "pass", label: "정상", count: counts.pass },
+          { key: "fail", label: "불량", count: counts.fail },
+          { key: "warn", label: "주의", count: counts.warn }
+        ];
+        legend.forEach(function (item, idx) {
+          var ly = 160 + idx * 28;
+          var st = colors[item.key];
+          svg.appendChild(el("rect", { x: rx, y: ly - 9, width: 10, height: 10, rx: "2", fill: st.fill, "fill-opacity": st.opacity, stroke: st.stroke, "stroke-width": "0.8" }));
+          svg.appendChild(el("text", { x: rx + 16, y: ly, fill: "var(--chart-ink, #1F2937)", "font-size": "11", "font-weight": "500" }, item.label));
+          svg.appendChild(el("text", { x: 350, y: ly, "text-anchor": "end", fill: "var(--chart-muted, #6B7280)", "font-size": "11", "font-weight": "600" }, item.count));
+        });
+
+        svg.appendChild(el("text", { x: cx, y: 286, "text-anchor": "middle", fill: "var(--chart-muted, #6B7280)", "font-size": "9.5" }, "Notch (6h)"));
+        containerEl.appendChild(svg);
+      }
+
+      /* 2. SPC Control Chart */
+      function fmtSpcNum(v, unit) {
+        var s = Math.abs(v) >= 100 ? v.toFixed(0) : (Math.round(v * 10) / 10).toString();
+        return unit ? s + unit : s;
+      }
+
+      function renderSpcControl(containerEl, data, options) {
+        if (!containerEl) return;
+        options = options || {};
+        containerEl.innerHTML = "";
+        if (!Array.isArray(data) || !data.length) { containerEl.textContent = "—"; return; }
+
+        var pts = [];
+        for (var i = 0; i < data.length; i++) {
+          var row = data[i];
+          if (!row || typeof row !== "object") continue;
+          var val = Number(row.value);
+          if (!isFinite(val)) continue;
+          pts.push({ x: row.x !== undefined && row.x !== null ? String(row.x) : String(i + 1), value: val });
+        }
+        if (!pts.length) { containerEl.textContent = "—"; return; }
+
+        var W = isFinite(Number(options.width)) && Number(options.width) > 120 ? Number(options.width) : 560;
+        var H = isFinite(Number(options.height)) && Number(options.height) > 100 ? Number(options.height) : 240;
+        var unit = options.unit ? String(options.unit) : "";
+
+        var vals = pts.map(function (p) { return p.value; });
+        var mean = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+        var cl = isFinite(Number(options.cl)) ? Number(options.cl) : mean;
+        var variance = vals.reduce(function (a, b) { return a + Math.pow(b - cl, 2); }, 0) / Math.max(1, vals.length);
+        var sigma = Math.sqrt(variance) || Math.max(1, Math.abs(cl) * 0.05);
+        var ucl = isFinite(Number(options.ucl)) ? Number(options.ucl) : cl + 3 * sigma;
+        var lcl = isFinite(Number(options.lcl)) ? Number(options.lcl) : cl - 3 * sigma;
+
+        var minV = Math.min.apply(null, vals.concat([lcl, cl]));
+        var maxV = Math.max.apply(null, vals.concat([ucl, cl]));
+        var padV = (maxV - minV) * 0.16 || 1;
+        minV -= padV; maxV += padV;
+
+        var padL = 46, padR = 74, padT = 26, padB = 30;
+        var plotW = W - padL - padR, plotH = H - padT - padB;
+        function xPos(idx) { return pts.length === 1 ? padL + plotW / 2 : padL + (idx / (pts.length - 1)) * plotW; }
+        function yPos(v) { return padT + ((maxV - v) / (maxV - minV)) * plotH; }
+
+        var svg = el("svg", {
+          viewBox: "0 0 " + W + " " + H, width: "100%", role: "img", "aria-label": "SPC Control Chart",
+          style: "display:block;font-family:" + FONT + ";font-variant-numeric:tabular-nums;"
+        });
+
+        var yUcl = yPos(ucl), yCl = yPos(cl), yLcl = yPos(lcl);
+        svg.appendChild(el("rect", {
+          x: padL, y: Math.min(yUcl, yLcl), width: plotW, height: Math.abs(yLcl - yUcl),
+          fill: "var(--chart-accent, #1E3A5F)", "fill-opacity": "0.045"
+        }));
+
+        for (var g = 0; g <= 3; g++) {
+          var gv = minV + ((maxV - minV) * g) / 3;
+          var gy = yPos(gv);
+          svg.appendChild(el("line", { x1: padL, y1: gy, x2: padL + plotW, y2: gy, stroke: "var(--chart-grid, #E5E7EB)", "stroke-width": "0.8" }));
+          svg.appendChild(el("text", { x: padL - 7, y: gy + 3.5, "text-anchor": "end", fill: "var(--chart-muted, #6B7280)", "font-size": "9.5" }, fmtSpcNum(gv, unit)));
+        }
+
+        var limits = [
+          { y: yUcl, label: "UCL " + fmtSpcNum(ucl, unit), color: "var(--color-negative, #B91C1C)", dash: "4 3" },
+          { y: yCl, label: "CL " + fmtSpcNum(cl, unit), color: "var(--chart-muted, #6B7280)", dash: "3 3" },
+          { y: yLcl, label: "LCL " + fmtSpcNum(lcl, unit), color: "var(--color-negative, #B91C1C)", dash: "4 3" }
+        ];
+        limits.forEach(function (lm) {
+          svg.appendChild(el("line", {
+            x1: padL, y1: lm.y, x2: padL + plotW, y2: lm.y,
+            stroke: lm.color, "stroke-width": "1.1", "stroke-dasharray": lm.dash
+          }));
+          svg.appendChild(el("text", {
+            x: padL + plotW + 6, y: lm.y + 3.5, fill: lm.color, "font-size": "9.5", "font-weight": "600"
+          }, lm.label));
+        });
+
+        var polyPts = pts.map(function (p, idx) { return xPos(idx).toFixed(1) + "," + yPos(p.value).toFixed(1); }).join(" ");
+        svg.appendChild(el("polyline", {
+          points: polyPts, fill: "none", stroke: "var(--chart-accent, #1E3A5F)",
+          "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round"
+        }));
+
+        var oocCount = 0;
+        var step = Math.max(1, Math.ceil(pts.length / 8));
+        pts.forEach(function (p, idx) {
+          var cx = xPos(idx), cy = yPos(p.value);
+          var isOoc = p.value > ucl || p.value < lcl;
+          if (isOoc) {
+            oocCount++;
+            svg.appendChild(el("circle", { cx: cx, cy: cy, r: "6.5", fill: "none", stroke: "var(--color-negative, #B91C1C)", "stroke-width": "1.6" }));
+            svg.appendChild(el("circle", { cx: cx, cy: cy, r: "3", fill: "var(--color-negative, #B91C1C)" }));
+            var labelY = p.value > ucl ? Math.max(padT + 9, cy - 10) : Math.min(padT + plotH - 4, cy + 16);
+            svg.appendChild(el("text", {
+              x: cx, y: labelY, "text-anchor": "middle",
+              fill: "var(--color-negative, #B91C1C)", "font-size": "9", "font-weight": "700"
+            }, "OOC " + fmtSpcNum(p.value, unit)));
+          } else {
+            svg.appendChild(el("circle", {
+              cx: cx, cy: cy, r: "2.8", fill: "var(--chart-surface, #FFFFFF)",
+              stroke: "var(--chart-accent, #1E3A5F)", "stroke-width": "1.6"
+            }));
+          }
+
+          if (idx % step === 0 || idx === pts.length - 1) {
+            svg.appendChild(el("text", {
+              x: cx, y: H - 10, "text-anchor": "middle", fill: "var(--chart-muted, #6B7280)", "font-size": "9.5"
+            }, p.x));
+          }
+        });
+
+        svg.appendChild(el("text", {
+          x: padL, y: 14, fill: oocCount ? "var(--color-negative, #B91C1C)" : "var(--chart-muted, #6B7280)",
+          "font-size": "10", "font-weight": "600"
+        }, oocCount ? ("OOC 감지: " + oocCount + "건") : "SPC 정상 범위 내"));
+
+        containerEl.appendChild(svg);
+      }
+
+      /* 3. SHAP Feature Attribution Flow */
+      function shapToneColor(tone) {
+        if (tone === "accent") return "var(--chart-accent, #1E3A5F)";
+        if (tone === "warn") return "var(--heat-warn-ink, #B45309)";
+        return "var(--chart-muted, #6B7280)";
+      }
+
+      function renderShapFlow(containerEl, data, options) {
+        if (!containerEl) return;
+        options = options || {};
+        containerEl.innerHTML = "";
+        if (!data || typeof data !== "object" || !Array.isArray(data.features)) { containerEl.textContent = "—"; return; }
+
+        var features = data.features.filter(function (f) {
+          return f && typeof f === "object" && isFinite(Number(f.share)) && Number(f.share) > 0;
+        }).map(function (f) {
+          return { name: String(f.name || "Feature"), share: Number(f.share), tone: f.tone || "neutral" };
+        });
+        if (!features.length) { containerEl.textContent = "—"; return; }
+
+        var totalShare = features.reduce(function (s, f) { return s + f.share; }, 0);
+        var W = 560, H = 240;
+        var svg = el("svg", {
+          viewBox: "0 0 " + W + " " + H, width: "100%", role: "img", "aria-label": "SHAP Feature Attribution Flow",
+          style: "display:block;font-family:" + FONT + ";font-variant-numeric:tabular-nums;"
+        });
+
+        var leftBarX = 168, barW = 7, rightBarX = 406;
+        var topY = 24, bottomY = 216, availH = bottomY - topY;
+        var gap = features.length > 1 ? Math.min(12, Math.max(4, Math.floor(48 / features.length))) : 0;
+        var usableLeftH = Math.max(40, availH - gap * (features.length - 1));
+        var targetH = Math.min(148, Math.max(76, usableLeftH * 0.78));
+        var targetTop = topY + (availH - targetH) / 2;
+
+        var curL = topY, curR = targetTop;
+        var midX = (leftBarX + barW + rightBarX) / 2;
+
+        features.forEach(function (f) {
+          var ratio = f.share / totalShare;
+          var hL = Math.max(8, ratio * usableLeftH);
+          var hR = Math.max(3, ratio * targetH);
+          var col = shapToneColor(f.tone);
+
+          var x0 = leftBarX + barW, x1 = rightBarX;
+          var y0t = curL, y0b = curL + hL;
+          var y1t = curR, y1b = curR + hR;
+
+          var ribbonPath = "M " + x0 + " " + y0t.toFixed(1) +
+            " C " + midX.toFixed(1) + " " + y0t.toFixed(1) + ", " + midX.toFixed(1) + " " + y1t.toFixed(1) + ", " + x1 + " " + y1t.toFixed(1) +
+            " L " + x1 + " " + y1b.toFixed(1) +
+            " C " + midX.toFixed(1) + " " + y1b.toFixed(1) + ", " + midX.toFixed(1) + " " + y0b.toFixed(1) + ", " + x0 + " " + y0b.toFixed(1) + " Z";
+
+          svg.appendChild(el("path", {
+            d: ribbonPath, fill: col, "fill-opacity": f.tone === "accent" ? "0.26" : "0.18",
+            stroke: col, "stroke-opacity": "0.35", "stroke-width": "0.7"
+          }));
+
+          svg.appendChild(el("rect", { x: leftBarX, y: y0t.toFixed(1), width: barW, height: hL.toFixed(1), rx: "2", fill: col }));
+          svg.appendChild(el("rect", { x: rightBarX, y: y1t.toFixed(1), width: barW, height: hR.toFixed(1), rx: "1.5", fill: col }));
+
+          var labelY = y0t + hL / 2 + 3.5;
+          var nameText = f.name.length > 16 ? f.name.slice(0, 15) + "…" : f.name;
+          svg.appendChild(el("text", {
+            x: leftBarX - 42, y: labelY, "text-anchor": "end",
+            fill: "var(--chart-ink, #1F2937)", "font-size": "11", "font-weight": f.tone === "accent" ? "600" : "500"
+          }, nameText));
+          svg.appendChild(el("text", {
+            x: leftBarX - 8, y: labelY, "text-anchor": "end",
+            fill: col, "font-size": "10.5", "font-weight": "700"
+          }, Math.round(f.share) + "%"));
+
+          curL += hL + gap;
+          curR += hR;
+        });
+
+        var boxX = rightBarX + barW + 8, boxW = W - boxX - 12;
+        svg.appendChild(el("rect", {
+          x: boxX, y: targetTop - 4, width: boxW, height: targetH + 8, rx: "8",
+          fill: "var(--chart-surface, #FFFFFF)", stroke: "var(--chart-accent, #1E3A5F)", "stroke-width": "1.5"
+        }));
+        svg.appendChild(el("text", {
+          x: boxX + boxW / 2, y: targetTop + targetH / 2 - 8, "text-anchor": "middle",
+          fill: "var(--chart-muted, #6B7280)", "font-size": "10.5", "font-weight": "600"
+        }, data.targetLabel || "예측 결과"));
+        svg.appendChild(el("text", {
+          x: boxX + boxW / 2, y: targetTop + targetH / 2 + 18, "text-anchor": "middle",
+          fill: "var(--chart-ink, #1F2937)", "font-size": "21", "font-weight": "700"
+        }, data.targetValue !== undefined && data.targetValue !== null ? String(data.targetValue) : "—"));
+
+        containerEl.appendChild(svg);
+      }
+
+      /* 4. 2D System Architecture Diagram (arch_2d) with node click onSelect */
+      function renderArch2d(containerEl, data, options) {
+        var noop = { setFocus: function () {}, reset: function () {} };
+        if (!containerEl) return noop;
+        options = options || {};
+        containerEl.innerHTML = "";
+        if (!data || typeof data !== "object" || !Array.isArray(data.nodes) || !data.nodes.length) {
+          containerEl.textContent = "—";
+          return noop;
+        }
+
+        var uid = "arch2d_" + (++archSeq);
+        var svg = el("svg", {
+          viewBox: "0 0 680 310", width: "100%", role: "img",
+          "aria-label": options.title || "2D System Architecture Diagram",
+          style: "display:block;font-family:" + FONT + ";font-variant-numeric:tabular-nums;"
+        });
+
+        var defs = el("defs");
+        function addMarker(id, color) {
+          var m = el("marker", { id: id, viewBox: "0 0 10 10", refX: "8.5", refY: "5", markerWidth: "6", markerHeight: "6", orient: "auto" });
+          m.appendChild(el("path", { d: "M 0 1.5 L 9 5 L 0 8.5 z", fill: color }));
+          defs.appendChild(m);
+        }
+        addMarker(uid + "_arr", "var(--chart-muted, #6B7280)");
+        addMarker(uid + "_arr_hi", "var(--chart-accent, #1E3A5F)");
+        svg.appendChild(defs);
+
+        var colX = [16, 242, 468], colW = 196, nodeW = 168, nodeH = 68;
+        var rowY = [46, 148];
+
+        (data.groups || []).forEach(function (g) {
+          var c = Math.max(0, Math.min(2, Number(g.col) || 0));
+          svg.appendChild(el("rect", {
+            x: colX[c], y: 14, width: colW, height: 224, rx: "10",
+            fill: "var(--chart-surface, #FFFFFF)", stroke: "var(--chart-grid, #E5E7EB)",
+            "stroke-width": "1.2", "stroke-dasharray": "4 3"
+          }));
+          svg.appendChild(el("text", {
+            x: colX[c] + 12, y: 31, fill: "var(--chart-muted, #6B7280)",
+            "font-size": "10", "font-weight": "700", "letter-spacing": "0.03em"
+          }, g.title || ""));
+        });
+
+        var colCounts = [0, 0, 0];
+        data.nodes.forEach(function (n) { colCounts[Math.max(0, Math.min(2, Number(n.col) || 0))]++; });
+
+        var nodeMap = {};
+        var nodeEls = [];
+        data.nodes.forEach(function (n) {
+          var c = Math.max(0, Math.min(2, Number(n.col) || 0));
+          var r = n.row === 1 ? 1 : 0;
+          var x = colX[c] + (colW - nodeW) / 2;
+          var y = (colCounts[c] === 1 && n.row === undefined) ? 97 : rowY[r];
+          nodeMap[n.id] = { x: x, y: y, w: nodeW, h: nodeH, cx: x + nodeW / 2, cy: y + nodeH / 2, col: c, row: r, data: n };
+        });
+
+        var edgeEls = [];
+        function drawBadge(g, x, y, text) {
+          if (!text) return null;
+          var bw = Math.min(130, Math.max(40, text.length * 6.2 + 12));
+          var rect = el("rect", {
+            x: (x - bw / 2).toFixed(1), y: (y - 9).toFixed(1), width: bw.toFixed(1), height: "18", rx: "9",
+            fill: "var(--chart-surface, #FFFFFF)", stroke: "var(--chart-grid, #E5E7EB)", "stroke-width": "1"
+          });
+          var label = el("text", {
+            x: x.toFixed(1), y: (y + 3.2).toFixed(1), "text-anchor": "middle",
+            fill: "var(--chart-muted, #6B7280)", "font-size": "9", "font-weight": "600"
+          }, text);
+          g.appendChild(rect);
+          g.appendChild(label);
+          return { rect: rect, label: label };
+        }
+
+        (data.edges || []).forEach(function (e) {
+          var a = nodeMap[e.from], b = nodeMap[e.to];
+          if (!a || !b) return;
+          var g = el("g");
+          var d, bx, by;
+          if (a.col === b.col) {
+            var down = b.y > a.y;
+            var y1 = down ? a.y + a.h : a.y, y2 = down ? b.y : b.y + b.h;
+            d = "M " + a.cx + " " + y1 + " L " + b.cx + " " + y2;
+            bx = a.cx; by = (y1 + y2) / 2;
+          } else {
+            var right = b.col > a.col;
+            var x1 = right ? a.x + a.w : a.x, x2 = right ? b.x : b.x + b.w;
+            var mx = (x1 + x2) / 2;
+            d = Math.abs(a.cy - b.cy) < 2
+              ? "M " + x1 + " " + a.cy + " L " + x2 + " " + b.cy
+              : "M " + x1 + " " + a.cy + " L " + mx + " " + a.cy + " L " + mx + " " + b.cy + " L " + x2 + " " + b.cy;
+            bx = mx; by = (a.cy + b.cy) / 2 - (Math.abs(a.cy - b.cy) < 2 ? 11 : 0);
+          }
+          var path = el("path", {
+            d: d, fill: "none", stroke: "var(--chart-muted, #6B7280)",
+            "stroke-width": "1.4", "marker-end": "url(#" + uid + "_arr)"
+          });
+          g.appendChild(path);
+          var badge = drawBadge(g, bx, by, e.label);
+          svg.appendChild(g);
+          edgeEls.push({ g: g, path: path, badge: badge, step: e.step });
+        });
+
+        if (data.feedback && nodeMap[data.feedback.from] && nodeMap[data.feedback.to]) {
+          var fa = nodeMap[data.feedback.from], fb = nodeMap[data.feedback.to];
+          var fg = el("g"), fy = 278;
+          var fd = "M " + fa.cx + " " + (fa.y + fa.h) + " L " + fa.cx + " " + fy + " L " + fb.cx + " " + fy + " L " + fb.cx + " " + (fb.y + fb.h + 2);
+          var fpath = el("path", {
+            d: fd, fill: "none", stroke: "var(--chart-muted, #6B7280)",
+            "stroke-width": "1.35", "stroke-dasharray": "5 3", "marker-end": "url(#" + uid + "_arr)"
+          });
+          fg.appendChild(fpath);
+          var fbadge = drawBadge(fg, (fa.cx + fb.cx) / 2, fy, data.feedback.label);
+          svg.appendChild(fg);
+          edgeEls.push({ g: fg, path: fpath, badge: fbadge, step: data.feedback.step });
+        }
+
+        function applyFocus(stepIdx) {
+          var hasFocus = stepIdx !== null && stepIdx !== undefined && isFinite(Number(stepIdx));
+          var target = hasFocus ? Number(stepIdx) : null;
+          nodeEls.forEach(function (item) {
+            var active = !hasFocus || item.step === target;
+            item.box.setAttribute("stroke", hasFocus && active ? "var(--chart-accent, #1E3A5F)" : (hasFocus ? "var(--chart-grid, #E5E7EB)" : "var(--chart-ink, #1F2937)"));
+            item.box.setAttribute("stroke-width", hasFocus && active ? "2" : "1.2");
+            item.title.setAttribute("fill", active ? "var(--chart-ink, #1F2937)" : "var(--chart-muted, #6B7280)");
+            item.g.setAttribute("opacity", active ? "1" : "0.52");
+          });
+          edgeEls.forEach(function (item) {
+            var active = !hasFocus || item.step === target;
+            var hi = hasFocus && active;
+            item.path.setAttribute("stroke", hi ? "var(--chart-accent, #1E3A5F)" : "var(--chart-muted, #6B7280)");
+            item.path.setAttribute("stroke-width", hi ? "2" : "1.4");
+            item.path.setAttribute("marker-end", "url(#" + uid + (hi ? "_arr_hi)" : "_arr)"));
+            if (item.badge) {
+              item.badge.rect.setAttribute("stroke", hi ? "var(--chart-accent, #1E3A5F)" : "var(--chart-grid, #E5E7EB)");
+              item.badge.label.setAttribute("fill", hi ? "var(--chart-accent, #1E3A5F)" : "var(--chart-muted, #6B7280)");
+            }
+            item.g.setAttribute("opacity", active ? "1" : "0.32");
+          });
+        }
+
+        data.nodes.forEach(function (n) {
+          var m = nodeMap[n.id];
+          var g = el("g");
+          var box = el("rect", {
+            x: m.x, y: m.y, width: m.w, height: m.h, rx: "8",
+            fill: "var(--chart-surface, #FFFFFF)", stroke: "var(--chart-ink, #1F2937)", "stroke-width": "1.2"
+          });
+          var title = el("text", { x: m.x + 12, y: m.y + 28, fill: "var(--chart-ink, #1F2937)", "font-size": "12", "font-weight": "700" }, n.title || n.id);
+          var sub = el("text", { x: m.x + 12, y: m.y + 47, fill: "var(--chart-muted, #6B7280)", "font-size": "10" }, n.sub || "");
+          g.appendChild(box);
+          g.appendChild(title);
+          g.appendChild(sub);
+          if (n.step !== undefined && n.step !== null) {
+            g.style.cursor = "pointer";
+            g.setAttribute("tabindex", "0");
+            g.addEventListener("click", function () {
+              applyFocus(n.step);
+              if (typeof options.onSelect === "function") options.onSelect(n.step);
+            });
+            g.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                applyFocus(n.step);
+                if (typeof options.onSelect === "function") options.onSelect(n.step);
+              }
+            });
+          }
+          svg.appendChild(g);
+          nodeEls.push({ g: g, box: box, title: title, sub: sub, step: n.step });
+        });
+
+        containerEl.appendChild(svg);
+        return {
+          setFocus: function (stepIdx) { applyFocus(stepIdx); },
+          reset: function () { applyFocus(null); }
+        };
+      }
+
+      /* 5. Yield Waterfall Chart */
+      var CHART_HALO = "paint-order:stroke;stroke:var(--chart-surface, #FFFFFF);stroke-width:3px;stroke-linejoin:round;";
+
+      function renderChartEmpty(containerEl) {
+        var d = document.createElement("div");
+        d.setAttribute("style", "padding:20px 12px;text-align:center;color:var(--chart-muted, #6B7280);font-size:12px;font-family:" + FONT + ";");
+        d.textContent = "표시할 데이터가 없습니다 (—)";
+        containerEl.appendChild(d);
+      }
+
+      function hasChartNum(v) {
+        return v !== undefined && v !== null && v !== "" && isFinite(Number(v));
+      }
+
+      function fmtWfVal(v, unit, isDelta) {
+        var abs = Math.abs(v);
+        var numStr = abs >= 1000 ? abs.toFixed(0) : (Math.round(abs * 10) / 10).toFixed(unit === "%" || abs % 1 !== 0 ? 1 : 0);
+        var suffix = isDelta && unit === "%" ? "%p" : (unit || "");
+        if (isDelta) {
+          var sign = v > 0 ? "+" : (v < 0 ? "-" : "");
+          return sign + numStr + suffix;
+        }
+        return (v < 0 ? "-" : "") + numStr + suffix;
+      }
+
+      function fmtWfTick(v, unit) {
+        var abs = Math.abs(v);
+        var s = abs >= 1000 ? v.toFixed(0) : (Math.round(v * 10) / 10).toString();
+        return unit ? s + unit : s;
+      }
+
+      function truncateChartLabel(str, maxLen) {
+        var s = String(str || "");
+        return s.length > maxLen ? s.slice(0, maxLen - 1) + "…" : s;
+      }
+
+      function renderYieldWaterfall(containerEl, data, options) {
+        if (!containerEl) return;
+        options = options || {};
+        containerEl.innerHTML = "";
+        if (!Array.isArray(data) || !data.length) {
+          renderChartEmpty(containerEl);
+          return;
+        }
+
+        var items = [];
+        var running = 0;
+        var hasValidNum = false;
+
+        for (var i = 0; i < data.length; i++) {
+          var row = data[i];
+          if (!row || typeof row !== "object") continue;
+          var type = row.type === "total" ? "total" : "delta";
+          var label = row.label !== undefined && row.label !== null ? String(row.label) : String(i + 1);
+
+          if (hasChartNum(row.value)) {
+            var val = Number(row.value);
+            hasValidNum = true;
+            if (type === "total") {
+              items.push({ label: label, value: val, type: "total", start: 0, end: val });
+              running = val;
+            } else {
+              var start = running;
+              var end = running + val;
+              items.push({ label: label, value: val, type: "delta", start: start, end: end });
+              running = end;
+            }
+          } else if (type === "total" && hasValidNum) {
+            items.push({ label: label, value: running, type: "total", start: 0, end: running });
+          }
+        }
+
+        if (!items.length || !hasValidNum) {
+          renderChartEmpty(containerEl);
+          return;
+        }
+
+        var W = isFinite(Number(options.width)) && Number(options.width) > 120 ? Number(options.width) : 560;
+        var H = isFinite(Number(options.height)) && Number(options.height) > 100 ? Number(options.height) : 240;
+        var unit = options.unit !== undefined && options.unit !== null ? String(options.unit) : "%";
+
+        var levels = [];
+        items.forEach(function (it) {
+          levels.push(it.end);
+          if (it.type === "delta") levels.push(it.start);
+        });
+        var lo = Math.min.apply(null, levels);
+        var hi = Math.max.apply(null, levels);
+
+        var yMin, yMax;
+        if (hasChartNum(options.yMin)) {
+          yMin = Number(options.yMin);
+        } else if (lo > 0 && (hi - lo) < hi * 0.45) {
+          var span = Math.max(hi - lo, hi * 0.04, 1);
+          yMin = Math.max(0, Math.floor((lo - span * 0.65) * 2) / 2);
+        } else {
+          var rawLo = Math.min(0, lo);
+          var rawSpan = Math.max(hi - rawLo, 1);
+          yMin = rawLo < 0 ? rawLo - rawSpan * 0.15 : 0;
+        }
+
+        if (hasChartNum(options.yMax)) {
+          yMax = Number(options.yMax);
+        } else {
+          var topSpan = Math.max(hi - yMin, 1);
+          yMax = hi + topSpan * 0.18;
+          if (unit === "%" && hi <= 100 && yMax > 100 && hi + topSpan * 0.08 <= 100) {
+            yMax = 100;
+          }
+        }
+        if (yMax <= yMin) yMax = yMin + 1;
+
+        var baseVal = (yMin <= 0 && yMax >= 0) ? 0 : yMin;
+        var padL = 48, padR = 16, padT = 26, padB = 34;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+
+        function yPos(v) {
+          return padT + ((yMax - v) / (yMax - yMin)) * plotH;
+        }
+
+        var svg = el("svg", {
+          viewBox: "0 0 " + W + " " + H,
+          width: "100%",
+          role: "img",
+          "aria-label": "Yield Waterfall Chart",
+          style: "display:block;font-family:" + FONT + ";font-variant-numeric:tabular-nums;"
+        });
+
+        var gridSteps = 4;
+        for (var g = 0; g <= gridSteps; g++) {
+          var gv = yMin + ((yMax - yMin) * g) / gridSteps;
+          var gy = yPos(gv);
+          svg.appendChild(el("line", {
+            x1: padL, y1: gy, x2: padL + plotW, y2: gy,
+            stroke: g === 0 ? "var(--chart-base-line, #94A3B8)" : "var(--chart-grid, #E5E7EB)",
+            "stroke-width": g === 0 ? "1" : "0.8"
+          }));
+          svg.appendChild(el("text", {
+            x: padL - 7, y: gy + 3.5, "text-anchor": "end",
+            fill: "var(--chart-muted, #6B7280)", "font-size": "9.5"
+          }, fmtWfTick(gv, unit)));
+        }
+
+        var lastTotalIdx = -1;
+        for (var t = items.length - 1; t >= 0; t--) {
+          if (items[t].type === "total") {
+            lastTotalIdx = t;
+            break;
+          }
+        }
+
+        var slotW = plotW / items.length;
+        var barW = Math.min(54, Math.max(14, slotW * 0.56));
+        var maxChars = Math.max(5, Math.floor(slotW / 7.2));
+
+        var geom = items.map(function (it, idx) {
+          var cx = padL + slotW * (idx + 0.5);
+          var x = cx - barW / 2;
+          var vStart = it.type === "total" ? baseVal : it.start;
+          var vEnd = it.end;
+          var y1 = yPos(vStart);
+          var y2 = yPos(vEnd);
+          var top = Math.min(y1, y2);
+          var bottom = Math.max(y1, y2);
+          var h = bottom - top;
+          if (h < 2 && it.value !== 0) {
+            if (vEnd >= vStart) top = bottom - 2;
+            else bottom = top + 2;
+            h = 2;
+          }
+          return { item: it, idx: idx, cx: cx, x: x, top: top, bottom: bottom, h: Math.max(1, h), yEnd: y2 };
+        });
+
+        for (var c = 0; c < geom.length - 1; c++) {
+          var cur = geom[c];
+          var nxt = geom[c + 1];
+          svg.appendChild(el("line", {
+            x1: cur.x + barW, y1: cur.yEnd,
+            x2: nxt.x, y2: cur.yEnd,
+            stroke: "var(--chart-base-line, #94A3B8)",
+            "stroke-width": "1",
+            "stroke-dasharray": "2 2"
+          }));
+        }
+
+        geom.forEach(function (gm) {
+          var it = gm.item;
+          var fill, opacity, textFill;
+
+          if (it.type === "total") {
+            var isFinal = gm.idx === lastTotalIdx && (gm.idx > 0 || items.length === 1);
+            fill = isFinal ? "var(--chart-accent, #1E3A5F)" : "var(--chart-base, #CBD5E1)";
+            opacity = "1";
+            textFill = isFinal ? "var(--chart-accent, #1E3A5F)" : "var(--chart-ink, #1F2937)";
+          } else if (it.value < 0) {
+            fill = "var(--color-negative, #B91C1C)";
+            opacity = "0.85";
+            textFill = "var(--color-negative, #B91C1C)";
+          } else {
+            fill = "var(--color-positive, #15803D)";
+            opacity = "0.85";
+            textFill = "var(--color-positive, #15803D)";
+          }
+
+          svg.appendChild(el("rect", {
+            x: gm.x.toFixed(1),
+            y: gm.top.toFixed(1),
+            width: barW.toFixed(1),
+            height: gm.h.toFixed(1),
+            rx: "2",
+            fill: fill,
+            "fill-opacity": opacity
+          }));
+
+          var valLabel = fmtWfVal(it.value, unit, it.type === "delta");
+          var placeBelow = it.type === "delta" && it.value < 0 && (gm.bottom + 13 <= padT + plotH);
+          var labelY = placeBelow ? gm.bottom + 12 : Math.max(padT - 6, gm.top - 6);
+
+          svg.appendChild(el("text", {
+            x: gm.cx.toFixed(1),
+            y: labelY.toFixed(1),
+            "text-anchor": "middle",
+            fill: textFill,
+            "font-size": "9.5",
+            "font-weight": it.type === "total" ? "700" : "600",
+            style: CHART_HALO
+          }, valLabel));
+
+          svg.appendChild(el("text", {
+            x: gm.cx.toFixed(1),
+            y: (H - 11).toFixed(1),
+            "text-anchor": "middle",
+            fill: it.type === "total" ? "var(--chart-ink, #1F2937)" : "var(--chart-muted, #6B7280)",
+            "font-size": "9.5",
+            "font-weight": it.type === "total" ? "600" : "400"
+          }, truncateChartLabel(it.label, maxChars)));
+        });
+
+        containerEl.appendChild(svg);
+      }
+
+      /* 6. Defect Pareto Chart */
+      function niceParetoMax(v) {
+        if (v <= 0) return 4;
+        var raw = v * 1.12;
+        var exp = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+        var frac = raw / exp;
+        var nice = frac <= 1 ? 1 : (frac <= 2 ? 2 : (frac <= 4 ? 4 : (frac <= 5 ? 5 : (frac <= 8 ? 8 : 10))));
+        var ceil = nice * exp;
+        return ceil < v ? v : ceil;
+      }
+
+      function fmtParetoCount(v, unit) {
+        var s = Math.abs(v) >= 100 || v % 1 === 0 ? Math.round(v).toLocaleString("en-US") : (Math.round(v * 10) / 10).toString();
+        return unit ? s + unit : s;
+      }
+
+      function renderDefectPareto(containerEl, data, options) {
+        if (!containerEl) return;
+        options = options || {};
+        containerEl.innerHTML = "";
+        if (!Array.isArray(data) || !data.length) {
+          renderChartEmpty(containerEl);
+          return;
+        }
+
+        var rows = [];
+        for (var i = 0; i < data.length; i++) {
+          var row = data[i];
+          if (!row || typeof row !== "object") continue;
+          if (row.count === undefined || row.count === null || row.count === "") continue;
+          var cnt = Number(row.count);
+          if (!isFinite(cnt) || cnt < 0) continue;
+          rows.push({
+            label: row.label !== undefined && row.label !== null ? String(row.label) : String(i + 1),
+            count: cnt
+          });
+        }
+
+        var totalCount = rows.reduce(function (acc, r) { return acc + r.count; }, 0);
+        if (!rows.length || totalCount <= 0) {
+          renderChartEmpty(containerEl);
+          return;
+        }
+
+        var sortDesc = options.sortDescending !== false;
+        if (sortDesc) {
+          rows.sort(function (a, b) { return b.count - a.count; });
+        }
+
+        var W = isFinite(Number(options.width)) && Number(options.width) > 120 ? Number(options.width) : 560;
+        var H = isFinite(Number(options.height)) && Number(options.height) > 100 ? Number(options.height) : 240;
+        var unit = options.unit !== undefined && options.unit !== null ? String(options.unit) : "건";
+        var threshold = options.threshold !== undefined && options.threshold !== null && isFinite(Number(options.threshold))
+          ? Math.max(0, Math.min(100, Number(options.threshold)))
+          : 80;
+
+        var running = 0;
+        var items = rows.map(function (r) {
+          var cumBefore = (running / totalCount) * 100;
+          running += r.count;
+          var cumPct = (running / totalCount) * 100;
+          return {
+            label: r.label,
+            count: r.count,
+            cumBefore: cumBefore,
+            cumPct: cumPct,
+            isVitalFew: cumBefore < threshold
+          };
+        });
+
+        var maxCount = Math.max.apply(null, items.map(function (it) { return it.count; }));
+        var yMaxCount = niceParetoMax(maxCount);
+
+        var padL = 52, padR = 46, padT = 26, padB = 34;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+
+        function yCount(c) {
+          return padT + ((yMaxCount - c) / yMaxCount) * plotH;
+        }
+        function yPct(p) {
+          return padT + ((100 - p) / 100) * plotH;
+        }
+
+        var svg = el("svg", {
+          viewBox: "0 0 " + W + " " + H,
+          width: "100%",
+          role: "img",
+          "aria-label": "Defect Pareto Chart",
+          style: "display:block;font-family:" + FONT + ";font-variant-numeric:tabular-nums;"
+        });
+
+        var pctTicks = [0, 25, 50, 75, 100];
+        pctTicks.forEach(function (pct, idx) {
+          var gy = yPct(pct);
+          var countTick = (yMaxCount * pct) / 100;
+          svg.appendChild(el("line", {
+            x1: padL, y1: gy, x2: padL + plotW, y2: gy,
+            stroke: idx === 0 ? "var(--chart-base-line, #94A3B8)" : "var(--chart-grid, #E5E7EB)",
+            "stroke-width": idx === 0 ? "1" : "0.8"
+          }));
+          svg.appendChild(el("text", {
+            x: padL - 7, y: gy + 3.5, "text-anchor": "end",
+            fill: "var(--chart-muted, #6B7280)", "font-size": "9.5"
+          }, fmtParetoCount(countTick, unit)));
+          svg.appendChild(el("text", {
+            x: padL + plotW + 7, y: gy + 3.5, "text-anchor": "start",
+            fill: "var(--chart-muted, #6B7280)", "font-size": "9.5"
+          }, pct + "%"));
+        });
+
+        var slotW = plotW / items.length;
+        var barW = Math.min(54, Math.max(14, slotW * 0.56));
+        var maxChars = Math.max(5, Math.floor(slotW / 7.2));
+
+        var pts = items.map(function (it, idx) {
+          var cx = padL + slotW * (idx + 0.5);
+          var x = cx - barW / 2;
+          var barY = yCount(it.count);
+          var barH = Math.max(1, (padT + plotH) - barY);
+          var py = yPct(it.cumPct);
+          return { item: it, idx: idx, cx: cx, x: x, barY: barY, barH: barH, py: py };
+        });
+
+        pts.forEach(function (p) {
+          svg.appendChild(el("rect", {
+            x: p.x.toFixed(1),
+            y: p.barY.toFixed(1),
+            width: barW.toFixed(1),
+            height: p.barH.toFixed(1),
+            rx: "2",
+            fill: p.item.isVitalFew ? "var(--chart-accent, #1E3A5F)" : "var(--chart-base, #CBD5E1)"
+          }));
+
+          var countY = p.barH >= 18 ? p.barY + 12 : p.barY - 5;
+          var insideBar = p.barH >= 18;
+          var nearDot = Math.abs(countY - p.py) < 11;
+          if (!nearDot) {
+            svg.appendChild(el("text", {
+              x: p.cx.toFixed(1),
+              y: countY.toFixed(1),
+              "text-anchor": "middle",
+              fill: insideBar && p.item.isVitalFew ? "var(--chart-surface, #FFFFFF)" : "var(--chart-ink, #1F2937)",
+              "font-size": "9",
+              "font-weight": "600",
+              style: insideBar && p.item.isVitalFew ? "" : CHART_HALO
+            }, fmtParetoCount(p.item.count, "")));
+          }
+
+          svg.appendChild(el("text", {
+            x: p.cx.toFixed(1),
+            y: (H - 11).toFixed(1),
+            "text-anchor": "middle",
+            fill: p.item.isVitalFew ? "var(--chart-ink, #1F2937)" : "var(--chart-muted, #6B7280)",
+            "font-size": "9.5",
+            "font-weight": p.item.isVitalFew ? "600" : "400"
+          }, truncateChartLabel(p.item.label, maxChars)));
+        });
+
+        var yThresh = yPct(threshold);
+        svg.appendChild(el("line", {
+          x1: padL, y1: yThresh, x2: padL + plotW, y2: yThresh,
+          stroke: "var(--color-negative, #B91C1C)",
+          "stroke-width": "1.1",
+          "stroke-dasharray": "4 3"
+        }));
+        svg.appendChild(el("text", {
+          x: padL + 4, y: Math.max(padT + 9, yThresh - 4),
+          "text-anchor": "start",
+          fill: "var(--color-negative, #B91C1C)",
+          "font-size": "9.5",
+          "font-weight": "600",
+          style: CHART_HALO
+        }, Math.round(threshold) + "% 기준"));
+
+        var polyPoints = pts.map(function (p) {
+          return p.cx.toFixed(1) + "," + p.py.toFixed(1);
+        }).join(" ");
+        svg.appendChild(el("polyline", {
+          points: polyPoints,
+          fill: "none",
+          stroke: "var(--chart-ink, #1F2937)",
+          "stroke-width": "1.8",
+          "stroke-linejoin": "round",
+          "stroke-linecap": "round"
+        }));
+
+        var crossIdx = -1;
+        for (var k = 0; k < pts.length; k++) {
+          if (pts[k].item.cumPct >= threshold) {
+            crossIdx = k;
+            break;
+          }
+        }
+
+        pts.forEach(function (p, idx) {
+          svg.appendChild(el("circle", {
+            cx: p.cx.toFixed(1),
+            cy: p.py.toFixed(1),
+            r: "3",
+            fill: "var(--chart-surface, #FFFFFF)",
+            stroke: "var(--chart-ink, #1F2937)",
+            "stroke-width": "1.6"
+          }));
+
+          var showPct = pts.length <= 7 || idx === 0 || idx === crossIdx || idx === pts.length - 1;
+          if (showPct) {
+            var pctY = p.py <= padT + 14 ? p.py + 14 : p.py - 7;
+            svg.appendChild(el("text", {
+              x: p.cx.toFixed(1),
+              y: pctY.toFixed(1),
+              "text-anchor": "middle",
+              fill: "var(--chart-ink, #1F2937)",
+              "font-size": "9",
+              "font-weight": "600",
+              style: CHART_HALO
+            }, Math.round(p.item.cumPct) + "%"));
+          }
+        });
+
+        containerEl.appendChild(svg);
+      }
+
+      window.AIReportCharts = window.AIReportCharts || {};
+      window.AIReportCharts.wafer_bin_map = renderWaferBinMap;
+      window.AIReportCharts.waferBinMap = renderWaferBinMap;
+      window.AIReportCharts.spc_control = renderSpcControl;
+      window.AIReportCharts.spcControl = renderSpcControl;
+      window.AIReportCharts.shap_flow = renderShapFlow;
+      window.AIReportCharts.shapFlow = renderShapFlow;
+      window.AIReportCharts.yield_waterfall = renderYieldWaterfall;
+      window.AIReportCharts.yieldWaterfall = renderYieldWaterfall;
+      window.AIReportCharts.defect_pareto = renderDefectPareto;
+      window.AIReportCharts.defectPareto = renderDefectPareto;
+
+      window.AIReportDiagrams = window.AIReportDiagrams || {};
+      window.AIReportDiagrams.arch_2d = renderArch2d;
+      window.AIReportDiagrams.arch2d = renderArch2d;
     })();
 
     /* =========================================================================
@@ -2080,7 +3258,8 @@
     })();
 
     /* =========================================================================
-       Minimalist Offline Animated Backdrops (circuit-pulse, chip-fanout, matrix-ripple)
+       Minimalist Offline Animated Backdrops
+       (circuit-pulse, chip-fanout, matrix-ripple, dot-scan, contour-wave)
        Scoped strictly to title & divider slides; zero glow, zero external URLs
        ========================================================================= */
     const SlideBackdrops = (() => {
@@ -2727,8 +3906,306 @@
         };
       }
 
+      function mountDotScan(container, slideEl) {
+        const canvas = document.createElement("canvas");
+        canvas.setAttribute("aria-hidden", "true");
+        container.appendChild(canvas);
+        const ctx = canvas.getContext("2d");
+
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let isActive = false;
+        let rafId = 0;
+        let startTime = 0;
+        let lineRgb = [203, 213, 225];
+        let accentRgb = [30, 58, 95];
+
+        function readThemeColors() {
+          const cs = getComputedStyle(slideEl);
+          lineRgb = parseColorToRgb(cs.getPropertyValue("--backdrop-line"), [203, 213, 225]);
+          accentRgb = parseColorToRgb(cs.getPropertyValue("--backdrop-accent"), [30, 58, 95]);
+        }
+
+        function resize() {
+          const rect = container.getBoundingClientRect();
+          const w = Math.round(rect.width);
+          const h = Math.round(rect.height);
+          if (w <= 0 || h <= 0) return false;
+          const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (w !== width || h !== height || nextDpr !== dpr) {
+            width = w;
+            height = h;
+            dpr = nextDpr;
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+          }
+          readThemeColors();
+          if (isReducedMotion() && isActive) {
+            drawFrame(3.4);
+          }
+          return true;
+        }
+
+        function drawFrame(elapsedSec) {
+          if (!ctx || width <= 0 || height <= 0) return;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+
+          const spacing = 20;
+          const baseR = 1.15;
+          const period = 8.5;
+          const bandW = 110;
+          const halfBand = bandW * 0.5;
+          const invSqrt2 = Math.SQRT1_2;
+          const uMax = (width + height) * invSqrt2;
+          const phase = (((elapsedSec % period) + period) % period) / period;
+          const scanCenter = -halfBand + phase * (uMax + bandW);
+
+          // Ultra-subtle translucent diagonal light sheen (alpha <= 0.08, zero neon glow)
+          const g0 = (scanCenter - halfBand) * invSqrt2;
+          const g1 = (scanCenter + halfBand) * invSqrt2;
+          const sheen = ctx.createLinearGradient(g0, g0, g1, g1);
+          sheen.addColorStop(0, `rgba(${accentRgb[0]}, ${accentRgb[1]}, ${accentRgb[2]}, 0)`);
+          sheen.addColorStop(0.5, `rgba(${accentRgb[0]}, ${accentRgb[1]}, ${accentRgb[2]}, 0.065)`);
+          sheen.addColorStop(1, `rgba(${accentRgb[0]}, ${accentRgb[1]}, ${accentRgb[2]}, 0)`);
+          ctx.fillStyle = sheen;
+          ctx.fillRect(0, 0, width, height);
+
+          // Crisp architectural dot grid (20px spacing, r=1.15)
+          const startX = Math.floor((width % spacing) * 0.5) + spacing * 0.5;
+          const startY = Math.floor((height % spacing) * 0.5) + spacing * 0.5;
+          const highlighted = [];
+
+          ctx.beginPath();
+          for (let y = startY; y < height; y += spacing) {
+            for (let x = startX; x < width; x += spacing) {
+              const u = (x + y) * invSqrt2;
+              const diff = Math.abs(u - scanCenter);
+              if (diff < halfBand) {
+                const crest = 0.5 * (1 + Math.cos((Math.PI * diff) / halfBand));
+                if (crest >= 0.04) {
+                  highlighted.push([x, y, crest]);
+                  continue;
+                }
+              }
+              ctx.moveTo(x + baseR, y);
+              ctx.arc(x, y, baseR, 0, Math.PI * 2);
+            }
+          }
+          ctx.fillStyle = `rgba(${lineRgb[0]}, ${lineRgb[1]}, ${lineRgb[2]}, 0.55)`;
+          ctx.fill();
+
+          for (let i = 0; i < highlighted.length; i++) {
+            const [x, y, k] = highlighted[i];
+            const r = Math.round(lineRgb[0] + (accentRgb[0] - lineRgb[0]) * k);
+            const g = Math.round(lineRgb[1] + (accentRgb[1] - lineRgb[1]) * k);
+            const b = Math.round(lineRgb[2] + (accentRgb[2] - lineRgb[2]) * k);
+            const a = 0.55 + 0.35 * k;
+            const dotR = baseR + 0.35 * k;
+            ctx.beginPath();
+            ctx.arc(x, y, dotR, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${a.toFixed(3)})`;
+            ctx.fill();
+          }
+        }
+
+        function stopLoop() {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }
+
+        function tick(now) {
+          if (!isActive || document.hidden || isReducedMotion()) {
+            rafId = 0;
+            return;
+          }
+          if (!startTime) startTime = now;
+          drawFrame((now - startTime) * 0.001);
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function syncLoop() {
+          if (!isActive || document.hidden) {
+            stopLoop();
+            return;
+          }
+          if (!resize()) return;
+          if (isReducedMotion()) {
+            stopLoop();
+            drawFrame(3.4);
+            return;
+          }
+          if (!rafId) {
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        document.addEventListener("visibilitychange", syncLoop);
+
+        return {
+          setActive(active) {
+            isActive = Boolean(active);
+            syncLoop();
+          },
+          refreshTheme() {
+            readThemeColors();
+            if (isActive && width > 0 && height > 0) {
+              if (isReducedMotion()) {
+                drawFrame(3.4);
+              } else if (!rafId && !document.hidden) {
+                rafId = requestAnimationFrame(tick);
+              }
+            }
+          },
+          resize() {
+            if (isActive) resize();
+          }
+        };
+      }
+
+      function mountContourWave(container, slideEl) {
+        const canvas = document.createElement("canvas");
+        canvas.setAttribute("aria-hidden", "true");
+        container.appendChild(canvas);
+        const ctx = canvas.getContext("2d");
+
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let isActive = false;
+        let rafId = 0;
+        let startTime = 0;
+        let lineRgb = [203, 213, 225];
+        let accentRgb = [30, 58, 95];
+
+        function readThemeColors() {
+          const cs = getComputedStyle(slideEl);
+          lineRgb = parseColorToRgb(cs.getPropertyValue("--backdrop-line"), [203, 213, 225]);
+          accentRgb = parseColorToRgb(cs.getPropertyValue("--backdrop-accent"), [30, 58, 95]);
+        }
+
+        function resize() {
+          const rect = container.getBoundingClientRect();
+          const w = Math.round(rect.width);
+          const h = Math.round(rect.height);
+          if (w <= 0 || h <= 0) return false;
+          const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (w !== width || h !== height || nextDpr !== dpr) {
+            width = w;
+            height = h;
+            dpr = nextDpr;
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+          }
+          readThemeColors();
+          if (isReducedMotion() && isActive) {
+            drawFrame(2.2);
+          }
+          return true;
+        }
+
+        function drawFrame(elapsedSec) {
+          if (!ctx || width <= 0 || height <= 0) return;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+
+          const curveCount = 14;
+          const xMin = width * 0.48;
+          const xMax = width * 1.05;
+          const phase = elapsedSec * 0.25;
+          const yStep = Math.max(6, Math.round(height / 88));
+          const leadSet = new Set([3, 7, 11]);
+
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+
+          for (let i = 0; i < curveCount; i++) {
+            const u = i / (curveCount - 1);
+            const baseX = xMin + u * (xMax - xMin);
+            const isLead = leadSet.has(i);
+
+            ctx.beginPath();
+            for (let y = -yStep; y <= height + yStep; y += yStep) {
+              const ny = y / height;
+              const env = 0.65 + 0.35 * Math.sin(ny * Math.PI);
+              const w1 = Math.sin(ny * Math.PI * 2.1 + phase * 1.15 + u * 2.6) * (width * 0.030);
+              const w2 = Math.sin(ny * Math.PI * 4.3 - phase * 0.8 + u * 4.4) * (width * 0.013);
+              const w3 = Math.cos(ny * Math.PI * 1.3 + phase * 0.55 - u * 1.9) * (width * 0.016);
+              const px = baseX + (w1 + w2 + w3) * env;
+              if (y === -yStep) ctx.moveTo(px, y);
+              else ctx.lineTo(px, y);
+            }
+            ctx.lineWidth = isLead ? 1.25 : 1;
+            ctx.strokeStyle = isLead
+              ? `rgba(${accentRgb[0]}, ${accentRgb[1]}, ${accentRgb[2]}, 0.62)`
+              : `rgba(${lineRgb[0]}, ${lineRgb[1]}, ${lineRgb[2]}, 0.72)`;
+            ctx.stroke();
+          }
+        }
+
+        function stopLoop() {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }
+
+        function tick(now) {
+          if (!isActive || document.hidden || isReducedMotion()) {
+            rafId = 0;
+            return;
+          }
+          if (!startTime) startTime = now;
+          drawFrame((now - startTime) * 0.001);
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function syncLoop() {
+          if (!isActive || document.hidden) {
+            stopLoop();
+            return;
+          }
+          if (!resize()) return;
+          if (isReducedMotion()) {
+            stopLoop();
+            drawFrame(2.2);
+            return;
+          }
+          if (!rafId) {
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        document.addEventListener("visibilitychange", syncLoop);
+
+        return {
+          setActive(active) {
+            isActive = Boolean(active);
+            syncLoop();
+          },
+          refreshTheme() {
+            readThemeColors();
+            if (isActive && width > 0 && height > 0) {
+              if (isReducedMotion()) {
+                drawFrame(2.2);
+              } else if (!rafId && !document.hidden) {
+                rafId = requestAnimationFrame(tick);
+              }
+            }
+          },
+          resize() {
+            if (isActive) resize();
+          }
+        };
+      }
+
+      const VALID_BACKDROPS = new Set(["circuit-pulse", "chip-fanout", "matrix-ripple", "dot-scan", "contour-wave"]);
+
       function mount(slideEl, stageEl, kind, hasFigure) {
-        if (kind !== "circuit-pulse" && kind !== "chip-fanout" && kind !== "matrix-ripple") return null;
+        if (!VALID_BACKDROPS.has(kind)) return null;
         const wrap = document.createElement("div");
         wrap.className = `slide-backdrop${hasFigure ? " has-figure" : ""}`;
         wrap.setAttribute("data-backdrop-kind", kind);
@@ -2736,10 +4213,12 @@
         slideEl.appendChild(wrap);
         if (kind === "circuit-pulse") return mountCircuitPulse(wrap, slideEl);
         if (kind === "chip-fanout") return mountChipFanout(wrap, slideEl);
-        return mountMatrixRipple(wrap, slideEl, stageEl);
+        if (kind === "matrix-ripple") return mountMatrixRipple(wrap, slideEl, stageEl);
+        if (kind === "dot-scan") return mountDotScan(wrap, slideEl);
+        return mountContourWave(wrap, slideEl);
       }
 
-      return { mount };
+      return { mount, isValid: (k) => VALID_BACKDROPS.has(k) };
     })();
 
     /* =========================================================================
@@ -2758,9 +4237,16 @@
       const prevBtn = document.getElementById("btn-prev");
       const nextBtn = document.getElementById("btn-next");
       const themeBtn = document.getElementById("btn-theme");
+      const overviewBtn = document.getElementById("btn-overview");
+      const overviewOverlay = document.getElementById("overview-overlay");
+      const overviewGrid = document.getElementById("overview-grid");
+      const overviewCloseBtn = document.getElementById("btn-overview-close");
       const notesBtn = document.getElementById("btn-notes");
       const notesOverlay = document.getElementById("notes-overlay");
       const notesBody = document.getElementById("notes-body");
+      const notesTimerEl = document.getElementById("notes-timer");
+      const timerToggleBtn = document.getElementById("btn-timer-toggle");
+      const timerResetBtn = document.getElementById("btn-timer-reset");
       const printBtn = document.getElementById("btn-print");
 
       const backdropControllers = [];
@@ -2978,6 +4464,88 @@
         };
       }
 
+      function attachArchSync(slideIdx, bulletListObj, archBag) {
+        if (!archBag || !archBag.el || !window.AIReportDiagrams || typeof window.AIReportDiagrams.arch_2d !== "function") return null;
+        let lockedBulletIdx = null;
+        let archCtrl = null;
+
+        const highlightBullet = (bulletPos) => {
+          if (!bulletListObj) return;
+          const { ul, itemsMeta } = bulletListObj;
+          ul.classList.toggle("has-focus", bulletPos !== null);
+          itemsMeta.forEach((m, i) => m.el.classList.toggle("is-focused", i === bulletPos));
+        };
+
+        const selectByBulletPos = (pos, lock = false) => {
+          if (lock) lockedBulletIdx = pos;
+          highlightBullet(pos);
+          if (archCtrl) {
+            if (pos === null || !bulletListObj || !bulletListObj.itemsMeta[pos]) archCtrl.reset();
+            else archCtrl.setFocus(bulletListObj.itemsMeta[pos].figIdx);
+          }
+        };
+
+        const archOpts = Object.assign({}, archBag.options || {}, {
+          onSelect: (stepIdx) => {
+            if (!bulletListObj) return;
+            const pos = bulletListObj.itemsMeta.findIndex((m) => m.figIdx === stepIdx);
+            if (pos >= 0) {
+              if (slideIdx === currentIdx && slides[slideIdx].reveal === true) {
+                const targetStep = Number(bulletListObj.itemsMeta[pos].el.getAttribute("data-step") || 0);
+                if (targetStep > currentStep) {
+                  currentStep = targetStep;
+                  syncReveal(currentIdx);
+                }
+              }
+              selectByBulletPos(pos, true);
+            }
+          }
+        });
+
+        archCtrl = window.AIReportDiagrams.arch_2d(archBag.el, archBag.data, archOpts);
+
+        if (bulletListObj && bulletListObj.itemsMeta.length > 0) {
+          bulletListObj.itemsMeta.forEach((m, pos) => {
+            m.el.classList.add("is-interactive");
+            m.el.setAttribute("tabindex", "0");
+            m.el.addEventListener("mouseenter", () => {
+              highlightBullet(pos);
+              if (archCtrl) archCtrl.setFocus(m.figIdx);
+            });
+            m.el.addEventListener("mouseleave", () => {
+              selectByBulletPos(lockedBulletIdx, false);
+            });
+            m.el.addEventListener("click", () => {
+              selectByBulletPos(lockedBulletIdx === pos ? null : pos, true);
+            });
+            m.el.addEventListener("keydown", (e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                selectByBulletPos(lockedBulletIdx === pos ? null : pos, true);
+              }
+            });
+          });
+        }
+
+        return {
+          syncToStep(stepCount) {
+            if (!bulletListObj || bulletListObj.itemsMeta.length === 0) return;
+            if (stepCount <= 0) {
+              lockedBulletIdx = null;
+              selectByBulletPos(null, false);
+              return;
+            }
+            const pos = Math.min(stepCount - 1, bulletListObj.itemsMeta.length - 1);
+            lockedBulletIdx = pos;
+            selectByBulletPos(pos, false);
+          },
+          reset() {
+            lockedBulletIdx = null;
+            selectByBulletPos(null, false);
+          }
+        };
+      }
+
       function renderBlock(cfg, tagStep, syncBag) {
         const wrap = document.createElement("div");
         wrap.className = "sb-slot";
@@ -3077,6 +4645,14 @@
           } else {
             HairlineMini.mount(slot, cfg.figure || "hub");
           }
+        } else if (kind === "arch_2d") {
+          const mountEl = document.createElement("div");
+          wrap.appendChild(mountEl);
+          if (syncBag) {
+            syncBag.arch2d = { el: mountEl, data: cfg.data, options: cfg.options || {} };
+          } else if (window.AIReportDiagrams && typeof window.AIReportDiagrams.arch_2d === "function") {
+            window.AIReportDiagrams.arch_2d(mountEl, cfg.data, cfg.options || {});
+          }
         }
         return wrap;
       }
@@ -3097,7 +4673,9 @@
           ? (s.backdrop || (typeof DECK_CONFIG === "object" && DECK_CONFIG && DECK_CONFIG.backdrop) || "none")
           : "none";
         const hasHeroFigure = isHeroType && HairlineMini.isValid(s.figure);
-        const backdropCtrl = SlideBackdrops.mount(slideEl, stage, backdropKind, hasHeroFigure);
+        const backdropCtrl = SlideBackdrops.isValid(backdropKind)
+          ? SlideBackdrops.mount(slideEl, stage, backdropKind, hasHeroFigure)
+          : null;
 
         const header = document.createElement("header");
         header.className = "slide-header";
@@ -3152,12 +4730,14 @@
           const split = document.createElement("div");
           split.className = "sb-split";
           if (s.splitRatio === "55:45" || s.splitRatio === "40:60") split.setAttribute("data-split", s.splitRatio);
-          const syncBag = { bullets: null, figSlot: null, figKind: null };
+          const syncBag = { bullets: null, figSlot: null, figKind: null, arch2d: null };
           split.appendChild(renderBlock(s.left, tagStep, syncBag));
           split.appendChild(renderBlock(s.right, tagStep, syncBag));
           main.appendChild(split);
           if (syncBag.figSlot) {
             syncCtrl = attachBidirectionalSync(idx, syncBag.bullets, syncBag.figSlot, syncBag.figKind);
+          } else if (syncBag.arch2d) {
+            syncCtrl = attachArchSync(idx, syncBag.bullets, syncBag.arch2d);
           }
         } else if (type === "kpi_3col" || type === "as_is_to_be" || type === "process_steps") {
           main.appendChild(renderBlock(s, tagStep, null));
@@ -3225,6 +4805,80 @@
       let currentIdx = 0;
       let currentStep = 0;
       let notesOpen = false;
+      let overviewOpen = false;
+      const overviewCards = [];
+
+      if (overviewGrid) {
+        slides.forEach((s, i) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "overview-card";
+          const top = document.createElement("div");
+          top.className = "overview-card-top";
+          const num = document.createElement("span");
+          num.className = "overview-num";
+          num.textContent = pad2(i + 1);
+          const eye = document.createElement("span");
+          eye.className = "overview-eyebrow";
+          eye.textContent = (s.eyebrow && String(s.eyebrow).trim()) || (s.type || "slide");
+          top.appendChild(num);
+          top.appendChild(eye);
+          const title = document.createElement("span");
+          title.className = "overview-card-title";
+          title.textContent = s.title || `슬라이드 ${pad2(i + 1)}`;
+          card.appendChild(top);
+          card.appendChild(title);
+          card.addEventListener("click", () => {
+            goTo(i, false);
+            setOverview(false);
+          });
+          overviewGrid.appendChild(card);
+          overviewCards.push(card);
+        });
+      }
+
+      function setOverview(next) {
+        overviewOpen = Boolean(next);
+        if (overviewOverlay) overviewOverlay.classList.toggle("is-open", overviewOpen);
+        if (overviewBtn) overviewBtn.setAttribute("aria-pressed", String(overviewOpen));
+      }
+
+      let timerSec = 0;
+      let timerId = null;
+      function renderTimer() {
+        if (!notesTimerEl) return;
+        const mm = pad2(Math.floor(timerSec / 60));
+        const ss = pad2(timerSec % 60);
+        notesTimerEl.textContent = `${mm}:${ss}`;
+      }
+      function stopTimer() {
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        if (timerToggleBtn) timerToggleBtn.textContent = "시작";
+      }
+      if (timerToggleBtn) {
+        timerToggleBtn.addEventListener("click", () => {
+          if (timerId !== null) {
+            stopTimer();
+          } else {
+            timerToggleBtn.textContent = "일시정지";
+            timerId = setInterval(() => {
+              timerSec += 1;
+              renderTimer();
+            }, 1000);
+          }
+        });
+      }
+      if (timerResetBtn) {
+        timerResetBtn.addEventListener("click", () => {
+          stopTimer();
+          timerSec = 0;
+          renderTimer();
+        });
+      }
+      renderTimer();
 
       function getSteps(idx) {
         return Array.from(slideNodes[idx].querySelectorAll("[data-step]"));
@@ -3259,6 +4913,7 @@
         progressBar.style.transform = `scaleX(${(currentIdx + 1) / total})`;
         prevBtn.disabled = currentIdx === 0 && currentStep === 0;
         nextBtn.disabled = currentIdx === total - 1 && currentStep >= steps.length;
+        overviewCards.forEach((card, i) => card.classList.toggle("is-current", i === currentIdx));
         syncNotes();
       }
 
@@ -3287,19 +4942,35 @@
 
       prevBtn.addEventListener("click", () => stepBackward());
       nextBtn.addEventListener("click", () => stepForward(false));
+      if (overviewBtn) overviewBtn.addEventListener("click", () => setOverview(!overviewOpen));
+      if (overviewCloseBtn) overviewCloseBtn.addEventListener("click", () => setOverview(false));
       if (themeBtn) themeBtn.addEventListener("click", () => applyTheme(currentTheme === "dark" ? "light" : "dark"));
       notesBtn.addEventListener("click", () => { notesOpen = !notesOpen; syncNotes(); });
       printBtn.addEventListener("click", () => window.print());
 
       document.addEventListener("keydown", (e) => {
         if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
-        if (e.key === "t" || e.key === "T") {
+        if (e.key === "g" || e.key === "G") {
+          e.preventDefault();
+          setOverview(!overviewOpen);
+        } else if (e.key === "Escape") {
+          if (overviewOpen) {
+            e.preventDefault();
+            setOverview(false);
+          } else if (notesOpen) {
+            e.preventDefault();
+            notesOpen = false;
+            syncNotes();
+          }
+        } else if (e.key === "t" || e.key === "T") {
           e.preventDefault();
           applyTheme(currentTheme === "dark" ? "light" : "dark");
         } else if (e.key === "n" || e.key === "N") {
           e.preventDefault();
           notesOpen = !notesOpen;
           syncNotes();
+        } else if (overviewOpen) {
+          return;
         } else if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
           e.preventDefault();
           stepForward(e.shiftKey);
