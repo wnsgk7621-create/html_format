@@ -30,7 +30,7 @@ ai-report-kit/
 ├── 01_report_static.html          # 정적 A4 인쇄·PDF 배포용 보고서 (웜그레이 에디토리얼 톤)
 ├── 02_report_scenario.html        # What-if 시나리오 워크벤치 (프리셋 3종·차트 5종·오프라인 CSV/JSON 다운로드)
 ├── 03_slides_deck.html            # 16:9 모던 테크 키노트 덱 (차트 전체 9종·2D 아키텍처·피규어 10종·오프라인 배경 5종 내장)
-├── 04_slides_showcase_3d.html     # 다크 갤러리 16:9 360° 3D 쇼케이스 (EUV 포토레지스트 6종·실시간 공정 슬라이더·3D 주석 핀)
+├── 04_slides_showcase_3d.html     # 다크 갤러리 16:9 360° 3D 쇼케이스 (EUV 포토레지스트 8종·실시간 공정 슬라이더·Dose Trade-off HUD·3D 주석 핀)
 ├── 05_onepage_exec_brief.html     # 임원 보고용 A4 1장 고정 원페이저 (BLUF·KPI·단일 차트·의사결정표·액션)
 ├── AI_GUIDE.md                    # 사내 AI용 1페이지 마스터 지침서
 ├── catalog_preview.html           # 차트 9종 + 2D 아키텍처 + 슬라이드 블록 4종 + Hairline 10종 + 오프라인 배경 5종 프리뷰

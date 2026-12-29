@@ -395,6 +395,61 @@
       opacity: 0.85;
     }
 
+    /* Live Dose Trade-off HUD */
+    .tradeoff-hud {
+      position: absolute;
+      top: 34px;
+      left: var(--space-3);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(11, 13, 16, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+
+    :root[data-theme="light"] .tradeoff-hud {
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    .hud-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .hud-metric + .hud-metric {
+      padding-left: 10px;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .hud-lbl {
+      font-size: 9.5px;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+
+    .hud-val {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .hud-val[data-tone="good"] { color: #86EFAC; }
+    .hud-val[data-tone="warn"] { color: #FCD34D; }
+    .hud-val[data-tone="alert"] { color: #FCA5A5; }
+    :root[data-theme="light"] .hud-val[data-tone="good"] { color: #15803D; }
+    :root[data-theme="light"] .hud-val[data-tone="warn"] { color: #B45309; }
+    :root[data-theme="light"] .hud-val[data-tone="alert"] { color: #B91C1C; }
+
     .viewer-toolbar {
       position: absolute;
       right: var(--space-3);
@@ -763,6 +818,7 @@
       .deck-controls,
       .viewer-toolbar,
       .drag-hint,
+      .tradeoff-hud,
       .sim-dock,
       .hotspot-layer,
       .hotspot-card,
@@ -821,6 +877,20 @@
           <div class="viewer-badge">
             <span class="viewer-dot" aria-hidden="true"></span>
             <span id="viewer-model-label">MODEL // PAG-BOUND POLYMER</span>
+          </div>
+          <div class="tradeoff-hud" id="tradeoff-hud" aria-live="polite" aria-label="노광량 트레이드오프 실시간 지표">
+            <div class="hud-metric">
+              <span class="hud-lbl">생산성 (WPH)</span>
+              <span class="hud-val" id="hud-wph" data-tone="good">152 WPH</span>
+            </div>
+            <div class="hud-metric">
+              <span class="hud-lbl">거칠기 (LWR)</span>
+              <span class="hud-val" id="hud-lwr" data-tone="good">1.9 nm</span>
+            </div>
+            <div class="hud-metric">
+              <span class="hud-lbl">스토캐스틱 결함</span>
+              <span class="hud-val" id="hud-defect" data-tone="good">안정</span>
+            </div>
           </div>
           <div class="hotspot-layer" id="hotspot-layer" aria-label="3D 모델 주석 핀"></div>
           <aside class="hotspot-card" id="hotspot-card" hidden aria-live="polite">
@@ -914,9 +984,73 @@
         ]
       },
       {
+        model: "euv-dose-tradeoff",
+        modelLabel: "MODEL 02 // 13.5nm PHOTON SHOT NOISE & DOSE TRADE-OFF",
+        kicker: "02 · DOSE TRADE-OFF MECHANISM",
+        title: "Dose Trade-off\n광자 샷 노이즈",
+        desc: "13.5nm EUV 광자는 에너지가 ArF의 14배(92 eV)라 동일 Dose에서도 광자 개수가 1/14에 불과합니다. Dose를 낮춰 생산성(WPH)을 높이면 광자 공백과 임계치 미달로 브리지 결함이 급증합니다.",
+        specs: [
+          { label: "광자 에너지", value: "92 eV (14x)" },
+          { label: "샷 노이즈", value: "∝ 1 / √N" },
+          { label: "핵심 트레이드오프", value: "WPH ↑ ↔ LWR · Bridge ↑" }
+        ],
+        steps: [
+          {
+            title: "광자 밀도 부족",
+            icon: "photon",
+            detail: "Dose를 낮추면 6×6 노광 격자에 도달하는 13.5nm 광자 수(N)가 급감해 광자가 전혀 닿지 않는 확률적 공백(Shot Noise)이 생깁니다.",
+            cam: { yaw: -0.58, pitch: 0.42, zoom: 1.05 }
+          },
+          {
+            title: "산 농도 편차",
+            icon: "wave",
+            detail: "광자 수 편차가 국소 H⁺ 산 농도 기둥의 불균일로 이어져, 일부 구역이 현상 임계 평면(Threshold) 아래로 떨어집니다.",
+            cam: { yaw: 0.42, pitch: 0.28, zoom: 1.14 }
+          },
+          {
+            title: "임계 미달 브리지",
+            icon: "collapse",
+            detail: "임계치 미달 구역은 현상 후 녹지 못하고 적색 Micro-bridge 잔여물로 남아 수율을 떨어뜨립니다. 흡수율·Dose 슬라이더로 마진을 확인하세요.",
+            cam: { yaw: 0.86, pitch: 0.36, zoom: 1.12 }
+          }
+        ]
+      },
+      {
+        model: "euv-material-solution",
+        modelLabel: "MODEL 03 // BEFORE vs AFTER — LOW-DOSE MATERIAL BREAKTHROUGH",
+        kicker: "03 · MATERIAL INNOVATION — SO WHAT?",
+        title: "소재 혁신으로\n저도즈 양산 돌파",
+        desc: "고흡수 원소(Sn·I·F)와 산 농도 평탄화로 임계치 미달 셀을 제거해, 기존 32 mJ 공정을 22 mJ 저도즈로 낮추면서도 브리지 결함 0건과 생산성(WPH) +28%를 동시에 달성합니다.",
+        specs: [
+          { label: "Dose 절감", value: "32→22 mJ" },
+          { label: "생산성 (WPH)", value: "+28% 향상" },
+          { label: "브리지 결함", value: "0건 (수율 유지)" }
+        ],
+        steps: [
+          {
+            title: "고흡수 원소 도핑",
+            icon: "photon",
+            detail: "Sn·I·F 고흡수 원소 도입으로 13.5nm 광자 포획 효율을 높여, 저도즈에서도 광자가 비는 공백 셀을 원천 축소합니다.",
+            cam: { yaw: -0.52, pitch: 0.38, zoom: 1.06 }
+          },
+          {
+            title: "산 농도 평탄화",
+            icon: "chain",
+            detail: "PAG-Bound·Quencher 정밀 제어로 산 농도 편차(σ)를 42% 줄여, 모든 노광 셀을 현상 임계 평면 위로 안정화합니다.",
+            cam: { yaw: 0.38, pitch: 0.28, zoom: 1.14 }
+          },
+          {
+            title: "결함 0 · WPH +28%",
+            icon: "pillars",
+            detail: "동일 22 mJ 저도즈에서 기존 CAR(좌)은 적색 브리지 결함이 다발하지만, 개질 소재(우)는 결함 0건으로 완전 개방되어 생산성 +28%를 확보합니다.",
+            cam: { yaw: 0.34, pitch: 0.36, zoom: 1.08 }
+          }
+        ]
+      },
+      {
         model: "euv-pag-compare",
-        modelLabel: "MODEL 02 // BLENDED CAR vs PAG-BOUND POLYMER",
-        kicker: "02 · SIDE-BY-SIDE 3D COMPARISON",
+        modelLabel: "MODEL 04 // BLENDED CAR vs PAG-BOUND POLYMER",
+        kicker: "04 · SIDE-BY-SIDE 3D COMPARISON",
         title: "일반 Polymer vs\nPAG-Bound 비교",
         desc: "자유 부유형 PAG를 혼합한 일반 Polymer(좌)와 주쇄에 PAG를 공유결합한 PAG-Bound Polymer(우)를 동일 시점에서 360° 회전 비교합니다.",
         specs: [
@@ -947,8 +1081,8 @@
       },
       {
         model: "euv-pag-polymer",
-        modelLabel: "MODEL 03 // PAG-BOUND POLYMER CHAIN",
-        kicker: "03 · ORGANIC CAR ARCHITECTURE",
+        modelLabel: "MODEL 05 // PAG-BOUND POLYMER CHAIN",
+        kicker: "05 · ORGANIC CAR ARCHITECTURE",
         title: "PAG-Bound\nPolymer",
         desc: "광산발생제(PAG)를 고분자 주쇄에 공유결합으로 고정해 노광 후 산 확산 블러와 스토캐스틱 불균일을 구조적으로 억제합니다.",
         specs: [
@@ -979,8 +1113,8 @@
       },
       {
         model: "euv-mor-cluster",
-        modelLabel: "MODEL 04 // MOR Sn-OXO NANOCLUSTER",
-        kicker: "04 · INORGANIC METAL OXIDE RESIST",
+        modelLabel: "MODEL 06 // MOR Sn-OXO NANOCLUSTER",
+        kicker: "06 · INORGANIC METAL OXIDE RESIST",
         title: "MOR Sn-Oxo\n나노클러스터",
         desc: "주석-산소(Sn-Oxo) 다면체 코어와 유기 리간드로 구성된 2nm급 무기 나노입자로, 높은 13.5nm 광자 흡수율과 에치 내성을 확보합니다.",
         specs: [
@@ -1011,8 +1145,8 @@
       },
       {
         model: "euv-pattern-fin",
-        modelLabel: "MODEL 05 // 13.5nm LINE-SPACE PROFILE",
-        kicker: "05 · PROCESS DEFECT & COLLAPSE",
+        modelLabel: "MODEL 07 // 13.5nm LINE-SPACE PROFILE",
+        kicker: "07 · PROCESS DEFECT & COLLAPSE",
         title: "초미세 Fin 패턴\n붕괴 제어",
         desc: "고종횡비(High Aspect Ratio) 초미세 라인 패턴에서 발생하는 샷 노이즈 거칠기와 린스 단계 모세관 붕괴를 360° 단면으로 검증합니다.",
         specs: [
@@ -1043,8 +1177,8 @@
       },
       {
         model: "euv-rls-space",
-        modelLabel: "MODEL 06 // RLS 3D TRADE-OFF SPACE",
-        kicker: "06 · STRATEGIC MATERIAL POSITIONING",
+        modelLabel: "MODEL 08 // RLS 3D TRADE-OFF SPACE",
+        kicker: "08 · STRATEGIC MATERIAL POSITIONING",
         title: "EUV RLS\n3D 스펙 공간",
         desc: "해상도(Resolution)·거칠기(LER)·감도(Sensitivity) 3대 트레이드오프 공간에서 기존 CAR·MOR 및 차세대 High-NA 목표 윈도우를 비교합니다.",
         specs: [
@@ -1114,6 +1248,40 @@
       const simParam2El = document.getElementById("sim-param2");
       const simParam2LabelEl = document.getElementById("sim-param2-label");
       const simParam2ValEl = document.getElementById("sim-param2-val");
+      const hudWphEl = document.getElementById("hud-wph");
+      const hudLwrEl = document.getElementById("hud-lwr");
+      const hudDefectEl = document.getElementById("hud-defect");
+
+      function updateTradeoffHud(model) {
+        const isMor = model === "euv-mor-cluster";
+        const isPagBound = model === "euv-pag-polymer";
+        const isSolution = model === "euv-material-solution";
+        const solFactor = isSolution ? (simParam2 / 100) : 0; // 0..1 material upgrade level
+        const wph = Math.round(92 + (60 - simDose) * 2.15);
+        // Photon shot noise scales ~ 1 / sqrt(Dose), mitigated by material innovation
+        const baseLwr = 1.9 * Math.sqrt(32 / Math.max(15, simDose));
+        const matFactor = isMor ? 0.82 : (isPagBound ? 0.90 : (isSolution ? (1.02 - solFactor * 0.24) : 1.0));
+        const lwr = (baseLwr * matFactor).toFixed(1);
+
+        hudWphEl.textContent = `${wph} WPH`;
+        hudWphEl.setAttribute("data-tone", simDose <= 30 ? "good" : (simDose <= 44 ? "warn" : "alert"));
+
+        hudLwrEl.textContent = `${lwr} nm`;
+        hudLwrEl.setAttribute("data-tone", Number(lwr) <= 2.0 ? "good" : (Number(lwr) <= 2.4 ? "warn" : "alert"));
+
+        const alertCut = isMor ? 21 : (isPagBound ? 22 : (isSolution ? Math.round(26 - solFactor * 9) : 25));
+        const warnCut = isMor ? 27 : (isPagBound ? 28 : (isSolution ? Math.round(32 - solFactor * 10) : 31));
+        if (simDose < alertCut) {
+          hudDefectEl.textContent = isMor ? "단선·붕괴 위험" : "Bridge 위험";
+          hudDefectEl.setAttribute("data-tone", "alert");
+        } else if (simDose < warnCut) {
+          hudDefectEl.textContent = "마진 주의";
+          hudDefectEl.setAttribute("data-tone", "warn");
+        } else {
+          hudDefectEl.textContent = isSolution && solFactor >= 0.7 ? "결함 0 (최적)" : "안정";
+          hudDefectEl.setAttribute("data-tone", "good");
+        }
+      }
 
       const canvas = document.getElementById("viewer-canvas");
       const niche = document.getElementById("viewport-niche");
@@ -1222,12 +1390,14 @@
       let simDose = 32; // 15..60 mJ
       let simParam2 = 0;
       const PARAM2_CONFIG = {
-        "euv-exposure-mech": { label: "단면 슬라이스 (Z)", min: 0, max: 85, def: 0, unit: "%" },
-        "euv-pag-compare":   { label: "PEB 온도", min: 80, max: 130, def: 105, unit: " °C" },
-        "euv-pag-polymer":   { label: "PEB 온도", min: 80, max: 130, def: 105, unit: " °C" },
-        "euv-pattern-fin":   { label: "모세관 응력", min: 0, max: 100, def: 60, unit: "%" },
-        "euv-mor-cluster":   { label: "가교 / 강성", min: 0, max: 100, def: 50, unit: "%" },
-        "euv-rls-space":     { label: "가교 / 강성", min: 0, max: 100, def: 50, unit: "%" }
+        "euv-exposure-mech":     { label: "단면 슬라이스 (Z)", min: 0, max: 85, def: 0, unit: "%" },
+        "euv-dose-tradeoff":     { label: "소재 EUV 흡수율", min: 20, max: 100, def: 55, unit: "%" },
+        "euv-material-solution": { label: "소재 개질 수준", min: 0, max: 100, def: 80, unit: "%" },
+        "euv-pag-compare":       { label: "PEB 온도", min: 80, max: 130, def: 105, unit: " °C" },
+        "euv-pag-polymer":       { label: "PEB 온도", min: 80, max: 130, def: 105, unit: " °C" },
+        "euv-pattern-fin":       { label: "모세관 응력", min: 0, max: 100, def: 60, unit: "%" },
+        "euv-mor-cluster":       { label: "가교 / 강성", min: 0, max: 100, def: 50, unit: "%" },
+        "euv-rls-space":         { label: "가교 / 강성", min: 0, max: 100, def: 50, unit: "%" }
       };
 
       const MODEL_HOTSPOTS = {
@@ -1235,6 +1405,16 @@
           { id: "em-slit", label: "13.5nm 슬릿 빔", pos: [0, -56, 0], desc: "마스크 개구부를 통과한 13.5nm 극자외선 광자 다발이 25nm 초박막 레지스트 내부로 입사해 광이온화를 유도합니다." },
           { id: "em-e2", label: "2차 전자 연쇄 구역", pos: [0, 22, 18], desc: "흡수된 92eV EUV 광자가 다수의 2차 전자(e⁻)를 방출해 노광 영역 내 PAG를 연쇄 활성화합니다." },
           { id: "em-siarc", label: "SiARC 하부막 계면", pos: [54, 62, 34], desc: "레지스트와 실리콘 웨이퍼 사이의 반사방지·접착 하부막(SiARC/SOC)으로 초미세 패턴 붕괴를 억제합니다." }
+        ],
+        "euv-dose-tradeoff": [
+          { id: "dt-photon", label: "92 eV EUV 광자 (1/14 밀도)", pos: [-26, -54, -18], desc: "13.5nm 광자 1개 에너지가 92 eV로 ArF(6.4 eV)의 14배에 달해, 동일 Dose에서도 단위 면적당 광자 수(N)가 1/14로 적어 샷 노이즈가 지배적입니다." },
+          { id: "dt-thresh", label: "현상 임계 평면 (Threshold)", pos: [88, 12, 0], desc: "레지스트가 현상액에 완전히 용해되기 위한 최소 국소 산(H⁺) 농도 기준선입니다. 이 평면 아래로 떨어진 구역이 결함으로 남습니다." },
+          { id: "dt-bridge", label: "광자 공백 → Micro-bridge", pos: [0, 38, 14], desc: "저도즈에서 광자가 부족한 노광 셀은 임계치에 도달하지 못해 현상 후 미용해 잔여물(Micro-bridge)로 인접 패턴을 연결합니다." }
+        ],
+        "euv-material-solution": [
+          { id: "ms-highz", label: "고흡수 원소 (Sn · I · F)", pos: [-22, -26, 20], desc: "주석(Sn)·요오드(I)·불소(F) 등 고흡수 원소를 도입해 13.5nm 광이온화 단면적을 높이고 저도즈에서도 2차 전자 생성 효율을 극대화합니다." },
+          { id: "ms-before", label: "기존 CAR: 저도즈 브리지 다발", pos: [-56, 36, 12], desc: "동일 22 mJ 저도즈에서 기존 CAR은 광자 공백으로 임계치에 미달해 인접 라인을 잇는 적색 Micro-bridge 결함이 다발하며 수율이 급락합니다." },
+          { id: "ms-after", label: "개질 소재: 결함 0 · WPH +28%", pos: [56, 44, 16], desc: "산 농도 평탄화로 모든 셀이 임계치를 안정 통과해 22 mJ 저도즈에서도 브리지 0건을 유지하며, 노광량 31% 절감으로 WPH +28%를 달성합니다." }
         ],
         "euv-pag-compare": [
           { id: "pc-free", label: "자유 PAG 편석·블러", pos: [-82, -24, 22], desc: "물리 혼합형 일반 CAR에서는 자유 PAG가 국부 응집되며 PEB 시 H⁺ 산이 패턴 경계 밖으로 넓게 확산합니다." },
@@ -1580,6 +1760,19 @@
           pushBox(list, 0, prY, slicedCz, trenchHalf * 2, 52, slicedDz, exposedHex, cy, sy, cp, sp, scale, 0, 0.25);
         } else {
           // Step 2: Dissolved/developed open trench with tiny residual rinse vapor spheres rising
+          // Low-dose (< 26 mJ) stochastic scum / micro-bridge residue inside the trench
+          if (simDose < 26) {
+            const scumFactor = (26 - simDose) / 11; // 0..1
+            const scumColor = isDark ? "#D4B483" : "#B45309";
+            const scumH = 12 + scumFactor * 22;
+            const scumW = Math.min(trenchHalf * 2.05, 18 + scumFactor * 34);
+            if (-14 <= clipZ) {
+              pushBox(list, 0, prY + 26 - scumH * 0.5, -14, scumW, scumH, 24, scumColor, cy, sy, cp, sp, scale, 0, 0.24);
+            }
+            if (26 <= clipZ && scumFactor > 0.35) {
+              pushBox(list, -4, prY + 26 - scumH * 0.35, 26, scumW * 0.78, scumH * 0.7, 18, scumColor, cy, sy, cp, sp, scale, 0, 0.22);
+            }
+          }
           const vaporCount = 6 + Math.round(doseNorm * 6);
           for (let i = 0; i < vaporCount; i++) {
             const rx = ((i % 4) - 1.5) * (trenchHalf * 0.45);
@@ -1711,6 +1904,331 @@
       }
 
       // -----------------------------------------------------------------------
+      // MODEL A-2: 13.5nm Photon Shot Noise & Dose Trade-off Mechanism
+      // -----------------------------------------------------------------------
+      function buildDoseTradeoff(list, cy, sy, cp, sp, scale, t) {
+        const isDark = theme === "dark";
+        const exp = cam.explode * 20;
+        const doseNorm = (simDose - 15) / 45; // 0..1
+        const absNorm = (simParam2 - 20) / 80; // 0..1 (소재 EUV 흡수율 20..100%)
+        const effectiveDose = doseNorm * 0.72 + absNorm * 0.42; // combined photon capture
+
+        const baseHex = isDark ? "#232B38" : "#94A3B8";
+        const wallHex = isDark ? "#475569" : "#64748B";
+        const okHex = isDark ? "#60A5FA" : "#1E3A5F";
+        const photonHex = isDark ? "#D4B483" : "#B45309";
+        const failHex = isDark ? "#FCA5A5" : "#B91C1C";
+
+        // 1. Wafer / Resist 6x6 exposure substrate slab (always drawn behind floor tiles via z + 180)
+        const slabFaces = [];
+        pushBox(slabFaces, 0, 82 + exp * 0.5, 0, 186, 12, 150, baseHex, cy, sy, cp, sp, scale, 0, 0.14);
+        slabFaces.forEach((f) => { f.z += 180; list.push(f); });
+
+        // Unexposed outer masked line walls (left & right columns)
+        const wallH = stepIdx === 2 ? 64 : 26;
+        pushBox(list, -72, 74 - wallH * 0.5, 0, 38, wallH, 144, wallHex, cy, sy, cp, sp, scale, 0, 0.18);
+        pushBox(list, 72, 74 - wallH * 0.5, 0, 38, wallH, 144, wallHex, cy, sy, cp, sp, scale, 0, 0.18);
+
+        // 2. Center exposed zone: 4x5 micro-voxel grid showing stochastic photon arrival & acid height
+        const cols = 4, rows = 5;
+        const cellW = 24, cellD = 26;
+        const thresholdY = 26; // Horizontal dissolution threshold plane
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const gx = (c - (cols - 1) * 0.5) * cellW;
+            const gz = (r - (rows - 1) * 0.5) * cellD;
+            // Deterministic Poisson-like pseudo-random cell sensitivity (0..1)
+            const seed = Math.abs(Math.sin(r * 12.9898 + c * 78.233 + 1.37) * 43758.5453) % 1;
+            const shotNoise = (seed - 0.5) * (0.95 - doseNorm * 0.62);
+            const localAcid = Math.max(0.06, Math.min(1.18, effectiveDose + 0.14 + shotNoise));
+            const meetsThreshold = localAcid >= 0.54;
+
+            if (stepIdx === 0) {
+              // Step 0: Photon Density Grid + Falling 92 eV EUV Photons
+              const tileCol = meetsThreshold ? okHex : failHex;
+              pushBox(list, gx, 73, gz, cellW - 3, 4, cellD - 3, tileCol, cy, sy, cp, sp, scale, 0, 0.22);
+
+              // Render falling photons only on cells that received sufficient hits
+              const photonHits = meetsThreshold ? (localAcid > 0.85 ? 2 : 1) : 0;
+              for (let k = 0; k < photonHits; k++) {
+                const phase = ((t * 0.65 + seed * 3.1 + k * 0.48) % 1);
+                const py = -74 + phase * 142;
+                const px = gx + (k - 0.5) * 6;
+                const pz = gz + (k === 0 ? -4 : 4);
+                const rp = rotPt(px, py, pz, cy, sy, cp, sp);
+                const pp = project(rp[0], rp[1], rp[2], scale);
+                const tailR = rotPt(px, Math.max(-76, py - 24), pz, cy, sy, cp, sp);
+                const tailP = project(tailR[0], tailR[1], tailR[2], scale);
+                list.push({
+                  z: rp[2] - 12,
+                  draw() {
+                    ctx.beginPath();
+                    ctx.moveTo(tailP[0], tailP[1]);
+                    ctx.lineTo(pp[0], pp[1]);
+                    ctx.strokeStyle = isDark ? "rgba(212,180,131,0.45)" : "rgba(180,83,9,0.45)";
+                    ctx.lineWidth = 1.1;
+                    ctx.stroke();
+                    drawSphere(pp[0], pp[1], 4.4 * pp[2], photonHex, 0.96, true);
+                  }
+                });
+              }
+            } else if (stepIdx === 1) {
+              // Step 1: 3D Local Acid (H+) Concentration Columns vs Threshold Plane
+              const colH = Math.max(8, localAcid * 82);
+              const colColor = meetsThreshold ? okHex : failHex;
+              pushBox(list, gx, 74 - colH * 0.5, gz, cellW - 5, colH, cellD - 5, colColor, cy, sy, cp, sp, scale, 0, 0.22);
+            } else {
+              // Step 2: Post-Development Result — cells below threshold remain as red Micro-bridge / Scum!
+              if (!meetsThreshold) {
+                const bridgeH = 26 + (0.54 - localAcid) * 62;
+                pushBox(list, gx, 74 - bridgeH * 0.5, gz, cellW - 1, bridgeH, cellD - 2, failHex, cy, sy, cp, sp, scale, 0, 0.25);
+              } else {
+                // Cleanly dissolved floor tile
+                pushBox(list, gx, 74.5, gz, cellW - 4, 2, cellD - 4, isDark ? "#1B2538" : "#CBD5E1", cy, sy, cp, sp, scale, 0, 0.12);
+              }
+            }
+          }
+        }
+
+        // 3. Translucent Horizontal Dissolution Threshold Plane (Steps 1 & 2)
+        if (stepIdx >= 1) {
+          const planePts = [
+            [-54, thresholdY, -72], [54, thresholdY, -72], [54, thresholdY, 72], [-54, thresholdY, 72]
+          ].map(([x, y, z]) => {
+            const r = rotPt(x, y, z, cy, sy, cp, sp);
+            return { r, p: project(r[0], r[1], r[2], scale) };
+          });
+          const avgZ = planePts.reduce((s, d) => s + d.r[2], 0) / 4;
+          list.push({
+            z: avgZ - 18,
+            draw() {
+              ctx.save();
+              ctx.beginPath();
+              planePts.forEach((d, k) => (k === 0 ? ctx.moveTo(d.p[0], d.p[1]) : ctx.lineTo(d.p[0], d.p[1])));
+              ctx.closePath();
+              ctx.fillStyle = isDark ? "rgba(212,180,131,0.08)" : "rgba(180,83,9,0.07)";
+              ctx.fill();
+              ctx.strokeStyle = isDark ? "rgba(212,180,131,0.72)" : "rgba(180,83,9,0.72)";
+              ctx.setLineDash([4, 3]);
+              ctx.lineWidth = 1.25;
+              ctx.stroke();
+              ctx.restore();
+            }
+          });
+
+          // Threshold label
+          const tr = rotPt(64, thresholdY, 0, cy, sy, cp, sp);
+          const tp = project(tr[0], tr[1], tr[2], scale);
+          list.push({
+            z: tr[2] - 30,
+            draw() {
+              ctx.font = '600 10.5px "SFMono-Regular", Consolas, monospace';
+              ctx.fillStyle = photonHex;
+              ctx.textAlign = "left";
+              ctx.fillText("Threshold (현상 임계치)", tp[0] + 6, tp[1] + 3);
+            }
+          });
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // MODEL A-3: Material Engineering Solution to Overcome Photon Shot Noise
+      // -----------------------------------------------------------------------
+      function buildMaterialSolution(list, cy, sy, cp, sp, scale, t) {
+        const isDark = theme === "dark";
+        const exp = cam.explode * 20;
+        const doseNorm = (simDose - 15) / 45; // 0..1
+        const upgradeNorm = simParam2 / 100; // 0..1 (소재 개질 수준 0..100%)
+
+        const baseHex = isDark ? "#232B38" : "#94A3B8";
+        const wallHex = isDark ? "#475569" : "#64748B";
+        const solvedHex = isDark ? "#60A5FA" : "#1E3A5F";
+        const highZHex = isDark ? "#D4B483" : "#B45309";
+        const greenHex = isDark ? "#86EFAC" : "#15803D";
+        const failHex = isDark ? "#EF4444" : "#DC2626";
+
+        // Step 2 ("SO WHAT?"): Direct Side-by-Side 3D Proof at Low Dose (LEFT: Conventional CAR with Red Bridges vs RIGHT: Upgraded Material Clean Trench)
+        if (stepIdx === 2) {
+          const slabL = [], slabR = [];
+          pushBox(slabL, -56, 80 + exp * 0.4, 0, 92, 12, 144, baseHex, cy, sy, cp, sp, scale, 0, 0.14);
+          pushBox(slabR, 56, 80 + exp * 0.4, 0, 92, 12, 144, baseHex, cy, sy, cp, sp, scale, 0, 0.14);
+          slabL.forEach((f) => { f.z += 180; list.push(f); });
+          slabR.forEach((f) => { f.z += 180; list.push(f); });
+
+          // Center comparison divider plane
+          const divPts = [[0, -64, -74], [0, -64, 74], [0, 86, 74], [0, 86, -74]].map(([x, y, z]) => {
+            const r = rotPt(x, y, z, cy, sy, cp, sp);
+            return { r, p: project(r[0], r[1], r[2], scale) };
+          });
+          list.push({
+            z: 0,
+            draw() {
+              ctx.save();
+              ctx.beginPath();
+              divPts.forEach((d, i) => (i === 0 ? ctx.moveTo(d.p[0], d.p[1]) : ctx.lineTo(d.p[0], d.p[1])));
+              ctx.closePath();
+              ctx.fillStyle = isDark ? "rgba(255,255,255,0.025)" : "rgba(24,24,27,0.03)";
+              ctx.fill();
+              ctx.strokeStyle = isDark ? "rgba(255,255,255,0.22)" : "rgba(24,24,27,0.22)";
+              ctx.setLineDash([3, 3]);
+              ctx.lineWidth = 1;
+              ctx.stroke();
+              ctx.restore();
+            }
+          });
+
+          // LEFT (BEFORE — Conventional CAR at Low Dose): Rough resist walls + 4 unmistakable crimson Micro-bridges choking the trench!
+          const segs = 5, segLen = 26;
+          for (let s = 0; s < segs; s++) {
+            const fz = (s - 2) * segLen;
+            const jL = Math.sin(s * 2.9) * 3.8;
+            pushBox(list, -86 + jL, 42, fz, 22, 64, segLen - 0.8, wallHex, cy, sy, cp, sp, scale, 2.5, 0.18);
+            pushBox(list, -26 - jL, 42, fz, 22, 64, segLen - 0.8, wallHex, cy, sy, cp, sp, scale, -2.5, 0.18);
+          }
+          // Bold crimson Micro-bridge defects spanning across the left trench (always clearly visible!)
+          const bridgeDefs = [
+            { z: -42, h: 42, d: 18 },
+            { z: -6,  h: 52, d: 22 },
+            { z: 32,  h: 36, d: 18 },
+            { z: 54,  h: 22, d: 14 }
+          ];
+          bridgeDefs.forEach((b) => {
+            pushBox(list, -56, 74 - b.h * 0.5, b.z, 40, b.h, b.d, failHex, cy, sy, cp, sp, scale, 0, 0.30);
+          });
+
+          // RIGHT (AFTER — Upgraded Material at Same Low Dose): Crisp vertical walls + clean floor (bridges vanish as upgradeNorm rises!)
+          pushBox(list, 26, 42, 0, 22, 64, 134, solvedHex, cy, sy, cp, sp, scale, 0, 0.20);
+          pushBox(list, 86, 42, 0, 22, 64, 134, solvedHex, cy, sy, cp, sp, scale, 0, 0.20);
+          // Clean open trench floor accent
+          const floorFaces = [];
+          pushBox(floorFaces, 56, 73, 0, 36, 3, 132, greenHex, cy, sy, cp, sp, scale, 0, 0.15);
+          floorFaces.forEach((f) => { f.z += 120; list.push(f); });
+
+          // If user drags 소재 개질 수준 below 70%, bridges reappear on right side too so cause-and-effect is live!
+          const remCount = upgradeNorm >= 0.7 ? 0 : (upgradeNorm >= 0.45 ? 1 : (upgradeNorm >= 0.2 ? 2 : 3));
+          for (let i = 0; i < remCount; i++) {
+            const b = bridgeDefs[i];
+            const h = b.h * (1 - upgradeNorm * 0.7);
+            pushBox(list, 56, 74 - h * 0.5, b.z, 38, h, b.d, failHex, cy, sy, cp, sp, scale, 0, 0.28);
+          }
+
+          // Floating 3D Comparison Labels (BEFORE vs AFTER — SO WHAT!)
+          [
+            { text: "BEFORE · 기존 CAR (22mJ)", sub: "Micro-bridge 다발 · 수율 손실", x: -56, col: failHex },
+            { text: "AFTER · 개질 소재 (22mJ)", sub: remCount === 0 ? "결함 0건 · WPH +28% 달성" : `개질 ${Math.round(upgradeNorm * 100)}% (잔여 브리지 ${remCount})`, x: 56, col: remCount === 0 ? greenHex : highZHex }
+          ].forEach((hd) => {
+            const r = rotPt(hd.x, -76, 0, cy, sy, cp, sp);
+            const p = project(r[0], r[1], r[2], scale);
+            list.push({
+              z: r[2] - 60,
+              draw() {
+                ctx.textAlign = "center";
+                ctx.font = '600 11px "SFMono-Regular", Consolas, monospace';
+                ctx.fillStyle = hd.col;
+                ctx.fillText(hd.text, p[0], p[1]);
+                ctx.font = '500 10.5px "Pretendard", sans-serif';
+                ctx.fillStyle = isDark ? "#E4E4E7" : "#27272A";
+                ctx.fillText(hd.sub, p[0], p[1] + 15);
+              }
+            });
+          });
+          return;
+        }
+
+        // Steps 0 & 1: Wafer substrate & masked unexposed walls (substrate always behind floor tiles via z + 180)
+        const slabFaces = [];
+        pushBox(slabFaces, 0, 82 + exp * 0.5, 0, 186, 12, 150, baseHex, cy, sy, cp, sp, scale, 0, 0.14);
+        slabFaces.forEach((f) => { f.z += 180; list.push(f); });
+        const wallH = 26;
+        pushBox(list, -72, 74 - wallH * 0.5, 0, 38, wallH, 144, wallHex, cy, sy, cp, sp, scale, 0, 0.18);
+        pushBox(list, 72, 74 - wallH * 0.5, 0, 38, wallH, 144, wallHex, cy, sy, cp, sp, scale, 0, 0.18);
+
+        // 2. 4x5 Exposed Grid showing Shot Noise Suppression as upgradeNorm rises (0% -> 100%)
+        const cols = 4, rows = 5;
+        const cellW = 24, cellD = 26;
+        const thresholdY = 26;
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const gx = (c - (cols - 1) * 0.5) * cellW;
+            const gz = (r - (rows - 1) * 0.5) * cellD;
+            const seed = Math.abs(Math.sin(r * 12.9898 + c * 78.233 + 1.37) * 43758.5453) % 1;
+            const varianceScale = (0.95 - doseNorm * 0.55) * (1 - upgradeNorm * 0.78);
+            const meanLift = 0.24 + doseNorm * 0.62 + upgradeNorm * 0.44;
+            const localAcid = Math.max(0.08, Math.min(1.12, meanLift + (seed - 0.5) * varianceScale));
+            const meetsThreshold = localAcid >= 0.54;
+
+            if (stepIdx === 0) {
+              const tileCol = meetsThreshold ? solvedHex : failHex;
+              pushBox(list, gx, 73, gz, cellW - 3, 4, cellD - 3, tileCol, cy, sy, cp, sp, scale, 0, 0.22);
+
+              if (upgradeNorm > 0.15 && ((r + c) % 2 === 0 || upgradeNorm > 0.65)) {
+                const hy = 34 + Math.sin(t * 2 + r + c) * 4 - exp * 0.3;
+                const rh = rotPt(gx, hy, gz, cy, sy, cp, sp);
+                const ph = project(rh[0], rh[1], rh[2], scale);
+                list.push({
+                  z: rh[2] - 8,
+                  draw() {
+                    const ringR = (9 + upgradeNorm * 5) * ph[2];
+                    ctx.beginPath();
+                    ctx.arc(ph[0], ph[1], ringR, 0, Math.PI * 2);
+                    ctx.strokeStyle = isDark ? "rgba(212,180,131,0.42)" : "rgba(180,83,9,0.42)";
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                    drawSphere(ph[0], ph[1], (4.2 + upgradeNorm * 2.0) * ph[2], highZHex, 0.96, true);
+                  }
+                });
+              }
+            } else {
+              const colH = Math.max(10, localAcid * 78);
+              const colColor = meetsThreshold ? (upgradeNorm >= 0.65 ? greenHex : solvedHex) : failHex;
+              pushBox(list, gx, 74 - colH * 0.5, gz, cellW - 5, colH, cellD - 5, colColor, cy, sy, cp, sp, scale, 0, 0.22);
+            }
+          }
+        }
+
+        // 3. Dissolution Threshold Plane (Step 1)
+        if (stepIdx === 1) {
+          const planePts = [
+            [-54, thresholdY, -72], [54, thresholdY, -72], [54, thresholdY, 72], [-54, thresholdY, 72]
+          ].map(([x, y, z]) => {
+            const r = rotPt(x, y, z, cy, sy, cp, sp);
+            return { r, p: project(r[0], r[1], r[2], scale) };
+          });
+          const avgZ = planePts.reduce((s, d) => s + d.r[2], 0) / 4;
+          list.push({
+            z: avgZ - 18,
+            draw() {
+              ctx.save();
+              ctx.beginPath();
+              planePts.forEach((d, k) => (k === 0 ? ctx.moveTo(d.p[0], d.p[1]) : ctx.lineTo(d.p[0], d.p[1])));
+              ctx.closePath();
+              ctx.fillStyle = isDark ? "rgba(134,239,172,0.06)" : "rgba(21,128,61,0.06)";
+              ctx.fill();
+              ctx.strokeStyle = isDark ? "rgba(134,239,172,0.68)" : "rgba(21,128,61,0.68)";
+              ctx.setLineDash([4, 3]);
+              ctx.lineWidth = 1.25;
+              ctx.stroke();
+              ctx.restore();
+            }
+          });
+
+          const tr = rotPt(64, thresholdY, 0, cy, sy, cp, sp);
+          const tp = project(tr[0], tr[1], tr[2], scale);
+          list.push({
+            z: tr[2] - 30,
+            draw() {
+              ctx.font = '600 10.5px "SFMono-Regular", Consolas, monospace';
+              ctx.fillStyle = greenHex;
+              ctx.textAlign = "left";
+              ctx.fillText("Threshold (전 셀 통과 → 결함 0)", tp[0] + 6, tp[1] + 3);
+            }
+          });
+        }
+      }
+
+      // -----------------------------------------------------------------------
       // MODEL B: Side-by-Side 3D Comparison (Blended CAR vs PAG-Bound Polymer)
       // -----------------------------------------------------------------------
       function buildPagCompare(list, cy, sy, cp, sp, scale, t) {
@@ -1786,6 +2304,16 @@
             const wR = 14 + (1 - doseNorm) * 2.2;
             pushBox(list, 44, 30, fz, wR, 74, segLen - 0.6, boundPagCol, cy, sy, cp, sp, scale, 0, 0.18);
             pushBox(list, 84, 30, fz, wR, 74, segLen - 0.6, boundPagCol, cy, sy, cp, sp, scale, 0, 0.18);
+          }
+
+          // Low-dose stochastic micro-bridge comparison: Blended fails early (< 28 mJ), PAG-Bound holds down to 20 mJ
+          if (simDose < 28) {
+            const sevL = Math.min(1, (28 - simDose) / 10);
+            pushBox(list, -64, 44 - sevL * 8, -8, 28, 12 + sevL * 18, 20, warnCol, cy, sy, cp, sp, scale, 0, 0.25);
+          }
+          if (simDose < 20) {
+            const sevR = Math.min(1, (20 - simDose) / 5);
+            pushBox(list, 64, 52, 6, 22, 8 + sevR * 10, 14, freePagCol, cy, sy, cp, sp, scale, 0, 0.22);
           }
           return;
         }
@@ -2234,6 +2762,16 @@
             );
           }
         }
+
+        // Low-dose (< 25 mJ) stochastic micro-bridge spanning between center fins in Steps 0 & 1
+        if (simDose < 25 && stepIdx !== 2) {
+          const sev = Math.min(1, (25 - simDose) / 10);
+          const brCol = isDark ? "#FCA5A5" : "#B91C1C";
+          pushBox(list, -17, 36 - exp * 0.3, -12, 24, 10 + sev * 16, 18, brCol, cy, sy, cp, sp, scale, 0, 0.25);
+          if (sev > 0.45) {
+            pushBox(list, 17, 42 - exp * 0.3, 22, 24, 8 + sev * 12, 16, brCol, cy, sy, cp, sp, scale, 0, 0.24);
+          }
+        }
       }
 
       // -----------------------------------------------------------------------
@@ -2416,6 +2954,8 @@
         const drawList = [];
         const model = slides[slideIdx] ? slides[slideIdx].model : "euv-exposure-mech";
         if (model === "euv-exposure-mech") buildExposureMech(drawList, cy, sy, cp, sp, scale, t);
+        else if (model === "euv-dose-tradeoff") buildDoseTradeoff(drawList, cy, sy, cp, sp, scale, t);
+        else if (model === "euv-material-solution") buildMaterialSolution(drawList, cy, sy, cp, sp, scale, t);
         else if (model === "euv-pag-compare") buildPagCompare(drawList, cy, sy, cp, sp, scale, t);
         else if (model === "euv-mor-cluster") buildMorCluster(drawList, cy, sy, cp, sp, scale, t);
         else if (model === "euv-pattern-fin") buildPatternFin(drawList, cy, sy, cp, sp, scale, t);
@@ -2523,6 +3063,7 @@
 
         syncParam2ForModel(s.model);
         rebuildHotspots(s.model);
+        updateTradeoffHud(s.model);
         selectStep(0);
       }
 
@@ -2543,6 +3084,7 @@
       simDoseEl.addEventListener("input", () => {
         simDose = Number(simDoseEl.value);
         simDoseValEl.textContent = `${simDose} mJ`;
+        updateTradeoffHud(slides[slideIdx] ? slides[slideIdx].model : "euv-exposure-mech");
         if (reducedMotion) renderFrame(performance.now());
       });
       simParam2El.addEventListener("input", () => {
@@ -2550,6 +3092,7 @@
         const cfg = PARAM2_CONFIG[model] || PARAM2_CONFIG["euv-exposure-mech"];
         simParam2 = Number(simParam2El.value);
         simParam2ValEl.textContent = `${simParam2}${cfg.unit}`;
+        updateTradeoffHud(model);
         if (reducedMotion) renderFrame(performance.now());
       });
 
